@@ -11,8 +11,8 @@ The full plan is in [docs/PLAN.md](docs/PLAN.md), and decisions with their reaso
 | Milestone | Scope | State |
 |---|---|---|
 | M1 | Hub layout, data generator, hub simulation, KPIs, Postgres | done |
-| M2 | Slotting and pick-route solvers, benchmark | next |
-| M3 | Network, road distances, fleet, tour solver | planned |
+| M2 | Slotting and pick-route solvers, benchmark | done |
+| M3 | Network, road distances, fleet, tour solver | next |
 | M4 | Dock scheduling, disruptions, forkable scenarios | planned |
 | M5 | Dispatcher agent, approval flow, trace | planned |
 | M6 | Web UI: network map, hub floor plan, chat | planned |
@@ -26,7 +26,41 @@ The full plan is in [docs/PLAN.md](docs/PLAN.md), and decisions with their reaso
 - A SimPy simulation of one day: unloading and putaway by forklifts, wave release, picking by pickers, staging, truck loading. One day takes about 40 ms, so many what-if scenarios are cheap.
 - KPIs sampled every 5 simulated minutes: orders per hour, on-time order %, pick travel per line, dock waiting time, dock and forklift utilization, backlog.
 - Runs, KPI series, order and truck outcomes stored in Postgres (SQLAlchemy and Alembic).
-- 20 tests: distances, generator determinism, independent random streams, simulation invariants (no negative stock, no double-booked dock door, no line picked twice, stock conservation), same seed gives the same day, a late truck makes its orders late.
+- Tests: distances, generator determinism, independent random streams, simulation invariants (no negative stock, no double-booked dock door, no line picked twice, stock conservation), same seed gives the same day, a late truck makes its orders late.
+
+## Measured results (M2)
+
+Three solvers, each compared with what warehouses commonly do without one:
+
+- **Pick routes:** OR-Tools routing over exact aisle distances, against the S-shape route.
+- **Order batching:** several orders per picker tour, grouped so the tour grows least, against one tour per order.
+- **Slotting:** a min-cost flow assignment of pallets to storage bins by pick frequency, learned from 5 days of order history and tested on a 6th day the solver has not seen. The number of pallet moves is limited, because moves cost forklift time.
+
+<!-- bench:start -->
+Measured in simulation on a held-out day, 10 seeds, no disruptions. Travel is metres walked per picked order line; the change is against the baseline on the same seed.
+
+| Policy | Travel per line | Change, mean | Change, worst seed | Change, best seed | Picker utilization | On-time orders |
+|---|---:|---:|---:|---:|---:|---:|
+| As-received slotting, S-shape route, one tour per order | 98.8 m | - | - | - | 62.7 % | 100.0 % |
+| Route solver (OR-Tools) per order | 90.6 m | -8.3 % | -6.7 % | -10.4 % | 59.8 % | 100.0 % |
+| Order batching, S-shape route | 54.4 m | -44.9 % | -43.2 % | -48.4 % | 46.1 % | 100.0 % |
+| Order batching + route solver | 47.7 m | -51.7 % | -50.2 % | -53.2 % | 43.7 % | 100.0 % |
+| Slotting, at most 300 moves | 65.3 m | -33.9 % | -31.5 % | -36.8 % | 49.6 % | 100.0 % |
+| Slotting with affinity, at most 300 moves | 67.8 m | -31.4 % | -28.3 % | -33.2 % | 50.6 % | 100.0 % |
+| Slotting without a move limit | 55.6 m | -43.8 % | -41.5 % | -46.3 % | 45.8 % | 100.0 % |
+| Slotting (300 moves) + batching + route solver | 37.7 m | -61.9 % | -60.6 % | -63.6 % | 39.1 % | 100.0 % |
+<!-- bench:end -->
+
+What the table shows, and what it does not:
+
+- Batching gives the largest single gain. All three together cut walking by about 62 %, from 181 to 69 km a day for the same orders.
+- Slotting with 300 moves saves about 61 km of walking a day. The move list itself costs about 34 km of forklift driving once.
+- Grouping products that are often ordered together (affinity) did **not** help in this model. It was 2.5 points worse than plain frequency-based slotting, so it is off by default.
+- The cost model used inside the slotting solver predicted a 40 % reduction; the simulation measured 34 %. The README reports the simulated number.
+- The baseline slotting is random placement after weeks of operation. A warehouse that already keeps fast movers near the front would gain less from slotting.
+- All orders were on time in every policy, because the hub has spare picker capacity on a normal day. The gains show up as lower picker utilization, which is capacity for peaks and disruptions.
+
+Reproduce: `cd backend && uv run python ../benchmarks/run_all.py` (about 80 s on 4 cores). Raw numbers per seed are in [benchmarks/results.json](benchmarks/results.json).
 
 ## Running it
 
@@ -44,4 +78,4 @@ uv run pytest
 
 ## Stack
 
-Python 3.12, SimPy, NumPy, Pydantic v2, SQLAlchemy 2, Alembic, Postgres 17, pytest, ruff, mypy. Planned: OR-Tools, FastAPI, Anthropic API, React, TypeScript, PixiJS.
+Python 3.12, SimPy, OR-Tools (routing and min-cost flow), NumPy, Pydantic v2, SQLAlchemy 2, Alembic, Postgres 17, pytest, ruff, mypy. Planned: FastAPI, Anthropic API, React, TypeScript, PixiJS.

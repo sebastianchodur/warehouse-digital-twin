@@ -11,6 +11,7 @@ dependencies = [
     "sqlalchemy>=2.0",
     "psycopg[binary]>=3.2",
     "alembic>=1.14",
+    "ortools>=9.11",
 ]
 
 [project.scripts]
@@ -40,9 +41,10 @@ plugins = ["pydantic.mypy"]
 mypy_path = "src"
 
 [[tool.mypy.overrides]]
-module = ["simpy.*", "networkx.*"]
+module = ["simpy.*", "networkx.*", "ortools.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = ["db: needs the Postgres container"]
+filterwarnings = ["ignore:builtin type .* has no __module__ attribute:DeprecationWarning"]

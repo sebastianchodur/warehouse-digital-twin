@@ -23,3 +23,8 @@ Defaults chosen without asking, with the reason. Newest at the bottom.
 | 2026-12-10 | One handling unit per storage bin, picking directly from storage, no separate pick face or replenishment | Keeps the model small and still realistic for pallet and case picking. Replenishment can be added later. |
 | 2026-12-10 | An outbound truck waits until all its orders are loaded. Orders are on time if it leaves at most 15 minutes after the planned departure. | Simple, common practice, and it makes lateness visible in one number. |
 | 2026-12-10 | Hub Postgres runs on host port 5434 | Ports 5432 and 5433 are used by earlier projects that keep running. |
+| 2026-12-10 | Route solver uses greedy descent, not guided local search with a time limit, and returns the S-shape tour when that is shorter | Time-limited search is not reproducible. Greedy descent is deterministic, and the fallback guarantees the solver is never worse than the baseline. |
+| 2026-12-10 | Batching groups orders released in the same wave, seed-and-grow, oldest order first, cart limit 4 orders or 24 lines | Mixing waves would delay orders with an earlier truck. Oldest-first keeps the due order. |
+| 2026-12-10 | Slotting moves are limited by a move penalty found with a binary search, default 300 moves | A plan that moves every pallet is not realistic for one night shift. The penalty keeps the assignment exact for the limited problem. |
+| 2026-12-10 | Affinity in slotting is off by default | Measured on 10 seeds it was 2.5 points worse than frequency-only slotting. It stays in the code and in the benchmark as an ablation. |
+| 2026-12-10 | Benchmarks run without disruptions | Differences then come from the policies only. Disruptions are compared in scenario runs (M4). |

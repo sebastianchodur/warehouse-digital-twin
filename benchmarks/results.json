@@ -1,0 +1,910 @@
+{
+ "protocol": {
+  "history_days": 5,
+  "test_day": 6,
+  "max_moves": 300,
+  "seeds": 10
+ },
+ "summary": [
+  {
+   "policy": "baseline",
+   "label": "As-received slotting, S-shape route, one tour per order",
+   "m_per_line": 98.81091418638167,
+   "reduction_mean": 0.0,
+   "reduction_min": 0.0,
+   "reduction_max": 0.0,
+   "picker_util": 62.734128004568554,
+   "on_time": 100.0,
+   "moves": 0
+  },
+  {
+   "policy": "route",
+   "label": "Route solver (OR-Tools) per order",
+   "m_per_line": 90.5666177801527,
+   "reduction_mean": 8.342112136024843,
+   "reduction_min": 6.6868190094664275,
+   "reduction_max": 10.354945311717723,
+   "picker_util": 59.75268866703928,
+   "on_time": 100.0,
+   "moves": 0
+  },
+  {
+   "policy": "batch",
+   "label": "Order batching, S-shape route",
+   "m_per_line": 54.41931577702482,
+   "reduction_mean": 44.9399729384891,
+   "reduction_min": 43.17560750714148,
+   "reduction_max": 48.43337722328869,
+   "picker_util": 46.11193217388511,
+   "on_time": 100.0,
+   "moves": 0
+  },
+  {
+   "policy": "batch_route",
+   "label": "Order batching + route solver",
+   "m_per_line": 47.68958985107262,
+   "reduction_mean": 51.7433271366255,
+   "reduction_min": 50.234121771102025,
+   "reduction_max": 53.19493666689796,
+   "picker_util": 43.67545394527769,
+   "on_time": 100.0,
+   "moves": 0
+  },
+  {
+   "policy": "slot300",
+   "label": "Slotting, at most 300 moves",
+   "m_per_line": 65.29714622198257,
+   "reduction_mean": 33.92152045661945,
+   "reduction_min": 31.499532493050573,
+   "reduction_max": 36.78613154117468,
+   "picker_util": 49.5711790963492,
+   "on_time": 100.0,
+   "moves": 299.9
+  },
+  {
+   "policy": "slot300_aff",
+   "label": "Slotting with affinity, at most 300 moves",
+   "m_per_line": 67.83073955249576,
+   "reduction_mean": 31.355707053702428,
+   "reduction_min": 28.270203204767974,
+   "reduction_max": 33.20866245667102,
+   "picker_util": 50.56894011156228,
+   "on_time": 100.0,
+   "moves": 300
+  },
+  {
+   "policy": "slot_all",
+   "label": "Slotting without a move limit",
+   "m_per_line": 55.57178228258919,
+   "reduction_mean": 43.75984497812521,
+   "reduction_min": 41.48108398175477,
+   "reduction_max": 46.34907035483402,
+   "picker_util": 45.7646945771093,
+   "on_time": 100.0,
+   "moves": 816.8
+  },
+  {
+   "policy": "all300",
+   "label": "Slotting (300 moves) + batching + route solver",
+   "m_per_line": 37.693302711075276,
+   "reduction_mean": 61.86387978315457,
+   "reduction_min": 60.585621211887755,
+   "reduction_max": 63.58005185094506,
+   "picker_util": 39.06509989344649,
+   "on_time": 100.0,
+   "moves": 0
+  }
+ ],
+ "per_seed": [
+  {
+   "seed": 1,
+   "orders": 555,
+   "lines": 1730,
+   "slotting": {
+    "slot300": {
+     "moves": 300,
+     "move_travel_km": 33.998,
+     "expected_reduction_pct": 40.25855224203245,
+     "solve_s": 12.139384207956027
+    },
+    "slot300_aff": {
+     "moves": 300,
+     "move_travel_km": 33.6802,
+     "expected_reduction_pct": 37.97878126102603,
+     "solve_s": 12.14046975004021
+    },
+    "slot_all": {
+     "moves": 823,
+     "move_travel_km": 75.51939999999999,
+     "expected_reduction_pct": 47.97064618356535,
+     "solve_s": 0.9002907079993747
+    }
+   },
+   "baseline": {
+    "avg_pick_travel_m": 101.56829836829841,
+    "picker_travel_km": 174.29120000000006,
+    "picker_util_pct": 60.3522274305372,
+    "on_time_pct": 100.0,
+    "sim_s": 0.04940204200102016
+   },
+   "route": {
+    "avg_pick_travel_m": 94.01608391608387,
+    "picker_travel_km": 161.33159999999992,
+    "picker_util_pct": 57.82662607256774,
+    "on_time_pct": 100.0,
+    "sim_s": 0.24723508401075378
+   },
+   "batch": {
+    "avg_pick_travel_m": 57.71556851311951,
+    "picker_travel_km": 98.98219999999995,
+    "picker_util_pct": 44.961635730888744,
+    "on_time_pct": 100.0,
+    "sim_s": 0.06457729201065376
+   },
+   "batch_route": {
+    "avg_pick_travel_m": 50.54635568513116,
+    "picker_travel_km": 86.68699999999994,
+    "picker_util_pct": 42.50441490562519,
+    "on_time_pct": 100.0,
+    "sim_s": 0.22587945900158957
+   },
+   "slot300": {
+    "avg_pick_travel_m": 68.46561771561765,
+    "picker_travel_km": 117.4869999999999,
+    "picker_util_pct": 47.815234423260144,
+    "on_time_pct": 100.0,
+    "sim_s": 0.04942637501517311
+   },
+   "slot300_aff": {
+    "avg_pick_travel_m": 69.31818181818203,
+    "picker_travel_km": 118.95000000000034,
+    "picker_util_pct": 48.21939856226089,
+    "on_time_pct": 100.0,
+    "sim_s": 0.0723260419908911
+   },
+   "slot_all": {
+    "avg_pick_travel_m": 59.20664335664318,
+    "picker_travel_km": 101.59859999999969,
+    "picker_util_pct": 44.34960396320944,
+    "on_time_pct": 100.0,
+    "sim_s": 0.041060708987060934
+   },
+   "all300": {
+    "avg_pick_travel_m": 39.932361516034945,
+    "picker_travel_km": 68.48399999999992,
+    "picker_util_pct": 37.607604089269664,
+    "on_time_pct": 100.0,
+    "sim_s": 0.213918375025969
+   }
+  },
+  {
+   "seed": 2,
+   "orders": 547,
+   "lines": 1879,
+   "slotting": {
+    "slot300": {
+     "moves": 300,
+     "move_travel_km": 33.531,
+     "expected_reduction_pct": 39.403802492746124,
+     "solve_s": 11.784353875031229
+    },
+    "slot300_aff": {
+     "moves": 300,
+     "move_travel_km": 33.8558,
+     "expected_reduction_pct": 36.89556453540358,
+     "solve_s": 11.259175374987535
+    },
+    "slot_all": {
+     "moves": 819,
+     "move_travel_km": 75.706,
+     "expected_reduction_pct": 47.52752168404597,
+     "solve_s": 0.8796558750327677
+    }
+   },
+   "baseline": {
+    "avg_pick_travel_m": 96.8550213675214,
+    "picker_travel_km": 181.31260000000006,
+    "picker_util_pct": 63.16329324705338,
+    "on_time_pct": 100.0,
+    "sim_s": 0.04810633300803602
+   },
+   "route": {
+    "avg_pick_travel_m": 88.09433760683744,
+    "picker_travel_km": 164.91259999999968,
+    "picker_util_pct": 59.84652972541787,
+    "on_time_pct": 100.0,
+    "sim_s": 0.3148246670025401
+   },
+   "batch": {
+    "avg_pick_travel_m": 54.25844017094045,
+    "picker_travel_km": 101.57180000000052,
+    "picker_util_pct": 46.89927724070983,
+    "on_time_pct": 100.0,
+    "sim_s": 0.06868970900541171
+   },
+   "batch_route": {
+    "avg_pick_travel_m": 47.328846153846214,
+    "picker_travel_km": 88.59960000000011,
+    "picker_util_pct": 44.33900242455629,
+    "on_time_pct": 100.0,
+    "sim_s": 0.2458201670087874
+   },
+   "slot300": {
+    "avg_pick_travel_m": 62.92457264957242,
+    "picker_travel_km": 117.79479999999957,
+    "picker_util_pct": 50.077208538193055,
+    "on_time_pct": 100.0,
+    "sim_s": 0.07039383298251778
+   },
+   "slot300_aff": {
+    "avg_pick_travel_m": 65.21784188034185,
+    "picker_travel_km": 122.08779999999994,
+    "picker_util_pct": 51.2151694115349,
+    "on_time_pct": 100.0,
+    "sim_s": 0.042234540975186974
+   },
+   "slot_all": {
+    "avg_pick_travel_m": 54.4759615384615,
+    "picker_travel_km": 101.97899999999993,
+    "picker_util_pct": 46.67030118113204,
+    "on_time_pct": 100.0,
+    "sim_s": 0.04152229201281443
+   },
+   "all300": {
+    "avg_pick_travel_m": 36.056410256410274,
+    "picker_travel_km": 67.49760000000003,
+    "picker_util_pct": 39.65874659061682,
+    "on_time_pct": 100.0,
+    "sim_s": 0.24210733402287588
+   }
+  },
+  {
+   "seed": 3,
+   "orders": 498,
+   "lines": 1640,
+   "slotting": {
+    "slot300": {
+     "moves": 300,
+     "move_travel_km": 33.415,
+     "expected_reduction_pct": 39.57130939447725,
+     "solve_s": 12.42285274999449
+    },
+    "slot300_aff": {
+     "moves": 300,
+     "move_travel_km": 34.4996,
+     "expected_reduction_pct": 37.387367506355275,
+     "solve_s": 11.820639832993038
+    },
+    "slot_all": {
+     "moves": 823,
+     "move_travel_km": 75.59159999999999,
+     "expected_reduction_pct": 47.38684660886081,
+     "solve_s": 0.886096375004854
+    }
+   },
+   "baseline": {
+    "avg_pick_travel_m": 99.37901159243431,
+    "picker_travel_km": 162.88219999999984,
+    "picker_util_pct": 56.331585311874406,
+    "on_time_pct": 100.0,
+    "sim_s": 0.036828417039941996
+   },
+   "route": {
+    "avg_pick_travel_m": 90.25186089078713,
+    "picker_travel_km": 147.9228000000001,
+    "picker_util_pct": 53.381978879075334,
+    "on_time_pct": 100.0,
+    "sim_s": 0.2341026659705676
+   },
+   "batch": {
+    "avg_pick_travel_m": 55.54752898108613,
+    "picker_travel_km": 91.04240000000017,
+    "picker_util_pct": 41.81699703353905,
+    "on_time_pct": 100.0,
+    "sim_s": 0.05853704200126231
+   },
+   "batch_route": {
+    "avg_pick_travel_m": 47.929347162904335,
+    "picker_travel_km": 78.5562000000002,
+    "picker_util_pct": 39.29823786507418,
+    "on_time_pct": 100.0,
+    "sim_s": 0.21011391701176763
+   },
+   "slot300": {
+    "avg_pick_travel_m": 65.44014643075063,
+    "picker_travel_km": 107.25640000000028,
+    "picker_util_pct": 44.0294226817657,
+    "on_time_pct": 100.0,
+    "sim_s": 0.03820454201195389
+   },
+   "slot300_aff": {
+    "avg_pick_travel_m": 66.37657107992683,
+    "picker_travel_km": 108.79120000000009,
+    "picker_util_pct": 44.5422569885674,
+    "on_time_pct": 100.0,
+    "sim_s": 0.06077020801603794
+   },
+   "slot_all": {
+    "avg_pick_travel_m": 55.878218425869356,
+    "picker_travel_km": 91.58439999999987,
+    "picker_util_pct": 40.9752712855333,
+    "on_time_pct": 100.0,
+    "sim_s": 0.04087570798583329
+   },
+   "all300": {
+    "avg_pick_travel_m": 38.358511287370476,
+    "picker_travel_km": 62.86960000000021,
+    "picker_util_pct": 35.02057393969799,
+    "on_time_pct": 100.0,
+    "sim_s": 0.2060194590012543
+   }
+  },
+  {
+   "seed": 4,
+   "orders": 548,
+   "lines": 1796,
+   "slotting": {
+    "slot300": {
+     "moves": 300,
+     "move_travel_km": 33.416599999999995,
+     "expected_reduction_pct": 39.83874554175055,
+     "solve_s": 12.868745207961183
+    },
+    "slot300_aff": {
+     "moves": 300,
+     "move_travel_km": 33.529799999999994,
+     "expected_reduction_pct": 37.55333482642321,
+     "solve_s": 11.868384708010126
+    },
+    "slot_all": {
+     "moves": 814,
+     "move_travel_km": 75.6672,
+     "expected_reduction_pct": 48.330955991349434,
+     "solve_s": 1.013954374997411
+    }
+   },
+   "baseline": {
+    "avg_pick_travel_m": 97.5243725599552,
+    "picker_travel_km": 174.86119999999966,
+    "picker_util_pct": 60.814515835479696,
+    "on_time_pct": 100.0,
+    "sim_s": 0.05420020897872746
+   },
+   "route": {
+    "avg_pick_travel_m": 89.38594534300044,
+    "picker_travel_km": 160.2689999999998,
+    "picker_util_pct": 57.93604706612611,
+    "on_time_pct": 100.0,
+    "sim_s": 0.23127779096830636
+   },
+   "batch": {
+    "avg_pick_travel_m": 54.17423312883439,
+    "picker_travel_km": 97.13440000000006,
+    "picker_util_pct": 44.782437681238754,
+    "on_time_pct": 100.0,
+    "sim_s": 0.06326549994992092
+   },
+   "batch_route": {
+    "avg_pick_travel_m": 46.33943112102625,
+    "picker_travel_km": 83.08660000000006,
+    "picker_util_pct": 41.991073376615546,
+    "on_time_pct": 100.0,
+    "sim_s": 0.2145561670185998
+   },
+   "slot300": {
+    "avg_pick_travel_m": 62.85052983825992,
+    "picker_travel_km": 112.69100000000003,
+    "picker_util_pct": 47.408055627099,
+    "on_time_pct": 100.0,
+    "sim_s": 0.07171400001971051
+   },
+   "slot300_aff": {
+    "avg_pick_travel_m": 68.11935303959834,
+    "picker_travel_km": 122.13799999999982,
+    "picker_util_pct": 49.374244866461176,
+    "on_time_pct": 100.0,
+    "sim_s": 0.045244333043228835
+   },
+   "slot_all": {
+    "avg_pick_travel_m": 54.90195203569448,
+    "picker_travel_km": 98.4392000000002,
+    "picker_util_pct": 44.529598095466575,
+    "on_time_pct": 100.0,
+    "sim_s": 0.0458591670030728
+   },
+   "all300": {
+    "avg_pick_travel_m": 36.6031232571111,
+    "picker_travel_km": 65.6294000000002,
+    "picker_util_pct": 37.40362479886085,
+    "on_time_pct": 100.0,
+    "sim_s": 0.23753091698745266
+   }
+  },
+  {
+   "seed": 5,
+   "orders": 572,
+   "lines": 1853,
+   "slotting": {
+    "slot300": {
+     "moves": 299,
+     "move_travel_km": 33.2586,
+     "expected_reduction_pct": 39.9446622598418,
+     "solve_s": 12.073663917020895
+    },
+    "slot300_aff": {
+     "moves": 300,
+     "move_travel_km": 33.3752,
+     "expected_reduction_pct": 37.62087180462047,
+     "solve_s": 11.885980124992784
+    },
+    "slot_all": {
+     "moves": 809,
+     "move_travel_km": 74.3892,
+     "expected_reduction_pct": 48.04908987955563,
+     "solve_s": 0.8473312080022879
+    }
+   },
+   "baseline": {
+    "avg_pick_travel_m": 100.33542455381298,
+    "picker_travel_km": 185.52020000000022,
+    "picker_util_pct": 63.57474924902449,
+    "on_time_pct": 100.0,
+    "sim_s": 0.04039074998581782
+   },
+   "route": {
+    "avg_pick_travel_m": 93.62617631151977,
+    "picker_travel_km": 173.11480000000006,
+    "picker_util_pct": 61.10083812938183,
+    "on_time_pct": 100.0,
+    "sim_s": 0.23039237497141585
+   },
+   "batch": {
+    "avg_pick_travel_m": 54.87906976744197,
+    "picker_travel_km": 101.4714000000002,
+    "picker_util_pct": 46.539081260068926,
+    "on_time_pct": 100.0,
+    "sim_s": 0.06519966700579971
+   },
+   "batch_route": {
+    "avg_pick_travel_m": 49.44683612763652,
+    "picker_travel_km": 91.42719999999993,
+    "picker_util_pct": 44.51675364738421,
+    "on_time_pct": 100.0,
+    "sim_s": 0.2450925000011921
+   },
+   "slot300": {
+    "avg_pick_travel_m": 65.51963223363963,
+    "picker_travel_km": 121.14579999999967,
+    "picker_util_pct": 50.013909565861546,
+    "on_time_pct": 100.0,
+    "sim_s": 0.043346500024199486
+   },
+   "slot300_aff": {
+    "avg_pick_travel_m": 68.42790697674425,
+    "picker_travel_km": 126.52320000000012,
+    "picker_util_pct": 50.612048096622075,
+    "on_time_pct": 100.0,
+    "sim_s": 0.04175225005019456
+   },
+   "slot_all": {
+    "avg_pick_travel_m": 54.2120064899945,
+    "picker_travel_km": 100.23799999999983,
+    "picker_util_pct": 45.17823034902936,
+    "on_time_pct": 100.0,
+    "sim_s": 0.042959208018146455
+   },
+   "all300": {
+    "avg_pick_travel_m": 38.74245538128725,
+    "picker_travel_km": 71.63480000000013,
+    "picker_util_pct": 39.77737707946565,
+    "on_time_pct": 100.0,
+    "sim_s": 0.22613566601648927
+   }
+  },
+  {
+   "seed": 6,
+   "orders": 581,
+   "lines": 1908,
+   "slotting": {
+    "slot300": {
+     "moves": 300,
+     "move_travel_km": 34.4276,
+     "expected_reduction_pct": 39.68277209811981,
+     "solve_s": 11.598602916987147
+    },
+    "slot300_aff": {
+     "moves": 300,
+     "move_travel_km": 34.0652,
+     "expected_reduction_pct": 37.16957036654629,
+     "solve_s": 11.515659750031773
+    },
+    "slot_all": {
+     "moves": 823,
+     "move_travel_km": 75.0466,
+     "expected_reduction_pct": 47.89040766993006,
+     "solve_s": 0.8849135839845985
+    }
+   },
+   "baseline": {
+    "avg_pick_travel_m": 98.62121848739511,
+    "picker_travel_km": 187.77480000000028,
+    "picker_util_pct": 64.72929517976682,
+    "on_time_pct": 100.0,
+    "sim_s": 0.04482091701356694
+   },
+   "route": {
+    "avg_pick_travel_m": 89.29710982658943,
+    "picker_travel_km": 169.93239999999972,
+    "picker_util_pct": 61.22320548900061,
+    "on_time_pct": 100.0,
+    "sim_s": 0.2644336670055054
+   },
+   "batch": {
+    "avg_pick_travel_m": 54.59264319495538,
+    "picker_travel_km": 103.8898000000001,
+    "picker_util_pct": 47.77574537360531,
+    "on_time_pct": 100.0,
+    "sim_s": 0.06973466597264633
+   },
+   "batch_route": {
+    "avg_pick_travel_m": 47.75606936416194,
+    "picker_travel_km": 90.87980000000016,
+    "picker_util_pct": 45.18289165926333,
+    "on_time_pct": 100.0,
+    "sim_s": 0.24902054201811552
+   },
+   "slot300": {
+    "avg_pick_travel_m": 65.79632159747776,
+    "picker_travel_km": 125.21040000000016,
+    "picker_util_pct": 51.32881148747382,
+    "on_time_pct": 100.0,
+    "sim_s": 0.042255082982592285
+   },
+   "slot300_aff": {
+    "avg_pick_travel_m": 67.39232790331059,
+    "picker_travel_km": 128.24760000000003,
+    "picker_util_pct": 52.32536978416162,
+    "on_time_pct": 100.0,
+    "sim_s": 0.0434545410098508
+   },
+   "slot_all": {
+    "avg_pick_travel_m": 55.92317393589085,
+    "picker_travel_km": 106.42180000000029,
+    "picker_util_pct": 46.7371917228286,
+    "on_time_pct": 100.0,
+    "sim_s": 0.04547970800194889
+   },
+   "all300": {
+    "avg_pick_travel_m": 38.870940620073696,
+    "picker_travel_km": 73.97140000000024,
+    "picker_util_pct": 40.822202374401556,
+    "on_time_pct": 100.0,
+    "sim_s": 0.24447208305355161
+   }
+  },
+  {
+   "seed": 7,
+   "orders": 581,
+   "lines": 1864,
+   "slotting": {
+    "slot300": {
+     "moves": 300,
+     "move_travel_km": 33.661,
+     "expected_reduction_pct": 40.30652675574246,
+     "solve_s": 11.970138208009303
+    },
+    "slot300_aff": {
+     "moves": 300,
+     "move_travel_km": 34.867,
+     "expected_reduction_pct": 38.07775945480067,
+     "solve_s": 11.778761207999196
+    },
+    "slot_all": {
+     "moves": 807,
+     "move_travel_km": 73.38059999999999,
+     "expected_reduction_pct": 48.227419723581434,
+     "solve_s": 0.84116145898588
+    }
+   },
+   "baseline": {
+    "avg_pick_travel_m": 102.5566486486487,
+    "picker_travel_km": 189.7298000000001,
+    "picker_util_pct": 65.59502725696252,
+    "on_time_pct": 100.0,
+    "sim_s": 0.044878166052512825
+   },
+   "route": {
+    "avg_pick_travel_m": 94.32000000000012,
+    "picker_travel_km": 174.49200000000025,
+    "picker_util_pct": 62.58011536713655,
+    "on_time_pct": 100.0,
+    "sim_s": 0.25313854200067
+   },
+   "batch": {
+    "avg_pick_travel_m": 56.920216216216254,
+    "picker_travel_km": 105.30240000000006,
+    "picker_util_pct": 48.23104349805166,
+    "on_time_pct": 100.0,
+    "sim_s": 0.07320712500950322
+   },
+   "batch_route": {
+    "avg_pick_travel_m": 49.40183783783782,
+    "picker_travel_km": 91.39339999999997,
+    "picker_util_pct": 45.51081298099633,
+    "on_time_pct": 100.0,
+    "sim_s": 0.26213212503353134
+   },
+   "slot300": {
+    "avg_pick_travel_m": 70.25178378378389,
+    "picker_travel_km": 129.9658000000002,
+    "picker_util_pct": 52.14546616894668,
+    "on_time_pct": 100.0,
+    "sim_s": 0.046748542052228004
+   },
+   "slot300_aff": {
+    "avg_pick_travel_m": 73.56367567567578,
+    "picker_travel_km": 136.09280000000018,
+    "picker_util_pct": 53.67297721115871,
+    "on_time_pct": 100.0,
+    "sim_s": 0.045168957964051515
+   },
+   "slot_all": {
+    "avg_pick_travel_m": 58.995783783783814,
+    "picker_travel_km": 109.14220000000006,
+    "picker_util_pct": 48.07979883990475,
+    "on_time_pct": 100.0,
+    "sim_s": 0.048226832994259894
+   },
+   "all300": {
+    "avg_pick_travel_m": 39.98140540540548,
+    "picker_travel_km": 73.96560000000014,
+    "picker_util_pct": 40.653063909857664,
+    "on_time_pct": 100.0,
+    "sim_s": 0.24456233403179795
+   }
+  },
+  {
+   "seed": 8,
+   "orders": 619,
+   "lines": 2042,
+   "slotting": {
+    "slot300": {
+     "moves": 300,
+     "move_travel_km": 33.3596,
+     "expected_reduction_pct": 40.27888444172732,
+     "solve_s": 12.737956208002288
+    },
+    "slot300_aff": {
+     "moves": 300,
+     "move_travel_km": 33.9032,
+     "expected_reduction_pct": 38.04128698763863,
+     "solve_s": 12.809315417020116
+    },
+    "slot_all": {
+     "moves": 820,
+     "move_travel_km": 75.6044,
+     "expected_reduction_pct": 48.40553904013649,
+     "solve_s": 0.841400750039611
+    }
+   },
+   "baseline": {
+    "avg_pick_travel_m": 95.57356435643568,
+    "picker_travel_km": 193.05860000000007,
+    "picker_util_pct": 67.61345292176222,
+    "on_time_pct": 100.0,
+    "sim_s": 0.045462041976861656
+   },
+   "route": {
+    "avg_pick_travel_m": 88.41742574257432,
+    "picker_travel_km": 178.60320000000013,
+    "picker_util_pct": 64.85816159528503,
+    "on_time_pct": 100.0,
+    "sim_s": 0.25558554101735353
+   },
+   "batch": {
+    "avg_pick_travel_m": 49.28405940594061,
+    "picker_travel_km": 99.55380000000004,
+    "picker_util_pct": 48.44658991591552,
+    "on_time_pct": 100.0,
+    "sim_s": 0.07254804100375623
+   },
+   "batch_route": {
+    "avg_pick_travel_m": 44.73326732673276,
+    "picker_travel_km": 90.36120000000017,
+    "picker_util_pct": 46.71687557163338,
+    "on_time_pct": 100.0,
+    "sim_s": 0.24568262498360127
+   },
+   "slot300": {
+    "avg_pick_travel_m": 65.07683168316822,
+    "picker_travel_km": 131.45519999999982,
+    "picker_util_pct": 54.96405858952795,
+    "on_time_pct": 100.0,
+    "sim_s": 0.061207624967209995
+   },
+   "slot300_aff": {
+    "avg_pick_travel_m": 66.58950495049488,
+    "picker_travel_km": 134.51079999999968,
+    "picker_util_pct": 55.55726306506692,
+    "on_time_pct": 100.0,
+    "sim_s": 0.0825506669934839
+   },
+   "slot_all": {
+    "avg_pick_travel_m": 55.92861386138615,
+    "picker_travel_km": 112.97580000000002,
+    "picker_util_pct": 51.279147144585366,
+    "on_time_pct": 100.0,
+    "sim_s": 0.05003699997905642
+   },
+   "all300": {
+    "avg_pick_travel_m": 35.501287128712974,
+    "picker_travel_km": 71.71260000000021,
+    "picker_util_pct": 42.48292269712726,
+    "on_time_pct": 100.0,
+    "sim_s": 0.2471995420055464
+   }
+  },
+  {
+   "seed": 9,
+   "orders": 584,
+   "lines": 1923,
+   "slotting": {
+    "slot300": {
+     "moves": 300,
+     "move_travel_km": 33.258799999999994,
+     "expected_reduction_pct": 40.027718024390815,
+     "solve_s": 11.804809625027701
+    },
+    "slot300_aff": {
+     "moves": 300,
+     "move_travel_km": 34.1944,
+     "expected_reduction_pct": 37.34643707360409,
+     "solve_s": 10.906716708035674
+    },
+    "slot_all": {
+     "moves": 811,
+     "move_travel_km": 73.7922,
+     "expected_reduction_pct": 47.625885812838355,
+     "solve_s": 0.8118783750105649
+    }
+   },
+   "baseline": {
+    "avg_pick_travel_m": 95.50271682340635,
+    "picker_travel_km": 182.79219999999975,
+    "picker_util_pct": 63.55619998884428,
+    "on_time_pct": 100.0,
+    "sim_s": 0.04106566699920222
+   },
+   "route": {
+    "avg_pick_travel_m": 88.43928944618587,
+    "picker_travel_km": 169.27279999999976,
+    "picker_util_pct": 60.855510777462264,
+    "on_time_pct": 100.0,
+    "sim_s": 0.2353231660090387
+   },
+   "batch": {
+    "avg_pick_travel_m": 52.563427377220776,
+    "picker_travel_km": 100.60640000000056,
+    "picker_util_pct": 46.788309242052165,
+    "on_time_pct": 100.0,
+    "sim_s": 0.06138104200363159
+   },
+   "batch_route": {
+    "avg_pick_travel_m": 46.432079414838256,
+    "picker_travel_km": 88.87100000000042,
+    "picker_util_pct": 44.335946442259804,
+    "on_time_pct": 100.0,
+    "sim_s": 0.22212129103718325
+   },
+   "slot300": {
+    "avg_pick_travel_m": 63.310240334378335,
+    "picker_travel_km": 121.17580000000014,
+    "picker_util_pct": 50.49034689221118,
+    "on_time_pct": 100.0,
+    "sim_s": 0.040261999994982034
+   },
+   "slot300_aff": {
+    "avg_pick_travel_m": 66.04461859979102,
+    "picker_travel_km": 126.4094,
+    "picker_util_pct": 51.41803867568115,
+    "on_time_pct": 100.0,
+    "sim_s": 0.05817249999381602
+   },
+   "slot_all": {
+    "avg_pick_travel_m": 52.44106583072104,
+    "picker_travel_km": 100.37220000000006,
+    "picker_util_pct": 46.431342967827334,
+    "on_time_pct": 100.0,
+    "sim_s": 0.03988441696856171
+   },
+   "all300": {
+    "avg_pick_travel_m": 36.39634273772212,
+    "picker_travel_km": 69.66260000000014,
+    "picker_util_pct": 39.67812748524761,
+    "on_time_pct": 100.0,
+    "sim_s": 0.2132548749796115
+   }
+  },
+  {
+   "seed": 10,
+   "orders": 523,
+   "lines": 1799,
+   "slotting": {
+    "slot300": {
+     "moves": 300,
+     "move_travel_km": 33.6102,
+     "expected_reduction_pct": 39.67079820053076,
+     "solve_s": 11.140512209036388
+    },
+    "slot300_aff": {
+     "moves": 300,
+     "move_travel_km": 33.5038,
+     "expected_reduction_pct": 37.37678020618928,
+     "solve_s": 10.518312542000785
+    },
+    "slot_all": {
+     "moves": 819,
+     "move_travel_km": 73.6052,
+     "expected_reduction_pct": 47.285025976891546,
+     "solve_s": 0.8984498329809867
+    }
+   },
+   "baseline": {
+    "avg_pick_travel_m": 100.19286510590857,
+    "picker_travel_km": 179.74599999999998,
+    "picker_util_pct": 61.61093362438055,
+    "on_time_pct": 100.0,
+    "sim_s": 0.039735250000376254
+   },
+   "route": {
+    "avg_pick_travel_m": 89.81794871794862,
+    "picker_travel_km": 161.13339999999982,
+    "picker_util_pct": 57.917873568939456,
+    "on_time_pct": 100.0,
+    "sim_s": 0.22776066599180922
+   },
+   "batch": {
+    "avg_pick_travel_m": 54.25797101449275,
+    "picker_travel_km": 97.3388,
+    "picker_util_pct": 44.878204762781145,
+    "on_time_pct": 100.0,
+    "sim_s": 0.05724795797141269
+   },
+   "batch_route": {
+    "avg_pick_travel_m": 46.98182831661093,
+    "picker_travel_km": 84.28540000000001,
+    "picker_util_pct": 42.358530579368605,
+    "on_time_pct": 100.0,
+    "sim_s": 0.2074666250264272
+   },
+   "slot300": {
+    "avg_pick_travel_m": 63.335785953177336,
+    "picker_travel_km": 113.62440000000014,
+    "picker_util_pct": 47.4392769891529,
+    "on_time_pct": 100.0,
+    "sim_s": 0.03622495802119374
+   },
+   "slot300_aff": {
+    "avg_pick_travel_m": 67.25741360089197,
+    "picker_travel_km": 120.65980000000019,
+    "picker_util_pct": 48.75263445410794,
+    "on_time_pct": 100.0,
+    "sim_s": 0.036267500021494925
+   },
+   "slot_all": {
+    "avg_pick_travel_m": 53.75440356744706,
+    "picker_travel_km": 96.43540000000004,
+    "picker_util_pct": 43.41646022157629,
+    "on_time_pct": 100.0,
+    "sim_s": 0.035999791987705976
+   },
+   "all300": {
+    "avg_pick_travel_m": 36.490189520624455,
+    "picker_travel_km": 65.46340000000028,
+    "picker_util_pct": 37.54675596991979,
+    "on_time_pct": 100.0,
+    "sim_s": 0.20833937503630295
+   }
+  }
+ ]
+}

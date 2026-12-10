@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import math
 from collections import defaultdict
-from collections.abc import Callable, Generator, Sequence
+from collections.abc import Generator
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -37,11 +37,10 @@ from twin.domain import (
     TruckAppointment,
 )
 from twin.layout import Layout, Loc
-from twin.opt.routing import s_shape
+from twin.opt.routing import Batcher, PickRequest, Sequencer, s_shape, single_orders
 from twin.rng import stream
 from twin.sim.kpi import KPI_NAMES, KpiSample
 
-Sequencer = Callable[[Layout, Sequence[StorageBin]], list[StorageBin]]
 Proc = Generator[simpy.Event, Any, None]
 
 
@@ -112,12 +111,14 @@ class HubSim:
         data: Dataset,
         *,
         sequencer: Sequencer = s_shape,
+        batcher: Batcher = single_orders,
         horizon_s: float | None = None,
     ) -> None:
         self.layout = layout
         self.data = data
         self.t = layout.timing
         self.sequencer = sequencer
+        self.batcher = batcher
         self.horizon = horizon_s if horizon_s is not None else layout.shift_seconds + 6 * 3600
         self.env = simpy.Environment()
         self.products: dict[str, Product] = {p.id: p for p in data.products}
@@ -300,13 +301,30 @@ class HubSim:
                 self.counters["waves"] = wave
                 for st in batch:
                     st.released_at = self.env.now
-                    self.env.process(self._pick_order(st))
+                by_id = {st.order.id: st for st in batch}
+                requests = [
+                    PickRequest(st.order.id, len(st.order.lines), self._likely_bins(st))
+                    for st in batch
+                ]
+                for group in self.batcher(self.layout, requests):
+                    self.counters["pick_tours"] += 1
+                    self.env.process(self._pick_tour([by_id[i] for i in group]))
             yield self.env.timeout(self.t.wave_interval_s)
 
     def _rush_release(self, st: OrderState) -> Proc:
         yield self.env.timeout(max(0.0, st.order.release_s - self.env.now))
         st.released_at = self.env.now
-        yield from self._pick_order(st)
+        self.counters["pick_tours"] += 1
+        yield from self._pick_tour([st])
+
+    def _likely_bins(self, st: OrderState) -> tuple[StorageBin, ...]:
+        """Bins the allocation would use now (smallest handling unit first), without reserving."""
+        out = []
+        for line in st.order.lines:
+            held = [h for b in self.stock[line.product_id] if (h := self.bin_hu[b]) and h.qty > 0]
+            if held:
+                out.append(self.bins[min(held, key=lambda h: (h.qty, h.bin_id)).bin_id])
+        return tuple(out)
 
     def _allocate(self, st: OrderState) -> dict[str, list[tuple[str, int]]]:
         """Reserve stock per line, smallest handling units first. Returns bin -> [(line, qty)]."""
@@ -338,10 +356,14 @@ class HubSim:
                 st.picked_lines += 1
         return plan
 
-    def _pick_order(self, st: OrderState) -> Proc:
+    def _pick_tour(self, group: list[OrderState]) -> Proc:
+        """One picker tour for one or more orders, then packing of each order."""
         pk: Mover = yield self.pickers.get()
-        self._start(pk, f"pick {st.order.id}")
-        plan = self._allocate(st)
+        self._start(pk, "pick " + ",".join(st.order.id for st in group))
+        plan: dict[str, list[tuple[str, int]]] = defaultdict(list)
+        for st in group:
+            for bin_id, entries in self._allocate(st).items():
+                plan[bin_id].extend(entries)
         route = self.sequencer(self.layout, [self.bins[b] for b in plan])
         for b in route:
             yield from self._move(pk, self.layout.bin_loc(b))
@@ -356,12 +378,13 @@ class HubSim:
             if hu is not None and hu.qty == 0:
                 self._clear(b.id)
         yield from self._move(pk, self.layout.pack_station)
-        yield self.env.timeout(self.t.pack_s_per_order * self._noise(pk))
-        self.picked_lines += st.picked_lines
+        for st in group:
+            yield self.env.timeout(self.t.pack_s_per_order * self._noise(pk))
+            self.picked_lines += st.picked_lines
+            st.staged_at = self.env.now
+            st.staged.succeed()
         self._finish(pk)
         yield self.pickers.put(pk)
-        st.staged_at = self.env.now
-        st.staged.succeed()
 
     def _outbound_truck(self, truck: TruckState) -> Proc:
         yield self.env.timeout(max(0.0, truck.appt.arrival_s - self.env.now))
