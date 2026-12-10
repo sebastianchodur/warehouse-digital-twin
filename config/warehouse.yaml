@@ -1,0 +1,42 @@
+# Hub Žilina: layout, resources and timing. Distances in metres, times in seconds.
+warehouse:
+  id: ZA01
+  name: Hub Zilina
+  shift_start: "06:00"
+  shift_end: "22:00"
+
+layout:
+  aisles: 8
+  bays_per_side: 42
+  levels: 3
+  bay_width_m: 2.8
+  aisle_width_m: 3.4
+  rack_depth_m: 1.2
+  cross_aisle_width_m: 4.0
+  wall_margin_m: 2.0
+  level_max_weight_kg: [1500, 1000, 700]
+  lift_s_per_level: 9
+
+docks:
+  count: 3
+  front_offset_m: 14
+
+pack_station:
+  front_offset_m: 7
+
+resources:
+  forklifts: {count: 3, speed_mps: 2.2}
+  pickers: {count: 8, speed_mps: 1.1}
+
+timing:
+  unload_s_per_hu: 50
+  load_s_per_pallet: 45
+  lines_per_pallet: 6
+  pick_s_per_line: 22
+  pick_s_per_unit: 1.5
+  pack_s_per_order: 60
+  wave_interval_s: 900
+  kpi_interval_s: 300
+  on_time_tolerance_s: 900
+  outbound_arrival_before_departure_s: 3600
+  outbound_leave_early_s: 1800
