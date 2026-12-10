@@ -12,8 +12,8 @@ The full plan is in [docs/PLAN.md](docs/PLAN.md), and decisions with their reaso
 |---|---|---|
 | M1 | Hub layout, data generator, hub simulation, KPIs, Postgres | done |
 | M2 | Slotting and pick-route solvers, benchmark | done |
-| M3 | Network, road distances, fleet, tour solver | next |
-| M4 | Dock scheduling, disruptions, forkable scenarios | planned |
+| M3 | Network, road distances, fleet, tour solver | done |
+| M4 | Dock scheduling, disruptions, forkable scenarios | next |
 | M5 | Dispatcher agent, approval flow, trace | planned |
 | M6 | Web UI: network map, hub floor plan, chat | planned |
 | M7 | Agent eval suite, CI | planned |
@@ -62,6 +62,27 @@ What the table shows, and what it does not:
 
 Reproduce: `cd backend && uv run python ../benchmarks/run_all.py` (about 80 s on 4 cores). Raw numbers per seed are in [benchmarks/results.json](benchmarks/results.json).
 
+## The network (M3)
+
+- Hub in Zilina, depots in Bratislava, Kosice, Banska Bystrica, Brno and Ostrava, five supplier towns and 60 customers in real towns around the depots. The companies are fictional.
+- Road times, distances and route shapes are real: computed once from OpenStreetMap with OSRM ([scripts/fetch_roads.py](scripts/fetch_roads.py)) and stored in [data/road_matrix.json](data/road_matrix.json). The app needs no map service at run time. OSRM times are for cars, so truck times are 1.25 times longer.
+- Linehaul trucks leave the hub when the hub has loaded them, drive to their depot and back. Where one truck can do two runs a day, its return trip is the arrival for the second run. A delay on the road therefore reaches the hub's dock schedule and outbound orders; a test checks this with a slow motorway corridor.
+- Depot trucks deliver yesterday's orders to customers within their time windows. The OR-Tools solver plans the tours with truck capacities and soft time windows.
+
+<!-- tours:start -->
+Delivery tours of all five depots for one day, driven in the simulation with random travel variation, 10 seeds. About 60 customer stops and 258 pallets a day; 4 trucks of 18 pallets per depot.
+
+| Method | Kilometres a day | Change vs booking order (range) | Trucks used | On-time stops | Late minutes |
+|---|---:|---:|---:|---:|---:|
+| Booking order, trucks filled one after another | 4,228 | - | 17.8 | 81.1 % | 1132 |
+| Nearest neighbour | 3,027 | -28.3 % (-33.9 to -22.5) | 17.3 | 89.3 % | 430 |
+| OR-Tools routing with time windows | 2,681 | -36.5 % (-42.9 to -32.8) | 17.2 | 98.8 % | 7 |
+
+Stops that did not fit on any truck over all 10 days (Booking order: 1). Those stops are not driven, so their kilometres and lateness are missing from that row.
+<!-- tours:end -->
+
+`uv run twin tower --seed 4` simulates one day of hub and network together (about 100 ms).
+
 ## Running it
 
 Requires Docker and [uv](https://docs.astral.sh/uv/).
@@ -78,4 +99,4 @@ uv run pytest
 
 ## Stack
 
-Python 3.12, SimPy, OR-Tools (routing and min-cost flow), NumPy, Pydantic v2, SQLAlchemy 2, Alembic, Postgres 17, pytest, ruff, mypy. Planned: FastAPI, Anthropic API, React, TypeScript, PixiJS.
+Python 3.12, SimPy, OR-Tools (routing, vehicle routing with time windows, min-cost flow), OpenStreetMap road data via OSRM, NumPy, Pydantic v2, SQLAlchemy 2, Alembic, Postgres 17, pytest, ruff, mypy. Planned: FastAPI, Anthropic API, React, TypeScript, PixiJS.

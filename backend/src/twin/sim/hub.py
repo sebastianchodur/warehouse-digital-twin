@@ -113,6 +113,7 @@ class HubSim:
         sequencer: Sequencer = s_shape,
         batcher: Batcher = single_orders,
         horizon_s: float | None = None,
+        env: simpy.Environment | None = None,
     ) -> None:
         self.layout = layout
         self.data = data
@@ -120,7 +121,11 @@ class HubSim:
         self.sequencer = sequencer
         self.batcher = batcher
         self.horizon = horizon_s if horizon_s is not None else layout.shift_seconds + 6 * 3600
-        self.env = simpy.Environment()
+        self.env = env or simpy.Environment()
+        # The network simulation can replace a truck's fixed arrival time with an event
+        # (a linehaul truck returning from a depot), and listens to departures.
+        self.arrival_events: dict[str, simpy.Event] = {}
+        self.departed: dict[str, simpy.Event] = {}
         self.products: dict[str, Product] = {p.id: p for p in data.products}
         self.bins: dict[str, StorageBin] = {b.id: b for b in layout.bins}
         self.bin_hu: dict[str, StoredHu | None] = {b.id: None for b in layout.bins}
@@ -243,7 +248,7 @@ class HubSim:
 
     # -------------------------------------------------------------- processes
     def _inbound_truck(self, truck: TruckState) -> Proc:
-        yield self.env.timeout(max(0.0, truck.appt.arrival_s - self.env.now))
+        yield from self._arrive(truck)
         yield from self._take_door(truck)
         delivery = self.inbound.get(truck.appt.id)
         hus = delivery.hus if delivery else ()
@@ -252,6 +257,7 @@ class HubSim:
             self.env.process(self._unload_putaway(hu, truck, ev))
         yield self.env.all_of(unloaded)
         truck.departed_at = self.env.now
+        self.departed[truck.appt.id].succeed(self.env.now)
         self._free_door(truck)
 
     def _unload_putaway(self, hu: HandlingUnit, truck: TruckState, unloaded: simpy.Event) -> Proc:
@@ -387,7 +393,7 @@ class HubSim:
         yield self.pickers.put(pk)
 
     def _outbound_truck(self, truck: TruckState) -> Proc:
-        yield self.env.timeout(max(0.0, truck.appt.arrival_s - self.env.now))
+        yield from self._arrive(truck)
         yield from self._take_door(truck)
         loads = [self.env.process(self._load_order(st, truck)) for st in truck.orders]
         if loads:
@@ -395,6 +401,7 @@ class HubSim:
         planned = truck.appt.planned_departure_s or self.env.now
         yield self.env.timeout(max(0.0, planned - self.t.outbound_leave_early_s - self.env.now))
         truck.departed_at = self.env.now
+        self.departed[truck.appt.id].succeed(self.env.now)
         on_time = self.env.now <= planned + self.t.on_time_tolerance_s
         for st in truck.orders:
             st.on_time = on_time
@@ -463,7 +470,22 @@ class HubSim:
         return KpiSample(t_s=now, values=values)
 
     # -------------------------------------------------------------------- run
+    def _arrive(self, truck: TruckState) -> Proc:
+        event = self.arrival_events.get(truck.appt.id)
+        if event is not None:
+            yield event
+        else:
+            yield self.env.timeout(max(0.0, truck.appt.arrival_s - self.env.now))
+
     def run(self) -> HubResult:
+        """Run the hub alone until every truck has left."""
+        self.start()
+        self.env.run(until=self.env.any_of([self.done, self.sampler]))
+        return self.finish()
+
+    def start(self) -> None:
+        """Create all processes without running the clock (used when the network shares it)."""
+        self.departed = {a: self.env.event() for a in self.trucks}
         for truck in self.trucks.values():
             proc = (
                 self._inbound_truck
@@ -478,9 +500,10 @@ class HubSim:
         for d in self.data.disruptions:
             if d.kind is DisruptionKind.FORKLIFT_BREAKDOWN:
                 self.env.process(self._breakdown(d.at_s, d.duration_s))
-        sampler = self.env.process(self._sampler())
-        done = self.env.all_of([self.env.process(self._watch_trucks())])
-        self.env.run(until=self.env.any_of([done, sampler]))
+        self.sampler = self.env.process(self._sampler())
+        self.done = self.env.process(self._watch_trucks())
+
+    def finish(self) -> HubResult:
         self.samples.append(self.sample())
         return self._result()
 

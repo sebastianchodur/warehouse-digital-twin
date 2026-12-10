@@ -1,0 +1,92 @@
+# Network around the Zilina hub. Coordinates are real town centres (lat, lon);
+# all companies are fictional. Road times and distances come from
+# data/road_matrix.json (OpenStreetMap, see scripts/fetch_roads.py).
+
+hub: {id: ZA, name: Zilina hub, lat: 49.2231, lon: 18.7394}
+
+depots:
+  - {id: BA, name: Bratislava, lat: 48.1486, lon: 17.1077}
+  - {id: KE, name: Kosice, lat: 48.7164, lon: 21.2611}
+  - {id: BB, name: Banska Bystrica, lat: 48.7363, lon: 19.1462}
+  - {id: BRNO, name: Brno, lat: 49.1951, lon: 16.6068}
+  - {id: OSTRAVA, name: Ostrava, lat: 49.8209, lon: 18.2625}
+
+suppliers:
+  - {id: TRNAVA, name: Trnava, lat: 48.3774, lon: 17.5883}
+  - {id: NITRA, name: Nitra, lat: 48.3069, lon: 18.0864}
+  - {id: POVAZSKA_BYSTRICA, name: Povazska Bystrica, lat: 49.1214, lon: 18.4206}
+  - {id: KYSUCKE_NOVE_MESTO, name: Kysucke Nove Mesto, lat: 49.3006, lon: 18.7864}
+  - {id: MARTIN, name: Martin, lat: 49.0665, lon: 18.9220}
+
+# Customer towns served by each depot (one fictional customer per town).
+towns:
+  BA:
+    - [Pezinok, 48.2894, 17.2664]
+    - [Senec, 48.2194, 17.4000]
+    - [Malacky, 48.4361, 17.0217]
+    - [Stupava, 48.2744, 17.0317]
+    - [Modra, 48.3339, 17.3075]
+    - [Samorin, 48.0300, 17.3097]
+    - [Dunajska Streda, 47.9925, 17.6200]
+    - [Galanta, 48.1903, 17.7261]
+    - [Piestany, 48.5917, 17.8267]
+    - [Hlohovec, 48.4253, 17.8031]
+    - [Sered, 48.2875, 17.7347]
+    - [Skalica, 48.8450, 17.2269]
+  KE:
+    - [Presov, 48.9986, 21.2394]
+    - [Michalovce, 48.7547, 21.9183]
+    - [Spisska Nova Ves, 48.9447, 20.5617]
+    - [Roznava, 48.6603, 20.5317]
+    - [Trebisov, 48.6283, 21.7181]
+    - [Moldava nad Bodvou, 48.6142, 20.9997]
+    - [Secovce, 48.7006, 21.6578]
+    - [Bardejov, 49.2925, 21.2761]
+    - [Humenne, 48.9375, 21.9067]
+    - [Vranov nad Toplou, 48.8883, 21.6844]
+    - [Levoca, 49.0250, 20.5883]
+    - [Sabinov, 49.1031, 21.0981]
+  BB:
+    - [Zvolen, 48.5744, 19.1236]
+    - [Brezno, 48.8061, 19.6383]
+    - [Ziar nad Hronom, 48.5917, 18.8533]
+    - [Banska Stiavnica, 48.4497, 18.9100]
+    - [Detva, 48.5578, 19.4192]
+    - [Lucenec, 48.3306, 19.6667]
+    - [Rimavska Sobota, 48.3814, 20.0228]
+    - [Kremnica, 48.7047, 18.9183]
+    - [Krupina, 48.3550, 19.0661]
+    - [Hrinova, 48.5778, 19.5253]
+    - [Revuca, 48.6833, 20.1167]
+    - [Poltar, 48.4308, 19.7944]
+  BRNO:
+    - [Blansko, 49.3631, 16.6444]
+    - [Vyskov, 49.2775, 16.9989]
+    - [Kurim, 49.2986, 16.5314]
+    - [Tisnov, 49.3486, 16.4244]
+    - [Hodonin, 48.8489, 17.1325]
+    - [Breclav, 48.7589, 16.8822]
+    - [Boskovice, 49.4875, 16.6600]
+    - [Zidlochovice, 49.0394, 16.6189]
+    - [Slavkov u Brna, 49.1533, 16.8764]
+    - [Ivancice, 49.1014, 16.3775]
+    - [Rosice, 49.1825, 16.3881]
+    - [Slapanice, 49.1686, 16.7275]
+  OSTRAVA:
+    - [Havirov, 49.7797, 18.4369]
+    - [Karvina, 49.8540, 18.5417]
+    - [Frydek-Mistek, 49.6881, 18.3536]
+    - [Opava, 49.9381, 17.9044]
+    - [Trinec, 49.6776, 18.6708]
+    - [Novy Jicin, 49.5944, 18.0103]
+    - [Koprivnice, 49.5994, 18.1447]
+    - [Bohumin, 49.9042, 18.3575]
+    - [Orlova, 49.8453, 18.4303]
+    - [Hlucin, 49.8972, 18.1903]
+    - [Pribor, 49.6408, 18.1450]
+    - [Frydlant nad Ostravici, 49.5928, 18.3597]
+
+fleet:
+  linehaul: {capacity_pallets: 33, unload_s: 2700}
+  delivery: {per_depot: 4, capacity_pallets: 18, start: "07:00", end: "17:00",
+             service_s_per_stop: 900, service_s_per_pallet: 120}

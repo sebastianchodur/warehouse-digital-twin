@@ -146,3 +146,18 @@ class Dataset(Frozen):
     inbound: tuple[InboundDelivery, ...]
     orders: tuple[OutboundOrder, ...]
     disruptions: tuple[Disruption, ...]
+
+
+class DeliveryStop(Frozen):
+    """One customer delivery from a depot: yesterday's orders for that customer."""
+
+    id: str
+    customer_id: str
+    node_id: str
+    depot: str
+    pallets: int = Field(gt=0)
+    window_start_s: float
+    window_end_s: float
+    booked_s: float = Field(
+        description="Earliest order release; the booking-order baseline uses it"
+    )

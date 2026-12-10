@@ -22,13 +22,24 @@ from pathlib import Path
 from typing import Any
 
 from twin.datagen import DemandConfig, make_dataset
+from twin.datagen.deliveries import make_deliveries
 from twin.layout import load_layout
+from twin.network import load_network
 from twin.opt.routing import batch_orders, tsp
 from twin.opt.slotting import apply_plan, optimize_slotting
+from twin.opt.tours import booking_order, nearest_neighbour, plan_tours
 from twin.sim.hub import run_hub
+from twin.sim.tower import run_day
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "config" / "warehouse.yaml"
+NETWORK = ROOT / "config" / "network.yaml"
+MATRIX = ROOT / "data" / "road_matrix.json"
+TOUR_METHODS = [
+    ("booking", "Booking order, trucks filled one after another"),
+    ("nearest", "Nearest neighbour"),
+    ("solver", "OR-Tools routing with time windows"),
+]
 HISTORY_DAYS, TEST_DAY, MAX_MOVES = 5, 6, 300
 METRICS = ("avg_pick_travel_m", "picker_travel_km", "picker_util_pct", "on_time_pct")
 
@@ -100,6 +111,78 @@ def run_seed(seed: int) -> dict[str, Any]:
     return out
 
 
+def _nearest(stops, trucks, **kw):  # type: ignore[no-untyped-def]
+    return nearest_neighbour(stops, trucks, distance=kw["distance"])
+
+
+def run_tours(seed: int) -> dict[str, Any]:
+    """Delivery tours of all five depots for one day, driven in the simulation."""
+    layout = load_layout(CONFIG)
+    network = load_network(NETWORK, MATRIX)
+    cfg = DemandConfig(disruptions=False)
+    day = make_dataset(seed, layout, day=TEST_DAY, cfg=cfg)
+    deliveries = make_deliveries(seed, TEST_DAY, network, cfg)
+    out: dict[str, Any] = {
+        "seed": seed,
+        "stops": len(deliveries),
+        "pallets": sum(s.pallets for s in deliveries),
+    }
+    planners = {"booking": booking_order, "nearest": _nearest, "solver": plan_tours}
+    keys = ("delivery_km", "delivery_trucks", "delivery_on_time_pct", "delivery_late_min")
+    for name, planner in planners.items():
+        r = run_day(layout, network, day, deliveries, planner=planner).network
+        unassigned = sum(len(p.unassigned) for p in r.plans.values())
+        out[name] = {k: r.final[k] for k in keys} | {"unassigned": unassigned}
+    return out
+
+
+def tour_table(results: list[dict[str, Any]]) -> str:
+    stops = statistics.mean(r["stops"] for r in results)
+    pallets = statistics.mean(r["pallets"] for r in results)
+    lines = [
+        f"Delivery tours of all five depots for one day, driven in the simulation with random "
+        f"travel variation, {len(results)} seeds. About {stops:.0f} customer stops and "
+        f"{pallets:.0f} pallets a day; 4 trucks of 18 pallets per depot.",
+        "",
+        "| Method | Kilometres a day | Change vs booking order (range) | Trucks used "
+        "| On-time stops | Late minutes |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for name, label in TOUR_METHODS:
+        km = statistics.mean(r[name]["delivery_km"] for r in results)
+        chg = [100 * (r[name]["delivery_km"] / r["booking"]["delivery_km"] - 1) for r in results]
+        change = (
+            "-"
+            if name == "booking"
+            else f"{statistics.mean(chg):+.1f} % ({min(chg):+.1f} to {max(chg):+.1f})"
+        )
+        trucks = statistics.mean(r[name]["delivery_trucks"] for r in results)
+        on_time = statistics.mean(r[name]["delivery_on_time_pct"] for r in results)
+        late = statistics.mean(r[name]["delivery_late_min"] for r in results)
+        lines.append(
+            f"| {label} | {km:,.0f} | {change} | {trucks:.1f} | {on_time:.1f} % | {late:.0f} |"
+        )
+    missing = {label: sum(r[n]["unassigned"] for r in results) for n, label in TOUR_METHODS}
+    if any(missing.values()):
+        parts = [f"{label.split(',')[0]}: {n}" for label, n in missing.items() if n]
+        lines += [
+            "",
+            f"Stops that did not fit on any truck over all {len(results)} days ("
+            + "; ".join(parts)
+            + "). Those stops are not driven, so their kilometres and lateness are missing "
+            "from that row.",
+        ]
+    return "\n".join(lines)
+
+
+def _replace(text: str, name: str, md: str) -> str:
+    start, end = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
+    if start not in text or end not in text:
+        return text
+    head, rest = text.split(start, 1)
+    return head + start + "\n" + md + "\n" + end + rest.split(end, 1)[1]
+
+
 def summarize(results: list[dict[str, Any]]) -> list[dict[str, Any]]:
     rows = []
     for name, label in POLICIES:
@@ -162,6 +245,7 @@ def main() -> None:
     t0 = time.perf_counter()
     with ProcessPoolExecutor(args.workers) as pool:
         results = sorted(pool.map(run_seed, range(1, args.seeds + 1)), key=lambda r: r["seed"])
+        tours = sorted(pool.map(run_tours, range(1, args.seeds + 1)), key=lambda r: r["seed"])
     rows = summarize(results)
     (ROOT / "benchmarks" / "results.json").write_text(
         json.dumps(
@@ -174,18 +258,17 @@ def main() -> None:
                 },
                 "summary": rows,
                 "per_seed": results,
+                "tours_per_seed": tours,
             },
             indent=1,
         )
     )
-    md = table(rows, args.seeds)
+    md, md_tours = table(rows, args.seeds), tour_table(tours)
     readme = ROOT / "README.md"
-    text = readme.read_text()
-    start, end = "<!-- bench:start -->", "<!-- bench:end -->"
-    if start in text and end in text:
-        head, rest = text.split(start, 1)
-        readme.write_text(head + start + "\n" + md + "\n" + end + rest.split(end, 1)[1])
+    readme.write_text(_replace(_replace(readme.read_text(), "bench", md), "tours", md_tours))
     print(md)
+    print()
+    print(md_tours)
     print(f"\n{args.seeds} seeds in {time.perf_counter() - t0:.0f} s")
 
 

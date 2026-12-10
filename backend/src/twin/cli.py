@@ -42,6 +42,33 @@ def cmd_simulate(args: argparse.Namespace) -> None:
         print(f"Saved as sim_run {rid}")
 
 
+def cmd_tower(args: argparse.Namespace) -> None:
+    from twin.datagen.deliveries import make_deliveries
+    from twin.network import load_network
+    from twin.sim.tower import run_day
+
+    layout = load_layout(args.config)
+    network = load_network(ROOT / "config" / "network.yaml", ROOT / "data" / "road_matrix.json")
+    cfg = DemandConfig(disruptions=not args.no_disruptions)
+    data = make_dataset(args.seed, layout, day=args.day, cfg=cfg)
+    t0 = time.perf_counter()
+    r = run_day(layout, network, data, make_deliveries(args.seed, args.day, network, cfg))
+    print(
+        f"Control tower day: seed {args.seed}, simulated in {(time.perf_counter() - t0) * 1000:.0f} ms"
+    )
+    print("Hub")
+    for k in ("orders", "on_time_pct", "avg_pick_travel_m", "dock_wait_min"):
+        print(f"  {k:<22} {_fmt(r.hub.final[k])}")
+    print("Network")
+    for k, v in r.network.final.items():
+        print(f"  {k:<22} {_fmt(v)}")
+    for run in r.network.runs:
+        late = run.delay_s or 0
+        print(
+            f"  {run.vehicle:<14} {run.appt.id:<16} {late / 60:5.0f} min late at {run.appt.site_id}"
+        )
+
+
 def cmd_load_master(args: argparse.Namespace) -> None:
     from twin.db import engine
     from twin.db.store import load_master
@@ -66,6 +93,11 @@ def main() -> None:
     s.add_argument("--save", action="store_true", help="store the run and KPIs in Postgres")
     s.add_argument("--label", default="")
     s.set_defaults(func=cmd_simulate)
+    tw = sub.add_parser("tower", help="simulate one day of the hub and the network")
+    tw.add_argument("--seed", type=int, default=1)
+    tw.add_argument("--day", type=int, default=1)
+    tw.add_argument("--no-disruptions", action="store_true")
+    tw.set_defaults(func=cmd_tower)
     m = sub.add_parser(
         "load-master", help="load layout, resources and product catalog into Postgres"
     )
