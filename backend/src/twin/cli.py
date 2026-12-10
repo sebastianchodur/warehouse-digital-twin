@@ -53,9 +53,8 @@ def cmd_tower(args: argparse.Namespace) -> None:
     data = make_dataset(args.seed, layout, day=args.day, cfg=cfg)
     t0 = time.perf_counter()
     r = run_day(layout, network, data, make_deliveries(args.seed, args.day, network, cfg))
-    print(
-        f"Control tower day: seed {args.seed}, simulated in {(time.perf_counter() - t0) * 1000:.0f} ms"
-    )
+    ms = (time.perf_counter() - t0) * 1000
+    print(f"Control tower day: seed {args.seed}, simulated in {ms:.0f} ms")
     print("Hub")
     for k in ("orders", "on_time_pct", "avg_pick_travel_m", "dock_wait_min"):
         print(f"  {k:<22} {_fmt(r.hub.final[k])}")
