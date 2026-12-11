@@ -24,7 +24,7 @@ type Scenario = {
 type RunOutput = { fork_time: string; scenarios: Scenario[]; ranking: { scenario_id: string; rank: number }[] }
 
 const EXAMPLES = [
-  'The 11:00 truck to Banská Bystrica is almost 3 hours late. What happens to today’s outbound orders and what do you recommend?',
+  'The truck to Banská Bystrica due at 12:00 is almost 3 hours late. What happens to today’s outbound orders and what do you recommend?',
   'Ako sme na tom teraz? Stručne.',
 ]
 

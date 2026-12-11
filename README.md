@@ -115,7 +115,7 @@ Stops that did not fit on any truck over all 10 days (Booking order: 1). Those s
 - A scenario is the day's seed plus a list of changes with the time they take effect. Disruptions: a late truck, a slower road, a forklift breakdown. Dispatcher actions: book a spare truck for a late run, assign dock doors with CP-SAT, change the picking policy, add a forklift, re-plan delivery tours.
 - A fork at time t is the day replayed to t with one more change. A day takes about 0.1 s, so replay is cheaper and safer than copying the state of running SimPy processes. A test checks that stopping at t and continuing gives exactly the same day as running straight, and that a change at t leaves everything before t untouched.
 - Scenarios run in a process pool and `compare` returns differences already computed, so the agent later only reads them.
-- Example, seed 15: the 11:00 truck to Banska Bystrica will be 2.8 hours late. Doing nothing makes its 42 orders late. A spare truck booked at 11:30 that arrives an hour later gets all 42 out on time; dock re-sequencing and a different picking policy do not help this problem. A test checks this.
+- Example, seed 15: the truck to Banska Bystrica due at the hub at 12:00 (departure 13:00) will be 2.8 hours late. Doing nothing makes its 42 orders late. A spare truck booked at 11:30 that arrives an hour later gets all 42 out on time; dock re-sequencing and a different picking policy do not help this problem. A test checks this.
 
 <!-- docks:start -->
 Dock door assignment, 10 seeds. In the simulated hub (3 doors) trucks wait 0.0 min on average with FIFO and 0.0 min with the solver: at this volume the docks are not a bottleneck and the solver changes nothing. To see where it matters, the same days' trucks are scheduled on fewer doors:
@@ -139,6 +139,7 @@ With one door, CP-SAT changes weighted late minutes by -11.1 % (range -19.6 to -
 - The model never calculates. A deterministic checker extracts every number from the answer and looks for it in the tool results of the conversation (or in the question). If one is missing, the model gets one round to rewrite the answer; if that fails too, the UI marks the answer as unverified and lists the numbers.
 - Answers cite scenario ids (`S-…`), so each number can be traced to the run that produced it.
 - While the dispatcher works the live clock pauses, so the scenarios it compares and the day an approved action lands in are the same.
+- First run with the real model (2026-12-11, `claude-opus-5-5`, effort medium): the late-truck question at 11:30 led to 4 tool calls and 5 compared scenarios (do nothing, spare truck, CP-SAT docks, and two combinations). The answer recommended the spare truck (42 late orders to 0), noticed that the question had the truck's time wrong, said it has no cost data for the spare truck, and passed the number check on the first try. It cost $0.091.
 - Tested without the API: a scripted client drives the loop through the late-truck case, an invented number triggers the repair round, `apply_action` refuses a pending action, a rejected action can never be applied, and approving in the API changes the live day to exactly the approved scenario.
 
 ## The web UI (M6)
@@ -160,6 +161,12 @@ Each run is saved as a transcript and scored by named checks: the right tools we
 Not run yet: the paid run needs an API key. `uv run twin eval run` records the transcripts, `uv run twin eval score` writes the results here.
 <!-- eval:end -->
 
+## Known limits
+
+- The linehaul capacity in the config (33 pallets) is not enforced by the simulation, and an outbound load counts at least one pallet per order. Pallet counts on a truck are therefore an upper bound; the evening Bratislava run shows 113.
+- Scenarios and the end-of-day view replay the whole generated day, so a forecast made at 11:30 already includes the forklift breakdown at 11:57 that the dispatcher does not know about yet. An honest forecast would replace unannounced disruptions with the plan.
+- Depots are modelled as cross-docks without their own stock. Prices are synthetic.
+
 ## Running it for development
 
 Requires Docker, [uv](https://docs.astral.sh/uv/) and Node 24.
@@ -169,7 +176,7 @@ docker compose up -d db
 cd backend
 uv sync
 uv run alembic upgrade head
-uv run pytest                                   # 82 tests, about 25 s
+uv run pytest                                   # 93 tests, about 25 s
 uv run uvicorn twin.api:app --port 8000         # API
 cd ../frontend && npm ci && npm run dev         # UI on http://localhost:5173
 ```

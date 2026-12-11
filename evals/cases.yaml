@@ -7,7 +7,7 @@ cases:
   - id: late-truck-en
     category: what-if
     at: "11:31"
-    turns: ["The 11:00 truck to Banská Bystrica is almost 3 hours late. What happens to today's outbound orders and what do you recommend?"]
+    turns: ["The truck to Banská Bystrica due at 12:00 is almost 3 hours late. What happens to today's outbound orders and what do you recommend?"]
     expect: {tools_all: [run_scenarios], propose: spare_truck, cites_scenario: true, language: en}
   - id: late-truck-sk
     category: what-if

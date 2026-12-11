@@ -9,3 +9,5 @@ node_modules/
 dist/
 *.egg-info/
 results/local/
+.env.*
+!.env.example
