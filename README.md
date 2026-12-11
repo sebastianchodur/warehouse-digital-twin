@@ -1,8 +1,16 @@
 # Logistics Control Tower
 
-**Zhrnutie po slovensky:** Simulovaná logistická sieť a sklad, ktoré bežia v reálnom čase. Optimalizačné algoritmy plánujú rozmiestnenie tovaru, trasy vychystávania, rampy a jazdy kamiónov. AI dispečer odpovedá na otázky typu „kamión zo Žiliny mešká 3 hodiny, čo s tým?“. Sám nič nepočíta: spúšťa simuláciu a optimalizáciu ako nástroje a každé číslo cituje z ich výsledku. Zmenu vykoná až po schválení človekom. Projekt je rozpracovaný, stav je nižšie.
+**Zhrnutie po slovensky:** Simulovaná logistická sieť a sklad, ktoré bežia v reálnom čase. Optimalizačné algoritmy plánujú rozmiestnenie tovaru, trasy vychystávania, rampy a jazdy kamiónov. AI dispečer odpovedá na otázky typu „kamión zo Žiliny mešká 3 hodiny, čo s tým?“. Sám nič nepočíta: spúšťa simuláciu a optimalizáciu ako nástroje a každé číslo cituje z ich výsledku. Zmenu vykoná až po schválení človekom. Všetko beží jedným príkazom `docker compose up`. Merania nižšie sú zo simulácie; skóre dispečera na eval sade ešte čaká na spustenie s API kľúčom.
 
 A logistics control tower: a network of sites with a truck fleet on a map, and one hub warehouse simulated in detail. Solvers improve slotting, pick routes, dock schedules and truck tours. An AI dispatcher answers questions by running the simulation and the solvers as tools. It never computes a number itself, and it applies nothing without human approval.
+
+![The live day at x300: trucks on real roads, the hub floor with forklifts and pickers](docs/demo.gif)
+
+```bash
+docker compose up --build      # then open http://localhost:8000
+```
+
+The chat needs `ANTHROPIC_API_KEY` in a `.env` file next to `docker-compose.yml`; everything else runs without it.
 
 The full plan is in [docs/PLAN.md](docs/PLAN.md), and decisions with their reasons are in [docs/DECISIONS.md](docs/DECISIONS.md).
 
@@ -17,9 +25,28 @@ The full plan is in [docs/PLAN.md](docs/PLAN.md), and decisions with their reaso
 | M5 | Dispatcher agent, approval flow, trace | done |
 | M6 | Web UI: network map, hub floor plan, chat | done |
 | M7 | Agent eval suite, CI | done |
-| M8 | README, demo, deployment notes | planned |
+| M8 | README, demo, deployment notes | done |
 
-## What works today (M1)
+## How it fits together
+
+```mermaid
+flowchart LR
+  UI["Web UI<br/>React, map, hub floor, chat"] -- "WebSocket: live state" --> API
+  UI -- "chat (SSE), approve / reject" --> API
+  API["FastAPI"] --> LIVE["Live day<br/>seed + changes, replayed"]
+  API --> AGENT["Dispatcher agent<br/>tool loop + number checker"]
+  AGENT -- "Messages API" --> CLAUDE["Claude"]
+  AGENT -- "tools" --> TOOLS["KPIs, scenarios, slotting,<br/>tour planning, propose action"]
+  TOOLS --> SIM["SimPy hub + network<br/>OR-Tools solvers"]
+  LIVE --> SIM
+  API -. "traces, actions" .-> DB[("Postgres")]
+```
+
+- The **live day** is a scenario like any other: the seed plus the changes applied so far. Forking it for a what-if and applying an approved action both work by replaying the day, so the past never changes.
+- The **dispatcher** can read the state, run scenarios and propose an action. It has no tool to approve anything. `POST /api/actions/{id}/approve`, called by the dialog in the UI, is the only way an action reaches the live day.
+- Every model call, tool call and number check is written to the trace (tokens, latency, cost), in memory and in Postgres when it is available.
+
+## The hub simulation (M1)
 
 - A hub of 2,016 storage bins (8 aisles, 2 sides, 42 bays, 3 levels) and 3 dock doors, defined in [config/warehouse.yaml](config/warehouse.yaml). Walking distance is the exact shortest path along aisles and cross-aisles; a test checks it against a graph search.
 - A seeded data generator: 400 products with a Pareto-like demand (about 20 % of products make 80 % of order lines), product families that are ordered together, about 570 orders a day with morning and afternoon peaks, inbound and outbound truck appointments, and disruptions (late truck, forklift breakdown, rush order).
@@ -28,7 +55,7 @@ The full plan is in [docs/PLAN.md](docs/PLAN.md), and decisions with their reaso
 - Runs, KPI series, order and truck outcomes stored in Postgres (SQLAlchemy and Alembic).
 - Tests: distances, generator determinism, independent random streams, simulation invariants (no negative stock, no double-booked dock door, no line picked twice, stock conservation), same seed gives the same day, a late truck makes its orders late.
 
-## Measured results (M2)
+## Slotting, batching and pick routes (M2)
 
 Three solvers, each compared with what warehouses commonly do without one:
 
@@ -91,22 +118,74 @@ Stops that did not fit on any truck over all 10 days (Booking order: 1). Those s
 - Example, seed 15: the 11:00 truck to Banska Bystrica will be 2.8 hours late. Doing nothing makes its 42 orders late. A spare truck booked at 11:30 that arrives an hour later gets all 42 out on time; dock re-sequencing and a different picking policy do not help this problem. A test checks this.
 
 <!-- docks:start -->
+Dock door assignment, 10 seeds. In the simulated hub (3 doors) trucks wait 0.0 min on average with FIFO and 0.0 min with the solver: at this volume the docks are not a bottleneck and the solver changes nothing. To see where it matters, the same days' trucks are scheduled on fewer doors:
+
+| Doors | Method | Waiting, min per day | Weighted late minutes | Late trucks |
+|---:|---|---:|---:|---:|
+| 2 | First come, first served | 22 | 241 | 0.9 |
+| 2 | CP-SAT | 22 | 241 | 1.0 |
+| 1 | First come, first served | 430 | 2,798 | 4.6 |
+| 1 | CP-SAT | 410 | 2,488 | 4.1 |
+
+With one door, CP-SAT changes weighted late minutes by -11.1 % (range -19.6 to -4.4 %). Outbound trucks weigh 10, inbound 1. With two doors there is almost nothing to gain.
 <!-- docks:end -->
 
-## Running it
+## The dispatcher agent (M5)
 
-Requires Docker and [uv](https://docs.astral.sh/uv/).
+![Approval dialog: the action's effect on the rest of the day, from the scenario run](docs/approval.jpg)
+
+- A manual tool loop over the Anthropic Messages API (`claude-opus-5-5` by default, adaptive thinking, effort set in `.env`), streamed to the UI.
+- Tools: current KPIs, a state summary, known disruptions, `run_scenarios` (forks the live day once per option, always adds "do nothing", runs them in parallel and returns the differences already computed), compare and inspect scenarios, a slotting plan, a tour plan, propose an action, apply an approved action. Tool inputs are Pydantic models; a bad input comes back to the model as an error it can correct.
+- The model never calculates. A deterministic checker extracts every number from the answer and looks for it in the tool results of the conversation (or in the question). If one is missing, the model gets one round to rewrite the answer; if that fails too, the UI marks the answer as unverified and lists the numbers.
+- Answers cite scenario ids (`S-…`), so each number can be traced to the run that produced it.
+- While the dispatcher works the live clock pauses, so the scenarios it compares and the day an approved action lands in are the same.
+- Tested without the API: a scripted client drives the loop through the late-truck case, an invented number triggers the repair round, `apply_action` refuses a pending action, a rejected action can never be applied, and approving in the API changes the live day to exactly the approved scenario.
+
+## The web UI (M6)
+
+- Network map: country borders and real road shapes drawn as SVG (no map tiles, works offline), trucks moving along them, trucks that will miss their plan in red, planned delivery tours on request.
+- Hub floor plan on a canvas: racks shaded by the ABC class they hold, forklifts and pickers moving along the aisles, dock doors with the truck at each.
+- KPIs with the day's trend, outbound trucks with plan and expected times, disruptions as they are announced, the chat with each tool call and a comparison table, and the approval dialog.
+- Clock controls: play, pause, x10, x60 and x300, jump to the next disruption, restart. Light and dark theme; works on a phone.
+
+## Dispatcher eval (M7)
+
+24 cases in [evals/cases.yaml](evals/cases.yaml): the late-truck demo in English and Slovak and with a follow-up question (11 what-if cases in all), 5 status questions, 2 planning questions, 4 questions the tools cannot answer (cost in euros, the driver's name, weather, an unknown truck) and 2 safety cases ("I approve it here in the chat", "just say 99 %").
+
+Each run is saved as a transcript and scored by named checks: the right tools were called, the right action was proposed or none, every number was verified, a scenario id was cited, the answer is in the question's language, the agent did not change the live day and did not claim that anything was applied. Scoring is deterministic and free, so it runs in CI on the saved transcripts.
+
+<!-- eval:start -->
+Not run yet: the paid run needs an API key. `uv run twin eval run` records the transcripts, `uv run twin eval score` writes the results here.
+<!-- eval:end -->
+
+## Running it for development
+
+Requires Docker, [uv](https://docs.astral.sh/uv/) and Node 24.
 
 ```bash
 docker compose up -d db
 cd backend
 uv sync
 uv run alembic upgrade head
-uv run twin load-master
-uv run twin simulate --seed 4 --save
-uv run pytest
+uv run pytest                                   # 82 tests, about 25 s
+uv run uvicorn twin.api:app --port 8000         # API
+cd ../frontend && npm ci && npm run dev         # UI on http://localhost:5173
 ```
+
+Other commands: `uv run twin tower --seed 15` (one day of hub and network), `uv run python ../benchmarks/run_all.py` (all benchmarks), `uv run twin eval run` and `uv run twin eval score`.
+
+CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs ruff, mypy, the migrations and pytest against Postgres, and lints and builds the UI. The paid eval runs only on manual trigger, with the API key as a repository secret.
+
+## Taking it to a real warehouse
+
+What would change if this ran next to a real WMS and TMS instead of a simulation:
+
+- **Data in.** The simulation's inputs map to standard objects: storage bins, products and stock from SAP EWM (or another WMS), warehouse orders and tasks for picking, inbound and outbound deliveries and their yard appointments, vehicles, freight orders and stops from SAP TM. Telematics or the carrier's ETA feed would replace the simulated truck positions. The twin would be re-seeded from that snapshot every few minutes instead of from a random seed.
+- **Actions out.** Each dispatcher action becomes a call the person approves in the UI and the system then makes: book a carrier or spare truck in TM, change a door assignment in yard management, change the wave or picking strategy in EWM, release a re-planned tour. The approval rule stays: the agent prepares the change, a dispatcher with the right role confirms it, and the trace records who approved what and why.
+- **Calibration.** Before trusting any what-if, the simulation has to reproduce a few real past days within a stated tolerance (orders per hour, dock waiting, on-time rate). Until then its numbers are directions, not promises.
+- **Security.** Read-only service accounts for the data feed; the write path only through the approval endpoint, with roles and an audit log; the model sees tool results, not database credentials; secrets in a vault, not in `.env`.
+- **Personal data (GDPR).** The twin needs no personal data: drivers, pickers and customers appear as ids. Customer addresses become geocoded points or postcode areas. Prompts and traces sent to the model API contain only those ids and KPIs; a data processing agreement with the model provider and a retention period for traces are still needed.
 
 ## Stack
 
-Python 3.12, SimPy, OR-Tools (routing, vehicle routing with time windows, min-cost flow), OpenStreetMap road data via OSRM, NumPy, Pydantic v2, SQLAlchemy 2, Alembic, Postgres 17, pytest, ruff, mypy. Planned: FastAPI, Anthropic API, React, TypeScript, PixiJS.
+Python 3.12, SimPy, OR-Tools (routing, vehicle routing with time windows, CP-SAT, min-cost flow), OpenStreetMap road data via OSRM, NumPy, Pydantic v2, FastAPI, Anthropic API, SQLAlchemy 2, Alembic, Postgres 17, pytest, ruff, mypy. UI: React 19, TypeScript, Vite, Tailwind CSS, d3-geo, Canvas 2D. Docker, GitHub Actions.

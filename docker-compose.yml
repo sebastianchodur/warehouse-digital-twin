@@ -15,5 +15,20 @@ services:
       interval: 3s
       retries: 20
 
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://twin:twin@db:5432/twin
+    # ANTHROPIC_API_KEY (and optionally DISPATCHER_MODEL, DISPATCHER_EFFORT) come from .env.
+    # Without it everything works except the dispatcher chat.
+    env_file:
+      - path: .env
+        required: false
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   pgdata:

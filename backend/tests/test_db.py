@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 from twin.datagen import make_dataset
 from twin.db import engine
 from twin.db import models as m
-from twin.db.store import save_run
+from twin.db.store import load_master, save_run
 from twin.layout import Layout
 from twin.sim.hub import run_hub
 
@@ -27,6 +27,9 @@ def eng():  # type: ignore[no-untyped-def]
 
 
 def test_run_and_kpis_are_stored(eng, layout: Layout) -> None:  # type: ignore[no-untyped-def]
+    with Session(eng) as s:
+        if s.get(m.Warehouse, layout.warehouse_id) is None:  # fresh database, e.g. in CI
+            load_master(eng, layout, make_dataset(1, layout))
     result = run_hub(layout, make_dataset(2, layout))
     rid = save_run(eng, layout, result, wall_ms=1.0, label="pytest")
     try:

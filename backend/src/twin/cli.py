@@ -123,7 +123,14 @@ def cmd_eval_score(args: argparse.Namespace) -> None:
         raise SystemExit("no transcripts yet; run `twin eval run` first")
     out = ROOT / "evals" / "results.json"
     out.write_text(json.dumps(per_model, indent=1) + "\n")
-    print(table(per_model))
+    md = table(per_model)
+    readme = ROOT / "README.md"
+    text = readme.read_text()
+    start, end = "<!-- eval:start -->", "<!-- eval:end -->"
+    if start in text and end in text:
+        head, rest = text.split(start, 1)
+        readme.write_text(head + start + "\n" + md + "\n" + end + rest.split(end, 1)[1])
+    print(md)
 
 
 def main() -> None:
