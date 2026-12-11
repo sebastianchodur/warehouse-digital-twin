@@ -15,7 +15,7 @@ from twin.datagen import (
     make_outbound_appointments,
     make_products,
 )
-from twin.domain import Customer, DeliveryStop
+from twin.domain import Customer, DeliveryStop, OutboundOrder
 from twin.network import Network
 from twin.rng import stream
 
@@ -46,15 +46,24 @@ def customer_windows(seed: int, customers: tuple[Customer, ...]) -> dict[str, tu
     return {c.id: WINDOWS[int(rng.integers(0, len(WINDOWS)))] for c in customers}
 
 
+def previous_day_orders(
+    seed: int, day: int, cfg: DemandConfig | None = None
+) -> list[OutboundOrder]:
+    """The orders the hub shipped yesterday; the depots deliver them today."""
+    cfg = cfg or DemandConfig()
+    products = make_products(seed, cfg)
+    customers = make_customers(seed, cfg)
+    return make_orders(
+        seed, day - 1, products, customers, make_outbound_appointments(seed, day - 1), cfg
+    )
+
+
 def make_deliveries(
     seed: int, day: int, network: Network, cfg: DemandConfig | None = None
 ) -> list[DeliveryStop]:
     cfg = cfg or DemandConfig()
-    products = make_products(seed, cfg)
     customers = make_customers(seed, cfg)
-    orders = make_orders(
-        seed, day - 1, products, customers, make_outbound_appointments(seed, day - 1), cfg
-    )
+    orders = previous_day_orders(seed, day, cfg)
     nodes = customer_nodes(customers, network)
     windows = customer_windows(seed, customers)
     site = {c.id: c.site_id for c in customers}

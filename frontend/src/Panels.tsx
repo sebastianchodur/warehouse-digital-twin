@@ -51,7 +51,7 @@ const minutes = (hhmm: string) => {
   return m ? Number(m[1]) * 60 + Number(m[2]) : Number.NaN
 }
 
-export function Trucks({ frame }: { frame: Frame }) {
+export function Trucks({ frame, onOpen }: { frame: Frame; onOpen: (id: string) => void }) {
   const open = frame.trucks.filter((t) => t.direction === 'outbound' && !t.departed)
   return (
     <div className="overflow-x-auto">
@@ -69,7 +69,11 @@ export function Trucks({ frame }: { frame: Frame }) {
           const late = !t.arrived && minutes(t.expected_arrival) - minutes(t.planned_arrival) > 15
           return (
             <tr key={t.id} className="border-b border-line last:border-0">
-              <td className="whitespace-nowrap py-1 pr-2">{t.id}</td>
+              <td className="whitespace-nowrap py-1 pr-2">
+                <button onClick={() => onOpen(t.id)} className="font-semibold underline">
+                  {t.id}
+                </button>
+              </td>
               <td className="py-1 pr-2">
                 {t.planned_arrival} / <span className={late ? 'font-semibold text-alert' : ''}>{t.arrived ?? t.expected_arrival}</span>
               </td>

@@ -12,9 +12,16 @@ const H = 560
 const FOCUS = new Set(['203', '703'])
 const NEAR = new Set(['040', '348', '616', '276', '804'])
 
-type Props = { net: NetworkData; frame: Frame | null; onHub: () => void; showTours: boolean }
+type Props = {
+  net: NetworkData
+  frame: Frame | null
+  onHub: () => void
+  onSite: (id: string) => void
+  onVehicle: (id: string) => void
+  showTours: boolean
+}
 
-export default function NetworkMap({ net, frame, onHub, showTours }: Props) {
+export default function NetworkMap({ net, frame, onHub, onSite, onVehicle, showTours }: Props) {
   const [hover, setHover] = useState<string | null>(null)
   const { projection, land } = useMemo(() => {
     const topo = countries50m as unknown as Topology<{ countries: GeometryCollection }>
@@ -81,7 +88,7 @@ export default function NetworkMap({ net, frame, onHub, showTours }: Props) {
           return <rect key={n.id} x={x - 3} y={y - 3} width={6} height={6} fill="none" stroke="var(--muted)" strokeWidth={1.2} onMouseEnter={() => setHover(`${n.name} (supplier)`)} onMouseLeave={() => setHover(null)} />
         const hub = n.kind === 'hub'
         return (
-          <g key={n.id} onClick={hub ? onHub : undefined} className={hub ? 'cursor-pointer' : undefined}>
+          <g key={n.id} onClick={hub ? onHub : () => onSite(n.id)} className="cursor-pointer">
             {hub ? (
               <rect x={x - 7} y={y - 7} width={14} height={14} fill="var(--ink)" />
             ) : (
@@ -97,7 +104,13 @@ export default function NetworkMap({ net, frame, onHub, showTours }: Props) {
         const [x, y] = xy(v.lat, v.lon)
         const r = v.kind === 'linehaul' ? 4.5 : 3.2
         return (
-          <g key={v.id} style={{ transform: `translate(${x}px, ${y}px)`, transition: 'transform 200ms linear' }}>
+          <g
+            key={v.id}
+            onClick={() => onVehicle(v.id)}
+            className="cursor-pointer"
+            style={{ transform: `translate(${x}px, ${y}px)`, transition: 'transform 200ms linear' }}
+          >
+            <circle r={10} fill="transparent" />
             <circle
               r={r}
               fill={v.late ? 'var(--alert)' : v.moving ? 'var(--ink)' : 'var(--panel)'}

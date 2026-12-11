@@ -20,6 +20,7 @@ from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from twin import views
 from twin.agent.actions import Action, ActionStore
 from twin.agent.loop import Conversation, Dispatcher, TraceEntry
 from twin.agent.tools import ToolContext
@@ -224,6 +225,50 @@ def create_app(seed: int = DEMO_SEED, *, run_clock: bool = True) -> FastAPI:
     @app.get("/api/state")
     def get_state() -> dict[str, Any]:
         return state.live.frame()
+
+    # ------------------------------------------------------ loads and sites
+    @app.get("/api/loads/{vid}")
+    def vehicle_load(vid: str) -> dict[str, Any]:
+        """Orders on a truck (vehicle id or appointment id), or stops on a delivery tour."""
+        with state.live.lock:
+            try:
+                return views.load(state.live.sim, vid)
+            except KeyError:
+                raise HTTPException(404, f"unknown vehicle {vid}") from None
+
+    @app.get("/api/sites")
+    def sites() -> list[dict[str, Any]]:
+        """One tile per warehouse: the gauge state now and at the end of the day."""
+        with state.live.lock:
+            spec, sim = state.live.spec, state.live.sim
+            now = {sid: views.site(sim, sid) for sid, _ in views.site_ids()}
+        end_sim = views.end_of_day(spec)
+        out = []
+        for sid, name in views.site_ids():
+            end = views.site(end_sim, sid)
+            out.append(
+                {
+                    "id": sid,
+                    "name": name,
+                    "kind": end["kind"],
+                    "pallets_now": now[sid]["stock"]["pallets"],
+                    "pallets_end": end["stock"]["pallets"],
+                    "state_now": now[sid]["state"],
+                    "state_end": end["state"],
+                }
+            )
+        return out
+
+    @app.get("/api/sites/{sid}")
+    def site(sid: str) -> dict[str, Any]:
+        """Stock at one warehouse now and as the simulation expects it at the end of the day."""
+        if sid not in dict(views.site_ids()):
+            raise HTTPException(404, f"unknown site {sid}")
+        with state.live.lock:
+            spec = state.live.spec
+            now = views.site(state.live.sim, sid)
+        end = views.site(views.end_of_day(spec), sid)
+        return {"id": sid, "name": dict(views.site_ids())[sid], "now": now, "end": end}
 
     @app.websocket("/ws")
     async def ws(socket: WebSocket) -> None:

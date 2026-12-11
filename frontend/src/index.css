@@ -12,6 +12,7 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-alert: var(--alert);
+  --color-warn: var(--warn);
   --color-field: var(--field);
 }
 
@@ -22,6 +23,7 @@
   --muted: #6b6b6b;
   --line: #e2e2de;
   --alert: #b3261e;
+  --warn: #8a5a00;
   --field: #efefec;
   color-scheme: light;
 }
@@ -33,6 +35,7 @@
   --muted: #9a9a96;
   --line: #2c2d30;
   --alert: #ff7a6e;
+  --warn: #e3b341;
   --field: #232427;
   color-scheme: dark;
 }

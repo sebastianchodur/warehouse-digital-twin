@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import Chat from './Chat'
+import { type Detail, DetailDrawer, SiteTiles } from './Details'
 import HubFloor from './HubFloor'
 import NetworkMap from './NetworkMap'
 import { Actions, Disruptions, Kpis, Trucks } from './Panels'
@@ -16,6 +17,7 @@ export default function App() {
   const [view, setView] = useState<'network' | 'hub'>('network')
   const [tours, setTours] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [detail, setDetail] = useState<Detail | null>(null)
   const [dark, setDark] = useState(() => matchMedia('(prefers-color-scheme: dark)').matches)
 
   useEffect(() => {
@@ -81,17 +83,28 @@ export default function App() {
           </div>
           <div className="h-[300px] shrink-0 border-b border-line bg-bg sm:h-[56vh] sm:min-h-[320px] lg:h-[58vh]">
             {view === 'network' && net && (
-              <NetworkMap net={net} frame={frame} onHub={() => setView('hub')} showTours={tours} />
+              <NetworkMap
+                net={net}
+                frame={frame}
+                onHub={() => setView('hub')}
+                onSite={(id) => setDetail({ type: 'site', id })}
+                onVehicle={(id) => setDetail({ type: 'load', id })}
+                showTours={tours}
+              />
             )}
             {view === 'hub' && layout && <HubFloor layout={layout} frame={frame} abc={abc} dark={dark} />}
           </div>
           <p className="px-4 py-1.5 text-xs text-muted">
             {view === 'network'
-              ? `Filled dots are trucks on the road, red ones will miss their plan. Roads: ${net?.source ?? ''}.`
+              ? `Filled dots are trucks on the road, red ones will miss their plan. Click a truck for its orders, a depot for its stock. Roads: ${net?.source ?? ''}.`
               : 'Rack shade shows the ABC class stored there (darker is faster moving). Squares are forklifts, circles pickers, red is broken down.'}
           </p>
           {frame && (
-            <div className="grid gap-6 px-4 py-3 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-6 px-4 py-3 md:grid-cols-2">
+              <div className="md:col-span-2">
+                <h2 className="mb-1 font-semibold">Warehouses</h2>
+                <SiteTiles version={frame.version} onOpen={setDetail} />
+              </div>
               <div>
                 <h2 className="mb-1 font-semibold">KPIs at {frame.kpis.as_of}</h2>
                 <Kpis frame={frame} history={history} />
@@ -108,7 +121,7 @@ export default function App() {
               </div>
               <div className="md:col-span-2">
                 <h2 className="mb-1 font-semibold">Outbound trucks still at or due at the hub</h2>
-                <Trucks frame={frame} />
+                <Trucks frame={frame} onOpen={(id) => setDetail({ type: 'load', id })} />
               </div>
             </div>
           )}
@@ -120,6 +133,9 @@ export default function App() {
           </div>
         </aside>
       </main>
+      {detail && (
+        <DetailDrawer detail={detail} version={frame?.version} onOpen={setDetail} onClose={() => setDetail(null)} />
+      )}
     </div>
   )
 }
