@@ -132,6 +132,8 @@ With one door, CP-SAT changes weighted late minutes by -11.1 % (range -19.6 to -
 
 ## The dispatcher agent (M5)
 
+![Approval dialog at 11:30: the dispatcher proposes a spare truck, with the effect on the rest of the day taken from the scenario it ran](docs/approval.png)
+
 - A manual tool loop over the Anthropic Messages API (`claude-opus-5-5` by default, adaptive thinking, effort set in `.env`), streamed to the UI.
 - Tools: current KPIs, a state summary, known disruptions, `run_scenarios` (forks the live day once per option, always adds "do nothing", runs them in parallel and returns the differences already computed), compare and inspect scenarios, a slotting plan, a tour plan, propose an action, apply an approved action. Tool inputs are Pydantic models; a bad input comes back to the model as an error it can correct.
 - The model never calculates. A deterministic checker extracts every number from the answer and looks for it in the tool results of the conversation (or in the question). If one is missing, the model gets one round to rewrite the answer; if that fails too, the UI marks the answer as unverified and lists the numbers.
