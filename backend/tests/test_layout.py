@@ -57,3 +57,20 @@ def test_distance_is_a_metric(layout: Layout) -> None:
     for p, q, r in itertools.islice(itertools.permutations(locs, 3), 3000):
         assert abs(layout.travel(p, q) - layout.travel(q, p)) < 1e-9
         assert layout.travel(p, r) <= layout.travel(p, q) + layout.travel(q, r) + 1e-9
+
+
+def test_path_length_matches_travel(layout) -> None:  # type: ignore[no-untyped-def]
+    import itertools
+
+    from twin.layout import Loc
+
+    door = layout.door_loc(layout.doors[0])
+    for a in (layout.bin_loc(layout.bins[0]), layout.bin_loc(layout.bins[-1]), door):
+        for b in (layout.bin_loc(layout.bins[700]), layout.pack_station, door):
+            pts = layout.path(a, b)
+            length = sum(abs(p[0] - q[0]) + abs(p[1] - q[1]) for p, q in itertools.pairwise(pts))
+            assert abs(length - layout.travel(a, b)) < 1e-6
+            assert layout.point_on_path(a, b, 0.0) == (a.x, a.y)
+            end = layout.point_on_path(a, b, 1.0)
+            assert abs(end[0] - pts[-1][0]) < 1e-9 and abs(end[1] - pts[-1][1]) < 1e-9
+    assert isinstance(door, Loc)

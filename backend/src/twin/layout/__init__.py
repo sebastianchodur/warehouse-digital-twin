@@ -10,6 +10,7 @@ shortest path between two points has a closed form, implemented in `travel`.
 A test checks it against a graph search.
 """
 
+import itertools
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -83,6 +84,33 @@ class Layout:
         inside, outside = (a, b) if a.aisle is not None else (b, a)
         # Leave the aisle at the front cross-aisle, then move across the open front area.
         return inside.y + abs(inside.x - outside.x) + abs(outside.y)
+
+    def path(self, a: Loc, b: Loc) -> list[tuple[float, float]]:
+        """Corner points of the route that `travel` measures, for drawing movement."""
+        if a.aisle is not None and b.aisle is not None:
+            if a.aisle == b.aisle:
+                return [(a.x, a.y), (b.x, b.y)]
+            dx = abs(a.x - b.x)
+            front = a.y + dx + b.y
+            back = (self.length - a.y) + dx + (self.length - b.y)
+            y = 0.0 if front <= back else self.length
+            return [(a.x, a.y), (a.x, y), (b.x, y), (b.x, b.y)]
+        if a.aisle is None and b.aisle is None:
+            return [(a.x, a.y), (b.x, a.y), (b.x, b.y)]
+        if a.aisle is not None:
+            return [(a.x, a.y), (a.x, 0.0), (b.x, 0.0), (b.x, b.y)]
+        return [(a.x, a.y), (a.x, 0.0), (b.x, 0.0), (b.x, b.y)]
+
+    def point_on_path(self, a: Loc, b: Loc, fraction: float) -> tuple[float, float]:
+        pts = self.path(a, b)
+        seg = [abs(p[0] - q[0]) + abs(p[1] - q[1]) for p, q in itertools.pairwise(pts)]
+        target = sum(seg) * min(1.0, max(0.0, fraction))
+        for (p, q), s in zip(itertools.pairwise(pts), seg, strict=True):
+            if target <= s and s > 0:
+                k = target / s
+                return p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k
+            target -= s
+        return pts[-1]
 
 
 def _clock_to_seconds(text: str) -> int:

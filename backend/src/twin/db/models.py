@@ -128,3 +128,51 @@ class TruckOutcome(Base):
     door_s: Mapped[float | None] = mapped_column(Float)
     planned_departure_s: Mapped[float | None] = mapped_column(Float)
     departed_s: Mapped[float | None] = mapped_column(Float)
+
+
+class AgentTrace(Base):
+    """One model call, tool call or number check of the dispatcher agent."""
+
+    __tablename__ = "agent_trace"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    conversation: Mapped[str] = mapped_column(String(16), index=True)
+    step: Mapped[int] = mapped_column(Integer)
+    kind: Mapped[str] = mapped_column(String(8))
+    name: Mapped[str] = mapped_column(String(64))
+    input: Mapped[dict] = mapped_column(JSON)  # type: ignore[type-arg]
+    output: Mapped[dict] = mapped_column(JSON)  # type: ignore[type-arg]
+    latency_ms: Mapped[float] = mapped_column(Float)
+    input_tokens: Mapped[int] = mapped_column(Integer, default=0)
+    output_tokens: Mapped[int] = mapped_column(Integer, default=0)
+    cache_read_tokens: Mapped[int] = mapped_column(Integer, default=0)
+    cache_write_tokens: Mapped[int] = mapped_column(Integer, default=0)
+    cost_usd: Mapped[float] = mapped_column(Float, default=0.0)
+    created: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class ActionRecord(Base):
+    """A dispatcher action: proposed by the agent, approved or rejected by a person."""
+
+    __tablename__ = "action"
+    id: Mapped[str] = mapped_column(String(16), primary_key=True)
+    scenario_id: Mapped[str] = mapped_column(String(16))
+    changes: Mapped[list] = mapped_column(JSON)  # type: ignore[type-arg]
+    rationale: Mapped[str] = mapped_column(String(1000))
+    before: Mapped[dict] = mapped_column(JSON)  # type: ignore[type-arg]
+    after: Mapped[dict] = mapped_column(JSON)  # type: ignore[type-arg]
+    status: Mapped[str] = mapped_column(String(10))
+    updated: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+
+
+class ScenarioRecord(Base):
+    """A scenario run: seed, day, changes and final KPIs."""
+
+    __tablename__ = "scenario"
+    id: Mapped[str] = mapped_column(String(16), primary_key=True)
+    seed: Mapped[int] = mapped_column(Integer)
+    day: Mapped[int] = mapped_column(Integer)
+    changes: Mapped[list] = mapped_column(JSON)  # type: ignore[type-arg]
+    kpis: Mapped[dict] = mapped_column(JSON)  # type: ignore[type-arg]
+    created: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

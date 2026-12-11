@@ -1,6 +1,9 @@
+import os
 from pathlib import Path
 
 import pytest
+
+os.environ.setdefault("TWIN_DB", "off")  # API tests keep traces in memory
 
 from twin.layout import Layout, load_layout
 

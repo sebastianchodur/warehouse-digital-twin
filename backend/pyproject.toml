@@ -12,13 +12,24 @@ dependencies = [
     "psycopg[binary]>=3.2",
     "alembic>=1.14",
     "ortools>=9.11",
+    "anthropic>=2.20.0",
+    "fastapi>=0.167.0",
+    "uvicorn[standard]>=0.56.0",
 ]
 
 [project.scripts]
 twin = "twin.cli:main"
 
 [dependency-groups]
-dev = ["pytest>=8", "hypothesis>=6", "ruff>=0.8", "mypy>=1.13", "types-PyYAML", "networkx>=3.4"]
+dev = [
+    "pytest>=8",
+    "hypothesis>=6",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "types-PyYAML",
+    "networkx>=3.4",
+    "httpx>=0.29.0",
+]
 
 [build-system]
 requires = ["hatchling"]
