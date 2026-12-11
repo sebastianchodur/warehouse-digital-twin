@@ -25,9 +25,12 @@ from twin.datagen import DemandConfig, make_dataset
 from twin.datagen.deliveries import make_deliveries
 from twin.layout import load_layout
 from twin.network import load_network
+from twin.opt.docks import DockJob, evaluate, fifo, schedule_docks
 from twin.opt.routing import batch_orders, tsp
 from twin.opt.slotting import apply_plan, optimize_slotting
 from twin.opt.tours import booking_order, nearest_neighbour, plan_tours
+from twin.scenarios import ScenarioSpec, build
+from twin.sim.changes import Change, ChangeKind
 from twin.sim.hub import run_hub
 from twin.sim.tower import run_day
 
@@ -134,6 +137,69 @@ def run_tours(seed: int) -> dict[str, Any]:
         unassigned = sum(len(p.unassigned) for p in r.plans.values())
         out[name] = {k: r.final[k] for k in keys} | {"unassigned": unassigned}
     return out
+
+
+def run_docks(seed: int) -> dict[str, Any]:
+    """Dock assignment: in the simulated hub, and on the same day's trucks with fewer doors."""
+    out: dict[str, Any] = {"seed": seed}
+    for policy in ("fifo", "cpsat"):
+        spec = ScenarioSpec(seed=seed, day=TEST_DAY).with_change(
+            Change(kind=ChangeKind.DOCK_POLICY, at_s=0, option=policy)
+        )
+        sim = build(spec)
+        r = sim.run()
+        out[f"sim_{policy}"] = {
+            "dock_wait_min": r.hub.final["dock_wait_min"],
+            "on_time_pct": r.hub.final["on_time_pct"],
+        }
+    hub = sim.hub
+    jobs = []
+    for t in hub.trucks.values():
+        j = hub.dock_job(t)
+        arrived = t.arrived_at or t.appt.arrival_s
+        due = j.due_s if t.appt.direction.value == "outbound" else arrived + 3 * 3600
+        jobs.append(DockJob(j.id, arrived, j.duration_s, due, j.weight))
+    for doors in (2, 1):
+        for name, fn in (("fifo", fifo), ("cpsat", schedule_docks)):
+            out[f"doors{doors}_{name}"] = evaluate(jobs, fn(jobs, [0.0] * doors))
+    return out
+
+
+def dock_table(results: list[dict[str, Any]]) -> str:
+    def mean(key: str, metric: str) -> float:
+        return statistics.mean(r[key][metric] or 0.0 for r in results)
+
+    lines = [
+        f"Dock door assignment, {len(results)} seeds. In the simulated hub (3 doors) trucks wait "
+        f"{mean('sim_fifo', 'dock_wait_min'):.1f} min on average with FIFO and "
+        f"{mean('sim_cpsat', 'dock_wait_min'):.1f} min with the solver: at this volume the docks "
+        "are not a bottleneck and the solver changes nothing. To see where it matters, the same "
+        "days' trucks are scheduled on fewer doors:",
+        "",
+        "| Doors | Method | Waiting, min per day | Weighted late minutes | Late trucks |",
+        "|---:|---|---:|---:|---:|",
+    ]
+    for doors in (2, 1):
+        for name, label in (("fifo", "First come, first served"), ("cpsat", "CP-SAT")):
+            key = f"doors{doors}_{name}"
+            lines.append(
+                f"| {doors} | {label} | {mean(key, 'wait_min'):,.0f} "
+                f"| {mean(key, 'weighted_late_min'):,.0f} | {mean(key, 'late_jobs'):.1f} |"
+            )
+    gains = [
+        100 * (r["doors1_cpsat"]["weighted_late_min"] / r["doors1_fifo"]["weighted_late_min"] - 1)
+        for r in results
+        if r["doors1_fifo"]["weighted_late_min"]
+    ]
+    if gains:
+        lines += [
+            "",
+            "With one door, CP-SAT changes weighted late minutes by "
+            f"{statistics.mean(gains):+.1f} % "
+            f"(range {min(gains):+.1f} to {max(gains):+.1f} %). Outbound trucks weigh 10, "
+            "inbound 1. With two doors there is almost nothing to gain.",
+        ]
+    return "\n".join(lines)
 
 
 def tour_table(results: list[dict[str, Any]]) -> str:
@@ -246,6 +312,7 @@ def main() -> None:
     with ProcessPoolExecutor(args.workers) as pool:
         results = sorted(pool.map(run_seed, range(1, args.seeds + 1)), key=lambda r: r["seed"])
         tours = sorted(pool.map(run_tours, range(1, args.seeds + 1)), key=lambda r: r["seed"])
+        docks = sorted(pool.map(run_docks, range(1, args.seeds + 1)), key=lambda r: r["seed"])
     rows = summarize(results)
     (ROOT / "benchmarks" / "results.json").write_text(
         json.dumps(
@@ -259,16 +326,16 @@ def main() -> None:
                 "summary": rows,
                 "per_seed": results,
                 "tours_per_seed": tours,
+                "docks_per_seed": docks,
             },
             indent=1,
         )
     )
-    md, md_tours = table(rows, args.seeds), tour_table(tours)
+    md, md_tours, md_docks = table(rows, args.seeds), tour_table(tours), dock_table(docks)
     readme = ROOT / "README.md"
-    readme.write_text(_replace(_replace(readme.read_text(), "bench", md), "tours", md_tours))
-    print(md)
-    print()
-    print(md_tours)
+    text = _replace(_replace(readme.read_text(), "bench", md), "tours", md_tours)
+    readme.write_text(_replace(text, "docks", md_docks))
+    print(md, md_tours, md_docks, sep="\n\n")
     print(f"\n{args.seeds} seeds in {time.perf_counter() - t0:.0f} s")
 
 

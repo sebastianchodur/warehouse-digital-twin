@@ -13,7 +13,7 @@ The full plan is in [docs/PLAN.md](docs/PLAN.md), and decisions with their reaso
 | M1 | Hub layout, data generator, hub simulation, KPIs, Postgres | done |
 | M2 | Slotting and pick-route solvers, benchmark | done |
 | M3 | Network, road distances, fleet, tour solver | done |
-| M4 | Dock scheduling, disruptions, forkable scenarios | next |
+| M4 | Dock scheduling, disruptions, forkable scenarios | done |
 | M5 | Dispatcher agent, approval flow, trace | planned |
 | M6 | Web UI: network map, hub floor plan, chat | planned |
 | M7 | Agent eval suite, CI | planned |
@@ -41,14 +41,14 @@ Measured in simulation on a held-out day, 10 seeds, no disruptions. Travel is me
 
 | Policy | Travel per line | Change, mean | Change, worst seed | Change, best seed | Picker utilization | On-time orders |
 |---|---:|---:|---:|---:|---:|---:|
-| As-received slotting, S-shape route, one tour per order | 98.8 m | - | - | - | 62.7 % | 100.0 % |
-| Route solver (OR-Tools) per order | 90.6 m | -8.3 % | -6.7 % | -10.4 % | 59.8 % | 100.0 % |
-| Order batching, S-shape route | 54.4 m | -44.9 % | -43.2 % | -48.4 % | 46.1 % | 100.0 % |
-| Order batching + route solver | 47.7 m | -51.7 % | -50.2 % | -53.2 % | 43.7 % | 100.0 % |
-| Slotting, at most 300 moves | 65.3 m | -33.9 % | -31.5 % | -36.8 % | 49.6 % | 100.0 % |
-| Slotting with affinity, at most 300 moves | 67.8 m | -31.4 % | -28.3 % | -33.2 % | 50.6 % | 100.0 % |
-| Slotting without a move limit | 55.6 m | -43.8 % | -41.5 % | -46.3 % | 45.8 % | 100.0 % |
-| Slotting (300 moves) + batching + route solver | 37.7 m | -61.9 % | -60.6 % | -63.6 % | 39.1 % | 100.0 % |
+| As-received slotting, S-shape route, one tour per order | 98.0 m | - | - | - | 62.5 % | 100.0 % |
+| Route solver (OR-Tools) per order | 89.8 m | -8.4 % | -6.6 % | -10.9 % | 59.5 % | 100.0 % |
+| Order batching, S-shape route | 54.1 m | -44.8 % | -43.5 % | -48.1 % | 46.0 % | 100.0 % |
+| Order batching + route solver | 47.2 m | -51.8 % | -50.3 % | -53.6 % | 43.5 % | 100.0 % |
+| Slotting, at most 300 moves | 65.5 m | -33.1 % | -29.3 % | -35.2 % | 49.7 % | 100.0 % |
+| Slotting with affinity, at most 300 moves | 67.5 m | -31.1 % | -27.6 % | -32.9 % | 50.5 % | 100.0 % |
+| Slotting without a move limit | 55.9 m | -43.0 % | -41.3 % | -44.8 % | 45.9 % | 100.0 % |
+| Slotting (300 moves) + batching + route solver | 37.9 m | -61.3 % | -60.2 % | -62.5 % | 39.2 % | 100.0 % |
 <!-- bench:end -->
 
 What the table shows, and what it does not:
@@ -82,6 +82,16 @@ Stops that did not fit on any truck over all 10 days (Booking order: 1). Those s
 <!-- tours:end -->
 
 `uv run twin tower --seed 4` simulates one day of hub and network together (about 100 ms).
+
+## Scenarios and disruptions (M4)
+
+- A scenario is the day's seed plus a list of changes with the time they take effect. Disruptions: a late truck, a slower road, a forklift breakdown. Dispatcher actions: book a spare truck for a late run, assign dock doors with CP-SAT, change the picking policy, add a forklift, re-plan delivery tours.
+- A fork at time t is the day replayed to t with one more change. A day takes about 0.1 s, so replay is cheaper and safer than copying the state of running SimPy processes. A test checks that stopping at t and continuing gives exactly the same day as running straight, and that a change at t leaves everything before t untouched.
+- Scenarios run in a process pool and `compare` returns differences already computed, so the agent later only reads them.
+- Example, seed 15: the 11:00 truck to Banska Bystrica will be 2.8 hours late. Doing nothing makes its 42 orders late. A spare truck booked at 11:30 that arrives an hour later gets all 42 out on time; dock re-sequencing and a different picking policy do not help this problem. A test checks this.
+
+<!-- docks:start -->
+<!-- docks:end -->
 
 ## Running it
 

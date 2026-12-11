@@ -37,6 +37,7 @@ from twin.domain import (
     TruckAppointment,
 )
 from twin.layout import Layout, Loc
+from twin.opt.docks import INBOUND_WEIGHT, OUTBOUND_WEIGHT, DockJob, schedule_docks
 from twin.opt.routing import Batcher, PickRequest, Sequencer, s_shape, single_orders
 from twin.rng import stream
 from twin.sim.kpi import KPI_NAMES, KpiSample
@@ -138,8 +139,10 @@ class HubSim:
 
         self.door_ids = [d.id for d in layout.doors]
         self.door_loc = {d.id: layout.door_loc(d) for d in layout.doors}
-        self.doors = simpy.Store(self.env)
-        self.doors.items.extend(self.door_ids)
+        # Door assignment: trucks wait in `door_queue`; `dock_policy` picks who gets a free door.
+        self.dock_policy = "fifo"
+        self.free_doors = list(self.door_ids)
+        self.door_queue: list[tuple[TruckState, simpy.Event]] = []
         self.door_holder: dict[str, str | None] = dict.fromkeys(self.door_ids)
         self.door_busy_s = 0.0
         self.door_since: dict[str, float] = {}
@@ -178,6 +181,9 @@ class HubSim:
             self.movers.append(m)
             self.pickers.items.append(m)
 
+        # Arrival times changed during the day (a late truck, a spare truck booked instead).
+        self.arrival_at: dict[str, float] = {}
+        self.arrival_changed: dict[str, simpy.Event] = {}
         self.orders = {o.id: OrderState(o, self.env.event()) for o in data.orders}
         self.trucks = {a.id: TruckState(a) for a in data.appointments}
         for st in self.orders.values():
@@ -232,7 +238,10 @@ class HubSim:
 
     def _take_door(self, truck: TruckState) -> Proc:
         truck.arrived_at = self.env.now
-        door = yield self.doors.get()
+        granted = self.env.event()
+        self.door_queue.append((truck, granted))
+        self._dispatch_doors()
+        door = yield granted
         if self.door_holder[door] is not None:
             self.violations.append(f"door {door} double-booked")
         self.door_holder[door] = truck.appt.id
@@ -244,7 +253,48 @@ class HubSim:
         assert truck.door is not None
         self.door_busy_s += self.env.now - self.door_since.pop(truck.door)
         self.door_holder[truck.door] = None
-        self.doors.put(truck.door)
+        self.free_doors.append(truck.door)
+        self.free_doors.sort()
+        self._dispatch_doors()
+
+    def _dispatch_doors(self) -> None:
+        while self.free_doors and self.door_queue:
+            k = 0
+            if self.dock_policy == "cpsat" and len(self.door_queue) > len(self.free_doors):
+                k = self._solver_choice()
+            _, granted = self.door_queue.pop(k)
+            granted.succeed(self.free_doors.pop(0))
+
+    def _door_estimate(self, truck: TruckState) -> float:
+        if truck.appt.direction is Direction.INBOUND:
+            delivery = self.inbound.get(truck.appt.id)
+            n = len(delivery.hus) if delivery else 0
+            return n * self.t.unload_s_per_hu / max(1, self.layout.forklifts - 1)
+        pallets = sum(
+            max(1, math.ceil(len(s.order.lines) / self.t.lines_per_pallet)) for s in truck.orders
+        )
+        return pallets * self.t.load_s_per_pallet
+
+    def dock_job(self, truck: TruckState) -> DockJob:
+        if truck.appt.direction is Direction.INBOUND:
+            due, weight = (truck.arrived_at or self.env.now) + 3 * 3600, INBOUND_WEIGHT
+        else:
+            planned = truck.appt.planned_departure_s or self.env.now
+            due, weight = planned + self.t.on_time_tolerance_s, OUTBOUND_WEIGHT
+        return DockJob(truck.appt.id, self.env.now, self._door_estimate(truck), due, weight)
+
+    def _solver_choice(self) -> int:
+        """Index in the queue of the truck the dock solver would serve first."""
+        jobs = [self.dock_job(t) for t, _ in self.door_queue]
+        free_at = [self.env.now] * len(self.free_doors)
+        for d, holder in self.door_holder.items():
+            if holder is not None:
+                est = self.door_since[d] + self._door_estimate(self.trucks[holder])
+                free_at.append(max(self.env.now, est))
+        plan = schedule_docks(jobs, free_at, budget=0.5)
+        self.counters["dock_solver_calls"] += 1
+        first = min(jobs, key=lambda j: (plan[j.id].start_s, plan[j.id].door, j.id))
+        return next(i for i, (t, _) in enumerate(self.door_queue) if t.appt.id == first.id)
 
     # -------------------------------------------------------------- processes
     def _inbound_truck(self, truck: TruckState) -> Proc:
@@ -471,11 +521,54 @@ class HubSim:
 
     # -------------------------------------------------------------------- run
     def _arrive(self, truck: TruckState) -> Proc:
-        event = self.arrival_events.get(truck.appt.id)
-        if event is not None:
-            yield event
-        else:
-            yield self.env.timeout(max(0.0, truck.appt.arrival_s - self.env.now))
+        aid = truck.appt.id
+        while True:
+            changed = self.arrival_changed.setdefault(aid, self.env.event())
+            event = self.arrival_events.get(aid)
+            if aid in self.arrival_at or event is None:
+                target = self.arrival_at.get(aid, truck.appt.arrival_s)
+                arrived: simpy.Event = self.env.timeout(max(0.0, target - self.env.now))
+            else:
+                arrived = event
+            yield self.env.any_of([arrived, changed])
+            if not changed.triggered:
+                return
+            del self.arrival_changed[aid]
+
+    # ---------------------------------------------------- changes during the day
+    def expected_arrival(self, appt_id: str) -> float | None:
+        """Known arrival time, or None while it depends on a truck still on the road."""
+        if appt_id in self.arrival_at:
+            return self.arrival_at[appt_id]
+        if appt_id in self.arrival_events:
+            return None
+        return self.trucks[appt_id].appt.arrival_s
+
+    def set_arrival(self, appt_id: str, at_s: float) -> None:
+        if self.trucks[appt_id].arrived_at is not None:
+            raise ValueError(f"{appt_id} has already arrived")
+        self.arrival_at[appt_id] = at_s
+        ev = self.arrival_changed.get(appt_id)
+        if ev is not None and not ev.triggered:
+            ev.succeed()
+
+    def add_forklift(self) -> str:
+        n = sum(1 for m in self.movers if m.kind == "forklift") + 1
+        m = Mover(
+            f"FL{n}",
+            "forklift",
+            self.layout.forklift_speed,
+            self.layout.pack_station,
+            stream(self.data.seed, f"FL{n}"),
+        )
+        m.busy_s = 0.0
+        self.movers.append(m)
+        self.forklifts.put(m)
+        self.counters["extra_forklifts"] += 1
+        return m.id
+
+    def break_forklift(self, duration_s: float) -> None:
+        self.env.process(self._breakdown(self.env.now, duration_s))
 
     def run(self) -> HubResult:
         """Run the hub alone until every truck has left."""
