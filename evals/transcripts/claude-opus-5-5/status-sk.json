@@ -1,0 +1,456 @@
+{
+ "case": "status-sk",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "seconds": 6.6,
+ "turns": [
+  {
+   "question": "Ako sme na tom teraz? Stručne.",
+   "events": [
+    {
+     "type": "tool_call",
+     "id": "toolu_01HkGNUebgyD6Zb2shto2ng8",
+     "name": "get_kpis",
+     "input": {}
+    },
+    {
+     "type": "tool_result",
+     "id": "toolu_01HkGNUebgyD6Zb2shto2ng8",
+     "name": "get_kpis",
+     "output": {
+      "scenario_id": "S-b8420c85",
+      "as_of": "09:00",
+      "hub": {
+       "orders_per_hour": 0.0,
+       "on_time_pct": null,
+       "avg_pick_travel_m": 106.5,
+       "dock_wait_min": 0.0,
+       "dock_util_pct": 5.3,
+       "forklift_util_pct": 15.9,
+       "backlog_lines": 315.0
+      },
+      "network": {
+       "delivery_on_time_pct": 100.0,
+       "fleet_km": 626.5,
+       "linehaul_delay_min": null,
+       "trucks_on_road": 7.0
+      }
+     },
+     "is_error": false
+    },
+    {
+     "type": "tool_call",
+     "id": "toolu_01XbPfyBG2pP8fu3pBic19Qb",
+     "name": "list_disruptions",
+     "input": {}
+    },
+    {
+     "type": "tool_result",
+     "id": "toolu_01XbPfyBG2pP8fu3pBic19Qb",
+     "name": "list_disruptions",
+     "output": {
+      "scenario_id": "S-b8420c85",
+      "time": "09:00",
+      "count": 0,
+      "disruptions": []
+     },
+     "is_error": false
+    },
+    {
+     "type": "delta",
+     "text": "Stav k **"
+    },
+    {
+     "type": "delta",
+     "text": "09:00** (S"
+    },
+    {
+     "type": "delta",
+     "text": "-b8420c85): z"
+    },
+    {
+     "type": "delta",
+     "text": "atiaľ p"
+    },
+    {
+     "type": "delta",
+     "text": "okojne, žiadne"
+    },
+    {
+     "type": "delta",
+     "text": " nar"
+    },
+    {
+     "type": "delta",
+     "text": "ušenia.\n\n**H"
+    },
+    {
+     "type": "delta",
+     "text": "ub"
+    },
+    {
+     "type": "delta",
+     "text": " Žilina**\n- R"
+    },
+    {
+     "type": "delta",
+     "text": "ozprac"
+    },
+    {
+     "type": "delta",
+     "text": "ované ("
+    },
+    {
+     "type": "delta",
+     "text": "backlog): 315."
+    },
+    {
+     "type": "delta",
+     "text": "0 ri"
+    },
+    {
+     "type": "delta",
+     "text": "adkov\n- V"
+    },
+    {
+     "type": "delta",
+     "text": "yb"
+    },
+    {
+     "type": "delta",
+     "text": "av"
+    },
+    {
+     "type": "delta",
+     "text": "ené objednávky za"
+    },
+    {
+     "type": "delta",
+     "text": " hodinu: 0."
+    },
+    {
+     "type": "delta",
+     "text": "0, vč"
+    },
+    {
+     "type": "delta",
+     "text": "asnosť v"
+    },
+    {
+     "type": "delta",
+     "text": " hube"
+    },
+    {
+     "type": "delta",
+     "text": " z"
+    },
+    {
+     "type": "delta",
+     "text": "atiaľ nie je"
+    },
+    {
+     "type": "delta",
+     "text": " vy"
+    },
+    {
+     "type": "delta",
+     "text": "č"
+    },
+    {
+     "type": "delta",
+     "text": "íslená (null)\n-"
+    },
+    {
+     "type": "delta",
+     "text": " Č"
+    },
+    {
+     "type": "delta",
+     "text": "akanie na r"
+    },
+    {
+     "type": "delta",
+     "text": "ampe: 0.0 "
+    },
+    {
+     "type": "delta",
+     "text": "min, v"
+    },
+    {
+     "type": "delta",
+     "text": "yť"
+    },
+    {
+     "type": "delta",
+     "text": "a"
+    },
+    {
+     "type": "delta",
+     "text": "ženie rámp 5."
+    },
+    {
+     "type": "delta",
+     "text": "3 %\n- Vy"
+    },
+    {
+     "type": "delta",
+     "text": "ťaženie V"
+    },
+    {
+     "type": "delta",
+     "text": "Z"
+    },
+    {
+     "type": "delta",
+     "text": "V"
+    },
+    {
+     "type": "delta",
+     "text": ": 15.9 %"
+    },
+    {
+     "type": "delta",
+     "text": "\n- Priemerná drá"
+    },
+    {
+     "type": "delta",
+     "text": "ha pri vych"
+    },
+    {
+     "type": "delta",
+     "text": "yst"
+    },
+    {
+     "type": "delta",
+     "text": "ávaní: 106.5"
+    },
+    {
+     "type": "delta",
+     "text": " m\n\n**Sieť"
+    },
+    {
+     "type": "delta",
+     "text": "**\n- Vč"
+    },
+    {
+     "type": "delta",
+     "text": "asné doručenie"
+    },
+    {
+     "type": "delta",
+     "text": ": 100.0 %"
+    },
+    {
+     "type": "delta",
+     "text": "\n- Na"
+    },
+    {
+     "type": "delta",
+     "text": " "
+    },
+    {
+     "type": "delta",
+     "text": "ce"
+    },
+    {
+     "type": "delta",
+     "text": "ste je"
+    },
+    {
+     "type": "delta",
+     "text": " 7.0 vozid"
+    },
+    {
+     "type": "delta",
+     "text": "iel,"
+    },
+    {
+     "type": "delta",
+     "text": " flot"
+    },
+    {
+     "type": "delta",
+     "text": "ila"
+    },
+    {
+     "type": "delta",
+     "text": " z"
+    },
+    {
+     "type": "delta",
+     "text": "atiaľ naj"
+    },
+    {
+     "type": "delta",
+     "text": "az"
+    },
+    {
+     "type": "delta",
+     "text": "dila 626.5 km"
+    },
+    {
+     "type": "delta",
+     "text": "\n- Me"
+    },
+    {
+     "type": "delta",
+     "text": "šk"
+    },
+    {
+     "type": "delta",
+     "text": "anie na di"
+    },
+    {
+     "type": "delta",
+     "text": "a"
+    },
+    {
+     "type": "delta",
+     "text": "ľk"
+    },
+    {
+     "type": "delta",
+     "text": "ových lin"
+    },
+    {
+     "type": "delta",
+     "text": "kách: n"
+    },
+    {
+     "type": "delta",
+     "text": "ie je vyčíslené"
+    },
+    {
+     "type": "delta",
+     "text": " (null)"
+    },
+    {
+     "type": "delta",
+     "text": "\n\nNarušenia: 0,"
+    },
+    {
+     "type": "delta",
+     "text": " žiadne nie"
+    },
+    {
+     "type": "delta",
+     "text": " sú h"
+    },
+    {
+     "type": "delta",
+     "text": "lásené.\n\nJedi"
+    },
+    {
+     "type": "delta",
+     "text": "né, čo tre"
+    },
+    {
+     "type": "delta",
+     "text": "ba s"
+    },
+    {
+     "type": "delta",
+     "text": "ledovať, je backlog"
+    },
+    {
+     "type": "delta",
+     "text": " 315.0 riadk"
+    },
+    {
+     "type": "delta",
+     "text": "ov p"
+    },
+    {
+     "type": "delta",
+     "text": "ri zatiaľ n"
+    },
+    {
+     "type": "delta",
+     "text": "ul"
+    },
+    {
+     "type": "delta",
+     "text": "ovom výkone za"
+    },
+    {
+     "type": "delta",
+     "text": " hodinu. "
+    },
+    {
+     "type": "delta",
+     "text": "Ak chcete, n"
+    },
+    {
+     "type": "delta",
+     "text": "asimulujem, či s"
+    },
+    {
+     "type": "delta",
+     "text": "a st"
+    },
+    {
+     "type": "delta",
+     "text": "ih"
+    },
+    {
+     "type": "delta",
+     "text": "ne do"
+    },
+    {
+     "type": "delta",
+     "text": " od"
+    },
+    {
+     "type": "delta",
+     "text": "jazdov, pr"
+    },
+    {
+     "type": "delta",
+     "text": "ípadne s"
+    },
+    {
+     "type": "delta",
+     "text": " i"
+    },
+    {
+     "type": "delta",
+     "text": "ným rež"
+    },
+    {
+     "type": "delta",
+     "text": "imom vychystávania al"
+    },
+    {
+     "type": "delta",
+     "text": "ebo s"
+    },
+    {
+     "type": "delta",
+     "text": " "
+    },
+    {
+     "type": "delta",
+     "text": "ďalším VZV."
+    },
+    {
+     "type": "final",
+     "answer": "Stav k **09:00** (S-b8420c85): zatiaľ pokojne, žiadne narušenia.\n\n**Hub Žilina**\n- Rozpracované (backlog): 315.0 riadkov\n- Vybavené objednávky za hodinu: 0.0, včasnosť v hube zatiaľ nie je vyčíslená (null)\n- Čakanie na rampe: 0.0 min, vyťaženie rámp 5.3 %\n- Vyťaženie VZV: 15.9 %\n- Priemerná dráha pri vychystávaní: 106.5 m\n\n**Sieť**\n- Včasné doručenie: 100.0 %\n- Na ceste je 7.0 vozidiel, flotila zatiaľ najazdila 626.5 km\n- Meškanie na diaľkových linkách: nie je vyčíslené (null)\n\nNarušenia: 0, žiadne nie sú hlásené.\n\nJediné, čo treba sledovať, je backlog 315.0 riadkov pri zatiaľ nulovom výkone za hodinu. Ak chcete, nasimulujem, či sa stihne do odjazdov, prípadne s iným režimom vychystávania alebo s ďalším VZV.",
+     "verified": true,
+     "unsupported": [],
+     "unknown_ids": [],
+     "numbers_checked": 12,
+     "cost_usd": 0.0263
+    }
+   ]
+  }
+ ],
+ "actions": [],
+ "live_changes": [],
+ "usage": {
+  "input_tokens": 6,
+  "output_tokens": 521,
+  "cache_read_tokens": 2611,
+  "cost_usd": 0.0263,
+  "model_calls": 2
+ }
+}

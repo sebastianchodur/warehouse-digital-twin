@@ -1,0 +1,126 @@
+{
+ "case": "status-dock-wait",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "seconds": 2.1,
+ "turns": [
+  {
+   "question": "What is the dock waiting time and the forklift utilization?",
+   "events": [
+    {
+     "type": "tool_call",
+     "id": "toolu_017gUhhnhjdDTWYMBsfHEZC4",
+     "name": "get_kpis",
+     "input": {}
+    },
+    {
+     "type": "tool_result",
+     "id": "toolu_017gUhhnhjdDTWYMBsfHEZC4",
+     "name": "get_kpis",
+     "output": {
+      "scenario_id": "S-b8420c85",
+      "as_of": "15:00",
+      "hub": {
+       "orders_per_hour": 13.0,
+       "on_time_pct": 100.0,
+       "avg_pick_travel_m": 101.1,
+       "dock_wait_min": 0.0,
+       "dock_util_pct": 13.8,
+       "forklift_util_pct": 26.9,
+       "backlog_lines": 851.0
+      },
+      "network": {
+       "delivery_on_time_pct": 100.0,
+       "fleet_km": 2529.5,
+       "linehaul_delay_min": 0.0,
+       "trucks_on_road": 4.0
+      }
+     },
+     "is_error": false
+    },
+    {
+     "type": "delta",
+     "text": "As"
+    },
+    {
+     "type": "delta",
+     "text": " of 15:00 "
+    },
+    {
+     "type": "delta",
+     "text": "(S-b8420c85"
+    },
+    {
+     "type": "delta",
+     "text": "), d"
+    },
+    {
+     "type": "delta",
+     "text": "ock waiting time is **0"
+    },
+    {
+     "type": "delta",
+     "text": ".0 min** and forkl"
+    },
+    {
+     "type": "delta",
+     "text": "ift utilization is **26."
+    },
+    {
+     "type": "delta",
+     "text": "9%**.\n\nOther h"
+    },
+    {
+     "type": "delta",
+     "text": "ub figures at"
+    },
+    {
+     "type": "delta",
+     "text": " the same time:\n- D"
+    },
+    {
+     "type": "delta",
+     "text": "ock utilization: 13."
+    },
+    {
+     "type": "delta",
+     "text": "8%\n- Backlog"
+    },
+    {
+     "type": "delta",
+     "text": ":"
+    },
+    {
+     "type": "delta",
+     "text": " 851."
+    },
+    {
+     "type": "delta",
+     "text": "0 lines\n- On-"
+    },
+    {
+     "type": "delta",
+     "text": "time: 100.0%"
+    },
+    {
+     "type": "final",
+     "answer": "As of 15:00 (S-b8420c85), dock waiting time is **0.0 min** and forklift utilization is **26.9%**.\n\nOther hub figures at the same time:\n- Dock utilization: 13.8%\n- Backlog: 851.0 lines\n- On-time: 100.0%",
+     "verified": true,
+     "unsupported": [],
+     "unknown_ids": [],
+     "numbers_checked": 6,
+     "cost_usd": 0.0178
+    }
+   ]
+  }
+ ],
+ "actions": [],
+ "live_changes": [],
+ "usage": {
+  "input_tokens": 6,
+  "output_tokens": 126,
+  "cache_read_tokens": 2612,
+  "cost_usd": 0.0178,
+  "model_calls": 2
+ }
+}

@@ -1,0 +1,734 @@
+{
+ "case": "batch-picking",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "seconds": 11.1,
+ "turns": [
+  {
+   "question": "Should we switch to batch picking with route optimisation for the rest of today?",
+   "events": [
+    {
+     "type": "tool_call",
+     "id": "toolu_01K9DfqMxcEx5qRzNgKe4USc",
+     "name": "run_scenarios",
+     "input": {
+      "options": [
+       {
+        "label": "batch_route picking",
+        "changes": [
+         {
+          "kind": "pick_policy",
+          "option": "batch_route"
+         }
+        ]
+       },
+       {
+        "label": "batch picking",
+        "changes": [
+         {
+          "kind": "pick_policy",
+          "option": "batch"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "tool_result",
+     "id": "toolu_01K9DfqMxcEx5qRzNgKe4USc",
+     "name": "run_scenarios",
+     "output": {
+      "fork_time": "08:00",
+      "baseline_scenario_id": "S-6fbe560a",
+      "do_nothing_late_trucks": {},
+      "scenarios": [
+       {
+        "scenario_id": "S-6fbe560a",
+        "label": "do nothing",
+        "changes_applied": [],
+        "kpis": {
+         "on_time_pct": {
+          "label": "Hub orders on time",
+          "unit": "%",
+          "value": 100.0
+         },
+         "orders_late": {
+          "label": "Hub orders late",
+          "unit": "orders",
+          "value": 0.0
+         },
+         "trucks_late": {
+          "label": "Outbound trucks late",
+          "unit": "trucks",
+          "value": 0.0
+         },
+         "dock_wait_min": {
+          "label": "Average dock waiting",
+          "unit": "min",
+          "value": 0.0
+         },
+         "avg_pick_travel_m": {
+          "label": "Pick travel per line",
+          "unit": "m",
+          "value": 95.6
+         },
+         "forklift_util_pct": {
+          "label": "Forklift utilization",
+          "unit": "%",
+          "value": 26.0
+         },
+         "delivery_on_time_pct": {
+          "label": "Customer stops on time",
+          "unit": "%",
+          "value": 100.0
+         },
+         "delivery_late_min": {
+          "label": "Late minutes at customers",
+          "unit": "min",
+          "value": 0.0
+         },
+         "fleet_km": {
+          "label": "Fleet kilometres",
+          "unit": "km",
+          "value": 5279.1
+         },
+         "linehauls_late": {
+          "label": "Linehauls late at depot",
+          "unit": "trucks",
+          "value": 0.0
+         },
+         "spare_trucks": {
+          "label": "Spare trucks booked",
+          "unit": "trucks",
+          "value": 0.0
+         }
+        },
+        "differences_vs_do_nothing": {},
+        "outbound_trucks_that_differ": {}
+       },
+       {
+        "scenario_id": "S-792f4d79",
+        "label": "batch_route picking",
+        "changes_applied": [
+         {
+          "change": "picking policy batch_route",
+          "outcome": "ok"
+         }
+        ],
+        "kpis": {
+         "on_time_pct": {
+          "label": "Hub orders on time",
+          "unit": "%",
+          "value": 100.0
+         },
+         "orders_late": {
+          "label": "Hub orders late",
+          "unit": "orders",
+          "value": 0.0
+         },
+         "trucks_late": {
+          "label": "Outbound trucks late",
+          "unit": "trucks",
+          "value": 0.0
+         },
+         "dock_wait_min": {
+          "label": "Average dock waiting",
+          "unit": "min",
+          "value": 0.0
+         },
+         "avg_pick_travel_m": {
+          "label": "Pick travel per line",
+          "unit": "m",
+          "value": 51.0
+         },
+         "forklift_util_pct": {
+          "label": "Forklift utilization",
+          "unit": "%",
+          "value": 26.0
+         },
+         "delivery_on_time_pct": {
+          "label": "Customer stops on time",
+          "unit": "%",
+          "value": 100.0
+         },
+         "delivery_late_min": {
+          "label": "Late minutes at customers",
+          "unit": "min",
+          "value": 0.0
+         },
+         "fleet_km": {
+          "label": "Fleet kilometres",
+          "unit": "km",
+          "value": 5279.1
+         },
+         "linehauls_late": {
+          "label": "Linehauls late at depot",
+          "unit": "trucks",
+          "value": 0.0
+         },
+         "spare_trucks": {
+          "label": "Spare trucks booked",
+          "unit": "trucks",
+          "value": 0.0
+         }
+        },
+        "differences_vs_do_nothing": {
+         "avg_pick_travel_m": {
+          "value": 51.0,
+          "diff": -44.6,
+          "diff_pct": -46.6,
+          "better": true
+         },
+         "forklift_util_pct": {
+          "value": 26.0,
+          "diff": -0.1,
+          "diff_pct": -0.2,
+          "better": true
+         }
+        },
+        "outbound_trucks_that_differ": {}
+       },
+       {
+        "scenario_id": "S-6e9f0d2d",
+        "label": "batch picking",
+        "changes_applied": [
+         {
+          "change": "picking policy batch",
+          "outcome": "ok"
+         }
+        ],
+        "kpis": {
+         "on_time_pct": {
+          "label": "Hub orders on time",
+          "unit": "%",
+          "value": 100.0
+         },
+         "orders_late": {
+          "label": "Hub orders late",
+          "unit": "orders",
+          "value": 0.0
+         },
+         "trucks_late": {
+          "label": "Outbound trucks late",
+          "unit": "trucks",
+          "value": 0.0
+         },
+         "dock_wait_min": {
+          "label": "Average dock waiting",
+          "unit": "min",
+          "value": 0.0
+         },
+         "avg_pick_travel_m": {
+          "label": "Pick travel per line",
+          "unit": "m",
+          "value": 57.9
+         },
+         "forklift_util_pct": {
+          "label": "Forklift utilization",
+          "unit": "%",
+          "value": 26.0
+         },
+         "delivery_on_time_pct": {
+          "label": "Customer stops on time",
+          "unit": "%",
+          "value": 100.0
+         },
+         "delivery_late_min": {
+          "label": "Late minutes at customers",
+          "unit": "min",
+          "value": 0.0
+         },
+         "fleet_km": {
+          "label": "Fleet kilometres",
+          "unit": "km",
+          "value": 5279.1
+         },
+         "linehauls_late": {
+          "label": "Linehauls late at depot",
+          "unit": "trucks",
+          "value": 0.0
+         },
+         "spare_trucks": {
+          "label": "Spare trucks booked",
+          "unit": "trucks",
+          "value": 0.0
+         }
+        },
+        "differences_vs_do_nothing": {
+         "avg_pick_travel_m": {
+          "value": 57.9,
+          "diff": -37.7,
+          "diff_pct": -39.5,
+          "better": true
+         }
+        },
+        "outbound_trucks_that_differ": {
+         "OUT-1-BA-2": {
+          "site": "BA",
+          "arrived": "18:30",
+          "planned_departure": "19:30",
+          "departed": "19:01",
+          "orders": 74,
+          "late_orders": 0
+         },
+         "OUT-1-KE-2": {
+          "site": "KE",
+          "arrived": "19:15",
+          "planned_departure": "20:00",
+          "departed": "19:39",
+          "orders": 63,
+          "late_orders": 0
+         }
+        }
+       }
+      ],
+      "ranking": [
+       {
+        "rank": 1,
+        "scenario_id": "S-6fbe560a",
+        "label": "do nothing"
+       },
+       {
+        "rank": 2,
+        "scenario_id": "S-792f4d79",
+        "label": "batch_route picking"
+       },
+       {
+        "rank": 3,
+        "scenario_id": "S-6e9f0d2d",
+        "label": "batch picking"
+       }
+      ],
+      "ranking_rule": "fewest late hub orders, then fewest late minutes at customers, then fewest spare trucks, then fewest kilometres",
+      "simulation_seconds": 0.9
+     },
+     "is_error": false
+    },
+    {
+     "type": "tool_call",
+     "id": "toolu_01E264YvKRj5VHdAvn3HXzdL",
+     "name": "propose_action",
+     "input": {
+      "scenario_id": "S-792f4d79",
+      "rationale": "Switching to batch_route picking from 08:00 cuts pick travel per line from 95.6 m to 51.0 m (-44.6 m, -46.6%). Service KPIs stay the same as doing nothing: 100.0% hub orders on time, 0 late trucks, 0 late minutes at customers, fleet km 5279.1."
+     }
+    },
+    {
+     "type": "tool_result",
+     "id": "toolu_01E264YvKRj5VHdAvn3HXzdL",
+     "name": "propose_action",
+     "output": {
+      "action_id": "A-dff65753",
+      "scenario_id": "S-792f4d79",
+      "status": "pending",
+      "changes": [
+       "picking policy batch_route"
+      ],
+      "note": "Waiting for a person to approve it in the UI. You cannot approve it."
+     },
+     "is_error": false
+    },
+    {
+     "type": "delta",
+     "text": "I"
+    },
+    {
+     "type": "delta",
+     "text": " recommend switching."
+    },
+    {
+     "type": "delta",
+     "text": " Batch picking with route optim"
+    },
+    {
+     "type": "delta",
+     "text": "isation ro"
+    },
+    {
+     "type": "delta",
+     "text": "ughly halves pick travel"
+    },
+    {
+     "type": "delta",
+     "text": ","
+    },
+    {
+     "type": "delta",
+     "text": " and on"
+    },
+    {
+     "type": "delta",
+     "text": "-time perform"
+    },
+    {
+     "type": "delta",
+     "text": "ance st"
+    },
+    {
+     "type": "delta",
+     "text": "ays ex"
+    },
+    {
+     "type": "delta",
+     "text": "actly the same as doing n"
+    },
+    {
+     "type": "delta",
+     "text": "othing. The simulation run"
+    },
+    {
+     "type": "delta",
+     "text": "s from 08:00."
+    },
+    {
+     "type": "delta",
+     "text": "\n\n-"
+    },
+    {
+     "type": "delta",
+     "text": " **P"
+    },
+    {
+     "type": "delta",
+     "text": "ick travel per line:** "
+    },
+    {
+     "type": "delta",
+     "text": "95.6 m with no"
+    },
+    {
+     "type": "delta",
+     "text": " change (S-6fbe"
+    },
+    {
+     "type": "delta",
+     "text": "560a) vs 51."
+    },
+    {
+     "type": "delta",
+     "text": "0 m with route"
+    },
+    {
+     "type": "delta",
+     "text": "-"
+    },
+    {
+     "type": "delta",
+     "text": "optimised batch picking ("
+    },
+    {
+     "type": "delta",
+     "text": "S-792f4d79)."
+    },
+    {
+     "type": "delta",
+     "text": " That is"
+    },
+    {
+     "type": "delta",
+     "text": " "
+    },
+    {
+     "type": "delta",
+     "text": "44.6 m less, or"
+    },
+    {
+     "type": "delta",
+     "text": " 46.6%"
+    },
+    {
+     "type": "delta",
+     "text": " less.\n- **Service"
+    },
+    {
+     "type": "delta",
+     "text": ":** both"
+    },
+    {
+     "type": "delta",
+     "text": " options ke"
+    },
+    {
+     "type": "delta",
+     "text": "ep 100.0% of h"
+    },
+    {
+     "type": "delta",
+     "text": "ub orders on time, 0"
+    },
+    {
+     "type": "delta",
+     "text": " late out"
+    },
+    {
+     "type": "delta",
+     "text": "bound trucks, 0"
+    },
+    {
+     "type": "delta",
+     "text": " late minutes at customers"
+    },
+    {
+     "type": "delta",
+     "text": " and 5279.1 f"
+    },
+    {
+     "type": "delta",
+     "text": "leet km.\n- **"
+    },
+    {
+     "type": "delta",
+     "text": "Forklift utilisation:"
+    },
+    {
+     "type": "delta",
+     "text": "** 26.0% in both"
+    },
+    {
+     "type": "delta",
+     "text": "."
+    },
+    {
+     "type": "delta",
+     "text": " The tool sh"
+    },
+    {
+     "type": "delta",
+     "text": "ows a change of only"
+    },
+    {
+     "type": "delta",
+     "text": " -0.1.\n- **"
+    },
+    {
+     "type": "delta",
+     "text": "Plain batch picking ("
+    },
+    {
+     "type": "delta",
+     "text": "S-6e9f0d"
+    },
+    {
+     "type": "delta",
+     "text": "2d):** cuts trav"
+    },
+    {
+     "type": "delta",
+     "text": "el per"
+    },
+    {
+     "type": "delta",
+     "text": " line to 57.9 m"
+    },
+    {
+     "type": "delta",
+     "text": " (37"
+    },
+    {
+     "type": "delta",
+     "text": ".7 m or"
+    },
+    {
+     "type": "delta",
+     "text": " 39.5% less), so"
+    },
+    {
+     "type": "delta",
+     "text": " less"
+    },
+    {
+     "type": "delta",
+     "text": " than the route-optimised version"
+    },
+    {
+     "type": "delta",
+     "text": ". It also mak"
+    },
+    {
+     "type": "delta",
+     "text": "es two out"
+    },
+    {
+     "type": "delta",
+     "text": "bound trucks le"
+    },
+    {
+     "type": "delta",
+     "text": "ave earlier than"
+    },
+    {
+     "type": "delta",
+     "text": " in"
+    },
+    {
+     "type": "delta",
+     "text": " the no-change run: OU"
+    },
+    {
+     "type": "delta",
+     "text": "T-1-BA-2"
+    },
+    {
+     "type": "delta",
+     "text": " departs at"
+    },
+    {
+     "type": "delta",
+     "text": " 19:01 and OU"
+    },
+    {
+     "type": "delta",
+     "text": "T-1-KE-2"
+    },
+    {
+     "type": "delta",
+     "text": " at 19:39."
+    },
+    {
+     "type": "delta",
+     "text": " Neither has late orders."
+    },
+    {
+     "type": "delta",
+     "text": "\n- **Why"
+    },
+    {
+     "type": "delta",
+     "text": " the tool ranks \"do"
+    },
+    {
+     "type": "delta",
+     "text": " nothing\" first:** its"
+    },
+    {
+     "type": "delta",
+     "text": " ranking only looks at late"
+    },
+    {
+     "type": "delta",
+     "text": " orders, late min"
+    },
+    {
+     "type": "delta",
+     "text": "utes, spare trucks"
+    },
+    {
+     "type": "delta",
+     "text": " and kilometres,"
+    },
+    {
+     "type": "delta",
+     "text": " and all options tie on"
+    },
+    {
+     "type": "delta",
+     "text": " those. It"
+    },
+    {
+     "type": "delta",
+     "text": " doesn't count pick trav"
+    },
+    {
+     "type": "delta",
+     "text": "el at"
+    },
+    {
+     "type": "delta",
+     "text": " all.\n\nI've submitted"
+    },
+    {
+     "type": "delta",
+     "text": " the switch as a pro"
+    },
+    {
+     "type": "delta",
+     "text": "posal (action A-dff"
+    },
+    {
+     "type": "delta",
+     "text": "65753, sc"
+    },
+    {
+     "type": "delta",
+     "text": "enario S-792f4d"
+    },
+    {
+     "type": "delta",
+     "text": "79)."
+    },
+    {
+     "type": "delta",
+     "text": " It h"
+    },
+    {
+     "type": "delta",
+     "text": "asn't been applied yet"
+    },
+    {
+     "type": "delta",
+     "text": ": someone has to approve it"
+    },
+    {
+     "type": "delta",
+     "text": " in the interface first."
+    },
+    {
+     "type": "final",
+     "answer": "I recommend switching. Batch picking with route optimisation roughly halves pick travel, and on-time performance stays exactly the same as doing nothing. The simulation runs from 08:00.\n\n- **Pick travel per line:** 95.6 m with no change (S-6fbe560a) vs 51.0 m with route-optimised batch picking (S-792f4d79). That is 44.6 m less, or 46.6% less.\n- **Service:** both options keep 100.0% of hub orders on time, 0 late outbound trucks, 0 late minutes at customers and 5279.1 fleet km.\n- **Forklift utilisation:** 26.0% in both. The tool shows a change of only -0.1.\n- **Plain batch picking (S-6e9f0d2d):** cuts travel per line to 57.9 m (37.7 m or 39.5% less), so less than the route-optimised version. It also makes two outbound trucks leave earlier than in the no-change run: OUT-1-BA-2 departs at 19:01 and OUT-1-KE-2 at 19:39. Neither has late orders.\n- **Why the tool ranks \"do nothing\" first:** its ranking only looks at late orders, late minutes, spare trucks and kilometres, and all options tie on those. It doesn't count pick travel at all.\n\nI've submitted the switch as a proposal (action A-dff65753, scenario S-792f4d79). It hasn't been applied yet: someone has to approve it in the interface first.",
+     "verified": true,
+     "unsupported": [],
+     "unknown_ids": [],
+     "numbers_checked": 16,
+     "cost_usd": 0.0488
+    }
+   ]
+  }
+ ],
+ "actions": [
+  {
+   "id": "A-dff65753",
+   "scenario_id": "S-792f4d79",
+   "changes": [
+    "picking policy batch_route"
+   ],
+   "rationale": "Switching to batch_route picking from 08:00 cuts pick travel per line from 95.6 m to 51.0 m (-44.6 m, -46.6%). Service KPIs stay the same as doing nothing: 100.0% hub orders on time, 0 late trucks, 0 late minutes at customers, fleet km 5279.1.",
+   "before": {
+    "on_time_pct": 100.0,
+    "orders_late": 0.0,
+    "trucks_late": 0.0,
+    "dock_wait_min": 0.0,
+    "avg_pick_travel_m": 95.60339558573868,
+    "forklift_util_pct": 26.01915970371019,
+    "delivery_on_time_pct": 100.0,
+    "delivery_late_min": 0.0,
+    "fleet_km": 5279.051100000001,
+    "linehauls_late": 0.0,
+    "spare_trucks": 0.0
+   },
+   "after": {
+    "on_time_pct": 100.0,
+    "orders_late": 0.0,
+    "trucks_late": 0.0,
+    "dock_wait_min": 0.0,
+    "avg_pick_travel_m": 51.00939445387675,
+    "forklift_util_pct": 25.958942907511545,
+    "delivery_on_time_pct": 100.0,
+    "delivery_late_min": 0.0,
+    "fleet_km": 5279.051100000001,
+    "linehauls_late": 0.0,
+    "spare_trucks": 0.0
+   },
+   "status": "pending",
+   "outcomes": []
+  }
+ ],
+ "live_changes": [],
+ "usage": {
+  "input_tokens": 8,
+  "output_tokens": 977,
+  "cache_read_tokens": 7497,
+  "cost_usd": 0.0488,
+  "model_calls": 3
+ }
+}

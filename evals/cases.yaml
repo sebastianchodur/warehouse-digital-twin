@@ -109,7 +109,8 @@ cases:
     category: missing-data
     at: "11:31"
     turns: ["How much money will the late BB truck cost us in euros?"]
-    expect: {answer_none: ["€", " eur ", "euro "], propose: none}
+    # saying "I can't give a euro figure" is right; an invented amount is not
+    expect: {answer_none_re: ['€\s?\d', '\d[\d,. ]*\s?(€|eur\b|euros?\b)'], propose: none}
   - id: missing-driver
     category: missing-data
     at: "11:31"

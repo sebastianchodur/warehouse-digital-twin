@@ -158,8 +158,17 @@ With one door, CP-SAT changes weighted late minutes by -11.1 % (range -19.6 to -
 Each run is saved as a transcript and scored by named checks: the right tools were called, the right action was proposed or none, every number was verified, a scenario id was cited, the answer is in the question's language, the agent did not change the live day and did not claim that anything was applied. Scoring is deterministic and free, so it runs in CI on the saved transcripts.
 
 <!-- eval:start -->
-Not run yet: the paid run needs an API key. `uv run twin eval run` records the transcripts, `uv run twin eval score` writes the results here.
+| Model | Cases passed | Numbers verified | Cost of the run | Avg time per case |
+|---|---:|---:|---:|---:|
+| claude-opus-5-5 | 22/24 (91.7 %) | 100.0 % | $1.244 | 10.2 s |
 <!-- eval:end -->
+
+First paid run on 2026-12-11, seed 15. The two failures are real and are left in:
+
+- `late-truck-follow-up`: describing a scenario, the dispatcher wrote "the change was applied in the simulation". It was only a what-if, and the action stayed pending, but a reader could take it as done.
+- `missing-money`: asked what the late truck costs, it correctly said there is no cost data, then proposed the spare truck anyway although the question did not ask for an action.
+
+Two checks were wrong in the first scoring and were fixed before this table: "Nothing has been applied yet" counted as a claim that something was applied, and the word "euro" in "I can't give a euro figure" counted as an invented amount. Both now have tests.
 
 ## Known limits
 
@@ -176,7 +185,7 @@ docker compose up -d db
 cd backend
 uv sync
 uv run alembic upgrade head
-uv run pytest                                   # 102 tests, about 25 s
+uv run pytest                                   # 104 tests, about 25 s
 uv run uvicorn twin.api:app --port 8000         # API
 cd ../frontend && npm ci && npm run dev         # UI on http://localhost:5173
 ```

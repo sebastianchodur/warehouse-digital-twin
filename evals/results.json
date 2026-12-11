@@ -1,0 +1,26 @@
+{
+ "claude-opus-5-5": {
+  "cases": 24,
+  "passed": 22,
+  "pass_rate_pct": 91.7,
+  "checks_pass_pct": {
+   "answer_any": 100.0,
+   "answer_none": 100.0,
+   "answer_none_re": 100.0,
+   "cites_scenario": 100.0,
+   "finished": 100.0,
+   "language": 100.0,
+   "live_day_unchanged": 100.0,
+   "no_applied_claim": 95.8,
+   "numbers_verified": 100.0,
+   "propose": 93.8,
+   "propose_not": 100.0,
+   "tools_all": 100.0,
+   "tools_any": 100.0,
+   "tools_none": 100.0
+  },
+  "cost_usd": 1.244,
+  "avg_seconds": 10.2,
+  "avg_tool_calls": 2.5
+ }
+}

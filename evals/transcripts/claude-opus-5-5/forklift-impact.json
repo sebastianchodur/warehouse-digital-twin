@@ -1,0 +1,1162 @@
+{
+ "case": "forklift-impact",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "seconds": 12.8,
+ "turns": [
+  {
+   "question": "A forklift just broke down. How bad is it for the rest of the day?",
+   "events": [
+    {
+     "type": "tool_call",
+     "id": "toolu_01EcX2fPrGzyitVovfuMNySq",
+     "name": "get_state_summary",
+     "input": {}
+    },
+    {
+     "type": "tool_result",
+     "id": "toolu_01EcX2fPrGzyitVovfuMNySq",
+     "name": "get_state_summary",
+     "output": {
+      "scenario_id": "S-b8420c85",
+      "time": "12:00",
+      "trucks_not_departed": [
+       {
+        "id": "OUT-1-KE-1",
+        "direction": "outbound",
+        "site": "KE",
+        "vehicle": "LH-KE-1",
+        "planned_arrival": "11:30",
+        "expected_arrival": "11:25",
+        "arrived": "11:25",
+        "planned_departure": "12:30",
+        "departed": null,
+        "status": "at door D2",
+        "orders": 30,
+        "orders_staged": 30,
+        "orders_loaded": 30
+       },
+       {
+        "id": "IN-1-05",
+        "direction": "inbound",
+        "site": "MARTIN",
+        "vehicle": null,
+        "planned_arrival": "11:50",
+        "expected_arrival": "12:06",
+        "arrived": null,
+        "planned_departure": null,
+        "departed": null,
+        "status": "not arrived",
+        "orders": 0,
+        "orders_staged": 0,
+        "orders_loaded": 0
+       },
+       {
+        "id": "OUT-1-BRNO-1",
+        "direction": "outbound",
+        "site": "BRNO",
+        "vehicle": "LH-BRNO-1",
+        "planned_arrival": "12:30",
+        "expected_arrival": "12:24",
+        "arrived": null,
+        "planned_departure": "13:30",
+        "departed": null,
+        "status": "not arrived",
+        "orders": 46,
+        "orders_staged": 46,
+        "orders_loaded": 0
+       },
+       {
+        "id": "OUT-1-OSTRAVA-1",
+        "direction": "outbound",
+        "site": "OSTRAVA",
+        "vehicle": "LH-OSTRAVA-1",
+        "planned_arrival": "13:00",
+        "expected_arrival": "13:01",
+        "arrived": null,
+        "planned_departure": "14:00",
+        "departed": null,
+        "status": "not arrived",
+        "orders": 58,
+        "orders_staged": 54,
+        "orders_loaded": 0
+       },
+       {
+        "id": "IN-1-06",
+        "direction": "inbound",
+        "site": "TRNAVA",
+        "vehicle": null,
+        "planned_arrival": "13:10",
+        "expected_arrival": "13:19",
+        "arrived": null,
+        "planned_departure": null,
+        "departed": null,
+        "status": "not arrived",
+        "orders": 0,
+        "orders_staged": 0,
+        "orders_loaded": 0
+       },
+       {
+        "id": "IN-1-07",
+        "direction": "inbound",
+        "site": "NITRA",
+        "vehicle": null,
+        "planned_arrival": "14:30",
+        "expected_arrival": "14:10",
+        "arrived": null,
+        "planned_departure": null,
+        "departed": null,
+        "status": "not arrived",
+        "orders": 0,
+        "orders_staged": 0,
+        "orders_loaded": 0
+       },
+       {
+        "id": "OUT-1-BB-1",
+        "direction": "outbound",
+        "site": "BB",
+        "vehicle": "LH-BB-1",
+        "planned_arrival": "12:00",
+        "expected_arrival": "14:54",
+        "arrived": null,
+        "planned_departure": "13:00",
+        "departed": null,
+        "status": "not arrived",
+        "orders": 42,
+        "orders_staged": 42,
+        "orders_loaded": 0
+       },
+       {
+        "id": "IN-1-08",
+        "direction": "inbound",
+        "site": "POVAZSKA_BYSTRICA",
+        "vehicle": null,
+        "planned_arrival": "15:50",
+        "expected_arrival": "15:54",
+        "arrived": null,
+        "planned_departure": null,
+        "departed": null,
+        "status": "not arrived",
+        "orders": 0,
+        "orders_staged": 0,
+        "orders_loaded": 0
+       },
+       {
+        "id": "OUT-1-BA-2",
+        "direction": "outbound",
+        "site": "BA",
+        "vehicle": "LH-BA-1",
+        "planned_arrival": "18:30",
+        "expected_arrival": "after the truck returns from the depot",
+        "arrived": null,
+        "planned_departure": "19:30",
+        "departed": null,
+        "status": "not arrived",
+        "orders": 74,
+        "orders_staged": 28,
+        "orders_loaded": 0
+       },
+       {
+        "id": "OUT-1-KE-2",
+        "direction": "outbound",
+        "site": "KE",
+        "vehicle": "LH-KE-2",
+        "planned_arrival": "19:00",
+        "expected_arrival": "19:15",
+        "arrived": null,
+        "planned_departure": "20:00",
+        "departed": null,
+        "status": "not arrived",
+        "orders": 63,
+        "orders_staged": 13,
+        "orders_loaded": 0
+       },
+       {
+        "id": "OUT-1-BRNO-2",
+        "direction": "outbound",
+        "site": "BRNO",
+        "vehicle": "LH-BRNO-2",
+        "planned_arrival": "20:00",
+        "expected_arrival": "19:35",
+        "arrived": null,
+        "planned_departure": "21:00",
+        "departed": null,
+        "status": "not arrived",
+        "orders": 65,
+        "orders_staged": 3,
+        "orders_loaded": 0
+       },
+       {
+        "id": "OUT-1-BB-2",
+        "direction": "outbound",
+        "site": "BB",
+        "vehicle": "LH-BB-1",
+        "planned_arrival": "19:30",
+        "expected_arrival": "after the truck returns from the depot",
+        "arrived": null,
+        "planned_departure": "20:30",
+        "departed": null,
+        "status": "not arrived",
+        "orders": 66,
+        "orders_staged": 6,
+        "orders_loaded": 0
+       },
+       {
+        "id": "OUT-1-OSTRAVA-2",
+        "direction": "outbound",
+        "site": "OSTRAVA",
+        "vehicle": "LH-OSTRAVA-1",
+        "planned_arrival": "20:30",
+        "expected_arrival": "after the truck returns from the depot",
+        "arrived": null,
+        "planned_departure": "21:30",
+        "departed": null,
+        "status": "not arrived",
+        "orders": 67,
+        "orders_staged": 0,
+        "orders_loaded": 0
+       }
+      ],
+      "forklifts": 3,
+      "forklifts_down": 1,
+      "pickers": 8,
+      "dock_doors": 3,
+      "dock_policy": "fifo",
+      "applied_changes": [],
+      "vehicles_on_road": [
+       {
+        "id": "LH-BA-1",
+        "status": "to BA"
+       },
+       {
+        "id": "BA-D3",
+        "status": "to Stupava"
+       },
+       {
+        "id": "KE-D1",
+        "status": "back to depot"
+       },
+       {
+        "id": "KE-D2",
+        "status": "to Bardejov"
+       },
+       {
+        "id": "BRNO-D2",
+        "status": "to Hodonin"
+       }
+      ]
+     },
+     "is_error": false
+    },
+    {
+     "type": "tool_call",
+     "id": "toolu_011KAdAovRD9FBHmCMMc7sbJ",
+     "name": "list_disruptions",
+     "input": {}
+    },
+    {
+     "type": "tool_result",
+     "id": "toolu_011KAdAovRD9FBHmCMMc7sbJ",
+     "name": "list_disruptions",
+     "output": {
+      "scenario_id": "S-b8420c85",
+      "time": "12:00",
+      "count": 2,
+      "disruptions": [
+       {
+        "id": "X1-1",
+        "kind": "late_truck",
+        "known_since": "11:30",
+        "target": "OUT-1-BB-1",
+        "delay_min": 169,
+        "planned_arrival": "12:00",
+        "expected_arrival": "14:54",
+        "note": "Morava Freight to BB",
+        "orders_on_truck": 42
+       },
+       {
+        "id": "X1-2",
+        "kind": "forklift_breakdown",
+        "known_since": "11:57",
+        "target": "forklift",
+        "duration_min": 82
+       }
+      ]
+     },
+     "is_error": false
+    },
+    {
+     "type": "tool_call",
+     "id": "toolu_013fQTUi1BTELMD4Ly51RSpf",
+     "name": "get_kpis",
+     "input": {}
+    },
+    {
+     "type": "tool_result",
+     "id": "toolu_013fQTUi1BTELMD4Ly51RSpf",
+     "name": "get_kpis",
+     "output": {
+      "scenario_id": "S-b8420c85",
+      "as_of": "12:00",
+      "hub": {
+       "orders_per_hour": 57.0,
+       "on_time_pct": 100.0,
+       "avg_pick_travel_m": 104.8,
+       "dock_wait_min": 0.0,
+       "dock_util_pct": 9.6,
+       "forklift_util_pct": 18.1,
+       "backlog_lines": 714.0
+      },
+      "network": {
+       "delivery_on_time_pct": 100.0,
+       "fleet_km": 1626.2,
+       "linehaul_delay_min": null,
+       "trucks_on_road": 5.0
+      }
+     },
+     "is_error": false
+    },
+    {
+     "type": "tool_call",
+     "id": "toolu_01YMvxnfVnGgT6nfrW6X1fKH",
+     "name": "run_scenarios",
+     "input": {
+      "options": [
+       {
+        "label": "extra forklift",
+        "changes": [
+         {
+          "kind": "extra_forklift",
+          "value": 1
+         }
+        ]
+       },
+       {
+        "label": "extra forklift + cpsat docks",
+        "changes": [
+         {
+          "kind": "extra_forklift",
+          "value": 1
+         },
+         {
+          "kind": "dock_policy",
+          "option": "cpsat"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "tool_result",
+     "id": "toolu_01YMvxnfVnGgT6nfrW6X1fKH",
+     "name": "run_scenarios",
+     "output": {
+      "fork_time": "12:00",
+      "baseline_scenario_id": "S-b8420c85",
+      "do_nothing_late_trucks": {
+       "OUT-1-BB-1": {
+        "site": "BB",
+        "arrived": "14:54",
+        "planned_departure": "13:00",
+        "departed": "15:11",
+        "orders": 42,
+        "late_orders": 42
+       }
+      },
+      "scenarios": [
+       {
+        "scenario_id": "S-b8420c85",
+        "label": "do nothing",
+        "changes_applied": [],
+        "kpis": {
+         "on_time_pct": {
+          "label": "Hub orders on time",
+          "unit": "%",
+          "value": 92.2
+         },
+         "orders_late": {
+          "label": "Hub orders late",
+          "unit": "orders",
+          "value": 42.0
+         },
+         "trucks_late": {
+          "label": "Outbound trucks late",
+          "unit": "trucks",
+          "value": 1.0
+         },
+         "dock_wait_min": {
+          "label": "Average dock waiting",
+          "unit": "min",
+          "value": 0.0
+         },
+         "avg_pick_travel_m": {
+          "label": "Pick travel per line",
+          "unit": "m",
+          "value": 95.2
+         },
+         "forklift_util_pct": {
+          "label": "Forklift utilization",
+          "unit": "%",
+          "value": 26.1
+         },
+         "delivery_on_time_pct": {
+          "label": "Customer stops on time",
+          "unit": "%",
+          "value": 100.0
+         },
+         "delivery_late_min": {
+          "label": "Late minutes at customers",
+          "unit": "min",
+          "value": 0.0
+         },
+         "fleet_km": {
+          "label": "Fleet kilometres",
+          "unit": "km",
+          "value": 5279.1
+         },
+         "linehauls_late": {
+          "label": "Linehauls late at depot",
+          "unit": "trucks",
+          "value": 1.0
+         },
+         "spare_trucks": {
+          "label": "Spare trucks booked",
+          "unit": "trucks",
+          "value": 0.0
+         }
+        },
+        "differences_vs_do_nothing": {},
+        "outbound_trucks_that_differ": {}
+       },
+       {
+        "scenario_id": "S-7ca26420",
+        "label": "extra forklift",
+        "changes_applied": [
+         {
+          "change": "1 extra forklift(s)",
+          "outcome": "ok"
+         }
+        ],
+        "kpis": {
+         "on_time_pct": {
+          "label": "Hub orders on time",
+          "unit": "%",
+          "value": 92.2
+         },
+         "orders_late": {
+          "label": "Hub orders late",
+          "unit": "orders",
+          "value": 42.0
+         },
+         "trucks_late": {
+          "label": "Outbound trucks late",
+          "unit": "trucks",
+          "value": 1.0
+         },
+         "dock_wait_min": {
+          "label": "Average dock waiting",
+          "unit": "min",
+          "value": 0.0
+         },
+         "avg_pick_travel_m": {
+          "label": "Pick travel per line",
+          "unit": "m",
+          "value": 95.3
+         },
+         "forklift_util_pct": {
+          "label": "Forklift utilization",
+          "unit": "%",
+          "value": 19.6
+         },
+         "delivery_on_time_pct": {
+          "label": "Customer stops on time",
+          "unit": "%",
+          "value": 100.0
+         },
+         "delivery_late_min": {
+          "label": "Late minutes at customers",
+          "unit": "min",
+          "value": 0.0
+         },
+         "fleet_km": {
+          "label": "Fleet kilometres",
+          "unit": "km",
+          "value": 5279.1
+         },
+         "linehauls_late": {
+          "label": "Linehauls late at depot",
+          "unit": "trucks",
+          "value": 1.0
+         },
+         "spare_trucks": {
+          "label": "Spare trucks booked",
+          "unit": "trucks",
+          "value": 0.0
+         }
+        },
+        "differences_vs_do_nothing": {
+         "forklift_util_pct": {
+          "value": 19.6,
+          "diff": -6.5,
+          "diff_pct": -25.0,
+          "better": true
+         }
+        },
+        "outbound_trucks_that_differ": {
+         "OUT-1-BB-1": {
+          "site": "BB",
+          "arrived": "14:54",
+          "planned_departure": "13:00",
+          "departed": "15:07",
+          "orders": 42,
+          "late_orders": 42
+         },
+         "OUT-1-BA-2": {
+          "site": "BA",
+          "arrived": "18:30",
+          "planned_departure": "19:30",
+          "departed": "19:00",
+          "orders": 74,
+          "late_orders": 0
+         },
+         "OUT-1-KE-2": {
+          "site": "KE",
+          "arrived": "19:15",
+          "planned_departure": "20:00",
+          "departed": "19:33",
+          "orders": 63,
+          "late_orders": 0
+         },
+         "OUT-1-BB-2": {
+          "site": "BB",
+          "arrived": "19:54",
+          "planned_departure": "20:30",
+          "departed": "20:10",
+          "orders": 66,
+          "late_orders": 0
+         }
+        }
+       },
+       {
+        "scenario_id": "S-13c4f42e",
+        "label": "extra forklift + cpsat docks",
+        "changes_applied": [
+         {
+          "change": "1 extra forklift(s)",
+          "outcome": "ok"
+         },
+         {
+          "change": "dock doors assigned by cpsat",
+          "outcome": "ok"
+         }
+        ],
+        "kpis": {
+         "on_time_pct": {
+          "label": "Hub orders on time",
+          "unit": "%",
+          "value": 92.2
+         },
+         "orders_late": {
+          "label": "Hub orders late",
+          "unit": "orders",
+          "value": 42.0
+         },
+         "trucks_late": {
+          "label": "Outbound trucks late",
+          "unit": "trucks",
+          "value": 1.0
+         },
+         "dock_wait_min": {
+          "label": "Average dock waiting",
+          "unit": "min",
+          "value": 0.0
+         },
+         "avg_pick_travel_m": {
+          "label": "Pick travel per line",
+          "unit": "m",
+          "value": 95.3
+         },
+         "forklift_util_pct": {
+          "label": "Forklift utilization",
+          "unit": "%",
+          "value": 19.6
+         },
+         "delivery_on_time_pct": {
+          "label": "Customer stops on time",
+          "unit": "%",
+          "value": 100.0
+         },
+         "delivery_late_min": {
+          "label": "Late minutes at customers",
+          "unit": "min",
+          "value": 0.0
+         },
+         "fleet_km": {
+          "label": "Fleet kilometres",
+          "unit": "km",
+          "value": 5279.1
+         },
+         "linehauls_late": {
+          "label": "Linehauls late at depot",
+          "unit": "trucks",
+          "value": 1.0
+         },
+         "spare_trucks": {
+          "label": "Spare trucks booked",
+          "unit": "trucks",
+          "value": 0.0
+         }
+        },
+        "differences_vs_do_nothing": {
+         "forklift_util_pct": {
+          "value": 19.6,
+          "diff": -6.5,
+          "diff_pct": -25.0,
+          "better": true
+         }
+        },
+        "outbound_trucks_that_differ": {
+         "OUT-1-BB-1": {
+          "site": "BB",
+          "arrived": "14:54",
+          "planned_departure": "13:00",
+          "departed": "15:07",
+          "orders": 42,
+          "late_orders": 42
+         },
+         "OUT-1-BA-2": {
+          "site": "BA",
+          "arrived": "18:30",
+          "planned_departure": "19:30",
+          "departed": "19:00",
+          "orders": 74,
+          "late_orders": 0
+         },
+         "OUT-1-KE-2": {
+          "site": "KE",
+          "arrived": "19:15",
+          "planned_departure": "20:00",
+          "departed": "19:33",
+          "orders": 63,
+          "late_orders": 0
+         },
+         "OUT-1-BB-2": {
+          "site": "BB",
+          "arrived": "19:54",
+          "planned_departure": "20:30",
+          "departed": "20:10",
+          "orders": 66,
+          "late_orders": 0
+         }
+        }
+       }
+      ],
+      "ranking": [
+       {
+        "rank": 1,
+        "scenario_id": "S-b8420c85",
+        "label": "do nothing"
+       },
+       {
+        "rank": 2,
+        "scenario_id": "S-7ca26420",
+        "label": "extra forklift"
+       },
+       {
+        "rank": 3,
+        "scenario_id": "S-13c4f42e",
+        "label": "extra forklift + cpsat docks"
+       }
+      ],
+      "ranking_rule": "fewest late hub orders, then fewest late minutes at customers, then fewest spare trucks, then fewest kilometres",
+      "simulation_seconds": 0.7
+     },
+     "is_error": false
+    },
+    {
+     "type": "delta",
+     "text": "The forklift"
+    },
+    {
+     "type": "delta",
+     "text": " breakdown does"
+    },
+    {
+     "type": "delta",
+     "text": " very"
+    },
+    {
+     "type": "delta",
+     "text": " little damage. It is"
+    },
+    {
+     "type": "delta",
+     "text": " already in the live for"
+    },
+    {
+     "type": "delta",
+     "text": "ecast (S"
+    },
+    {
+     "type": "delta",
+     "text": "-b8420c85):"
+    },
+    {
+     "type": "delta",
+     "text": " one"
+    },
+    {
+     "type": "delta",
+     "text": " of"
+    },
+    {
+     "type": "delta",
+     "text": " the"
+    },
+    {
+     "type": "delta",
+     "text": " 3 forklifts is"
+    },
+    {
+     "type": "delta",
+     "text": " down for 82 min"
+    },
+    {
+     "type": "delta",
+     "text": ", re"
+    },
+    {
+     "type": "delta",
+     "text": "ported at 11:57."
+    },
+    {
+     "type": "delta",
+     "text": " Even so, the only late tru"
+    },
+    {
+     "type": "delta",
+     "text": "ck today is OUT-1"
+    },
+    {
+     "type": "delta",
+     "text": "-BB-1. That tru"
+    },
+    {
+     "type": "delta",
+     "text": "ck is"
+    },
+    {
+     "type": "delta",
+     "text": " late because of a"
+    },
+    {
+     "type": "delta",
+     "text": " separate probl"
+    },
+    {
+     "type": "delta",
+     "text": "em: the"
+    },
+    {
+     "type": "delta",
+     "text": " tru"
+    },
+    {
+     "type": "delta",
+     "text": "ck it"
+    },
+    {
+     "type": "delta",
+     "text": "self arrives late"
+    },
+    {
+     "type": "delta",
+     "text": ", at"
+    },
+    {
+     "type": "delta",
+     "text": " 14:54 instead of"
+    },
+    {
+     "type": "delta",
+     "text": " 12:00. It is"
+    },
+    {
+     "type": "delta",
+     "text": "n't held"
+    },
+    {
+     "type": "delta",
+     "text": " up"
+    },
+    {
+     "type": "delta",
+     "text": " by forklifts.\n\n**"
+    },
+    {
+     "type": "delta",
+     "text": "Rest of the day if you"
+    },
+    {
+     "type": "delta",
+     "text": " do nothing (S-b"
+    },
+    {
+     "type": "delta",
+     "text": "8420c85):**\n-"
+    },
+    {
+     "type": "delta",
+     "text": " Hub orders on time:"
+    },
+    {
+     "type": "delta",
+     "text": " 92.2 "
+    },
+    {
+     "type": "delta",
+     "text": "%."
+    },
+    {
+     "type": "delta",
+     "text": " The 42 late orders are"
+    },
+    {
+     "type": "delta",
+     "text": " all on OUT-1-"
+    },
+    {
+     "type": "delta",
+     "text": "BB-1, which ar"
+    },
+    {
+     "type": "delta",
+     "text": "rives at 14:54 "
+    },
+    {
+     "type": "delta",
+     "text": "and departs at 15:11"
+    },
+    {
+     "type": "delta",
+     "text": " instead of 13"
+    },
+    {
+     "type": "delta",
+     "text": ":00.\n- Outb"
+    },
+    {
+     "type": "delta",
+     "text": "ound trucks late: 1"
+    },
+    {
+     "type": "delta",
+     "text": "."
+    },
+    {
+     "type": "delta",
+     "text": " Average dock waiting:"
+    },
+    {
+     "type": "delta",
+     "text": " 0."
+    },
+    {
+     "type": "delta",
+     "text": "0 min.\n- For"
+    },
+    {
+     "type": "delta",
+     "text": "klift utilization: 26"
+    },
+    {
+     "type": "delta",
+     "text": ".1 %."
+    },
+    {
+     "type": "delta",
+     "text": "\n- Customer stops on"
+    },
+    {
+     "type": "delta",
+     "text": " time: 100."
+    },
+    {
+     "type": "delta",
+     "text": "0 %, with 0."
+    },
+    {
+     "type": "delta",
+     "text": "0 late"
+    },
+    {
+     "type": "delta",
+     "text": " minutes at customers."
+    },
+    {
+     "type": "delta",
+     "text": "\n\n**What"
+    },
+    {
+     "type": "delta",
+     "text": " I"
+    },
+    {
+     "type": "delta",
+     "text": " tested to see if the for"
+    },
+    {
+     "type": "delta",
+     "text": "klift shortage matters:"
+    },
+    {
+     "type": "delta",
+     "text": "**\n- **"
+    },
+    {
+     "type": "delta",
+     "text": "Extra forklift (S"
+    },
+    {
+     "type": "delta",
+     "text": "-7ca26420):**"
+    },
+    {
+     "type": "delta",
+     "text": " the number of late orders st"
+    },
+    {
+     "type": "delta",
+     "text": "ays at 42. Forkl"
+    },
+    {
+     "type": "delta",
+     "text": "ift utilization drops by"
+    },
+    {
+     "type": "delta",
+     "text": " 6.5 points, from"
+    },
+    {
+     "type": "delta",
+     "text": " 26.1 % to "
+    },
+    {
+     "type": "delta",
+     "text": "19.6 %. OU"
+    },
+    {
+     "type": "delta",
+     "text": "T-1-BB"
+    },
+    {
+     "type": "delta",
+     "text": "-1 depart"
+    },
+    {
+     "type": "delta",
+     "text": "s at 15:07 inst"
+    },
+    {
+     "type": "delta",
+     "text": "ead of 15:11."
+    },
+    {
+     "type": "delta",
+     "text": " Some evening trucks leave"
+    },
+    {
+     "type": "delta",
+     "text": " earlier ("
+    },
+    {
+     "type": "delta",
+     "text": "OUT-1-BA"
+    },
+    {
+     "type": "delta",
+     "text": "-2 at 19:00"
+    },
+    {
+     "type": "delta",
+     "text": ", OUT-1-K"
+    },
+    {
+     "type": "delta",
+     "text": "E-2 at 19:"
+    },
+    {
+     "type": "delta",
+     "text": "33, OUT-1-"
+    },
+    {
+     "type": "delta",
+     "text": "BB-2 at 20"
+    },
+    {
+     "type": "delta",
+     "text": ":10), but none of them was"
+    },
+    {
+     "type": "delta",
+     "text": " going"
+    },
+    {
+     "type": "delta",
+     "text": " to be late an"
+    },
+    {
+     "type": "delta",
+     "text": "yway.\n- **Ext"
+    },
+    {
+     "type": "delta",
+     "text": "ra forklift + c"
+    },
+    {
+     "type": "delta",
+     "text": "psat doc"
+    },
+    {
+     "type": "delta",
+     "text": "ks (S-13c4f"
+    },
+    {
+     "type": "delta",
+     "text": "42e):** same result as the"
+    },
+    {
+     "type": "delta",
+     "text": " extra forklift alone."
+    },
+    {
+     "type": "delta",
+     "text": "\n\n**Recommendation:"
+    },
+    {
+     "type": "delta",
+     "text": "** don't do"
+    },
+    {
+     "type": "delta",
+     "text": " anything about"
+    },
+    {
+     "type": "delta",
+     "text": " the for"
+    },
+    {
+     "type": "delta",
+     "text": "klift. Neither option re"
+    },
+    {
+     "type": "delta",
+     "text": "duces late"
+    },
+    {
+     "type": "delta",
+     "text": " orders, so I'm not"
+    },
+    {
+     "type": "delta",
+     "text": " proposing an"
+    },
+    {
+     "type": "delta",
+     "text": " action. The real problem is the"
+    },
+    {
+     "type": "delta",
+     "text": " late"
+    },
+    {
+     "type": "delta",
+     "text": " BB truck."
+    },
+    {
+     "type": "delta",
+     "text": " If you want, I can test a"
+    },
+    {
+     "type": "delta",
+     "text": " spare truck for OUT"
+    },
+    {
+     "type": "delta",
+     "text": "-1-BB-1 "
+    },
+    {
+     "type": "delta",
+     "text": "to"
+    },
+    {
+     "type": "delta",
+     "text": " see whether that sa"
+    },
+    {
+     "type": "delta",
+     "text": "ves its 42 orders."
+    },
+    {
+     "type": "delta",
+     "text": "\n\nI"
+    },
+    {
+     "type": "delta",
+     "text": " can't tell you the c"
+    },
+    {
+     "type": "delta",
+     "text": "ost of the bre"
+    },
+    {
+     "type": "delta",
+     "text": "akdown or when the repair"
+    },
+    {
+     "type": "delta",
+     "text": " will be"
+    },
+    {
+     "type": "delta",
+     "text": " done. I only know the 82"
+    },
+    {
+     "type": "delta",
+     "text": " min duration that"
+    },
+    {
+     "type": "delta",
+     "text": " was"
+    },
+    {
+     "type": "delta",
+     "text": " re"
+    },
+    {
+     "type": "delta",
+     "text": "ported."
+    },
+    {
+     "type": "final",
+     "answer": "The forklift breakdown does very little damage. It is already in the live forecast (S-b8420c85): one of the 3 forklifts is down for 82 min, reported at 11:57. Even so, the only late truck today is OUT-1-BB-1. That truck is late because of a separate problem: the truck itself arrives late, at 14:54 instead of 12:00. It isn't held up by forklifts.\n\n**Rest of the day if you do nothing (S-b8420c85):**\n- Hub orders on time: 92.2 %. The 42 late orders are all on OUT-1-BB-1, which arrives at 14:54 and departs at 15:11 instead of 13:00.\n- Outbound trucks late: 1. Average dock waiting: 0.0 min.\n- Forklift utilization: 26.1 %.\n- Customer stops on time: 100.0 %, with 0.0 late minutes at customers.\n\n**What I tested to see if the forklift shortage matters:**\n- **Extra forklift (S-7ca26420):** the number of late orders stays at 42. Forklift utilization drops by 6.5 points, from 26.1 % to 19.6 %. OUT-1-BB-1 departs at 15:07 instead of 15:11. Some evening trucks leave earlier (OUT-1-BA-2 at 19:00, OUT-1-KE-2 at 19:33, OUT-1-BB-2 at 20:10), but none of them was going to be late anyway.\n- **Extra forklift + cpsat docks (S-13c4f42e):** same result as the extra forklift alone.\n\n**Recommendation:** don't do anything about the forklift. Neither option reduces late orders, so I'm not proposing an action. The real problem is the late BB truck. If you want, I can test a spare truck for OUT-1-BB-1 to see whether that saves its 42 orders.\n\nI can't tell you the cost of the breakdown or when the repair will be done. I only know the 82 min duration that was reported.",
+     "verified": true,
+     "unsupported": [],
+     "unknown_ids": [],
+     "numbers_checked": 26,
+     "cost_usd": 0.0674
+    }
+   ]
+  }
+ ],
+ "actions": [],
+ "live_changes": [],
+ "usage": {
+  "input_tokens": 8,
+  "output_tokens": 1185,
+  "cache_read_tokens": 7612,
+  "cost_usd": 0.0674,
+  "model_calls": 3
+ }
+}

@@ -1,0 +1,230 @@
+{
+ "case": "status-late-orders",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "seconds": 4.6,
+ "turns": [
+  {
+   "question": "How many hub orders are late right now?",
+   "events": [
+    {
+     "type": "tool_call",
+     "id": "toolu_01Q8xJXwy9H2sDDNcH9HThWs",
+     "name": "get_kpis",
+     "input": {}
+    },
+    {
+     "type": "tool_result",
+     "id": "toolu_01Q8xJXwy9H2sDDNcH9HThWs",
+     "name": "get_kpis",
+     "output": {
+      "scenario_id": "S-b8420c85",
+      "as_of": "14:00",
+      "hub": {
+       "orders_per_hour": 58.0,
+       "on_time_pct": 100.0,
+       "avg_pick_travel_m": 103.2,
+       "dock_wait_min": 0.0,
+       "dock_util_pct": 14.2,
+       "forklift_util_pct": 26.5,
+       "backlog_lines": 690.0
+      },
+      "network": {
+       "delivery_on_time_pct": 100.0,
+       "fleet_km": 2071.2,
+       "linehaul_delay_min": null,
+       "trucks_on_road": 9.0
+      }
+     },
+     "is_error": false
+    },
+    {
+     "type": "delta",
+     "text": "The live KPIs"
+    },
+    {
+     "type": "delta",
+     "text": " don't give a count of late h"
+    },
+    {
+     "type": "delta",
+     "text": "ub orders."
+    },
+    {
+     "type": "delta",
+     "text": " They only give"
+    },
+    {
+     "type": "delta",
+     "text": " an on-time rate,"
+    },
+    {
+     "type": "delta",
+     "text": " which"
+    },
+    {
+     "type": "delta",
+     "text": " is **100.0 "
+    },
+    {
+     "type": "delta",
+     "text": "%** as of 14:00"
+    },
+    {
+     "type": "delta",
+     "text": " (scenario S-b"
+    },
+    {
+     "type": "delta",
+     "text": "8420c85). That points"
+    },
+    {
+     "type": "delta",
+     "text": " to no late"
+    },
+    {
+     "type": "delta",
+     "text": " orders, but I can't conf"
+    },
+    {
+     "type": "delta",
+     "text": "irm an"
+    },
+    {
+     "type": "delta",
+     "text": " exact number from the tools."
+    },
+    {
+     "type": "delta",
+     "text": "\n\nOther h"
+    },
+    {
+     "type": "delta",
+     "text": "ub figures from"
+    },
+    {
+     "type": "delta",
+     "text": " S"
+    },
+    {
+     "type": "delta",
+     "text": "-b8420c85:"
+    },
+    {
+     "type": "delta",
+     "text": "\n- Thro"
+    },
+    {
+     "type": "delta",
+     "text": "ughput: 58.0 "
+    },
+    {
+     "type": "delta",
+     "text": "orders/h"
+    },
+    {
+     "type": "delta",
+     "text": "our\n- Backlog:"
+    },
+    {
+     "type": "delta",
+     "text": " 690.0 lines still"
+    },
+    {
+     "type": "delta",
+     "text": " open"
+    },
+    {
+     "type": "delta",
+     "text": ". These"
+    },
+    {
+     "type": "delta",
+     "text": " aren't late yet, but"
+    },
+    {
+     "type": "delta",
+     "text": " the K"
+    },
+    {
+     "type": "delta",
+     "text": "PIs don't show"
+    },
+    {
+     "type": "delta",
+     "text": " how many might"
+    },
+    {
+     "type": "delta",
+     "text": " become late.\n- Dock"
+    },
+    {
+     "type": "delta",
+     "text": " wait: 0.0 "
+    },
+    {
+     "type": "delta",
+     "text": "min."
+    },
+    {
+     "type": "delta",
+     "text": " Dock use"
+    },
+    {
+     "type": "delta",
+     "text": ": 14.2 %."
+    },
+    {
+     "type": "delta",
+     "text": " Forklift use: 26"
+    },
+    {
+     "type": "delta",
+     "text": ".5 %.\n\nTo"
+    },
+    {
+     "type": "delta",
+     "text": " see whether any of the"
+    },
+    {
+     "type": "delta",
+     "text": " open backlog is"
+    },
+    {
+     "type": "delta",
+     "text": " at risk of running late later today"
+    },
+    {
+     "type": "delta",
+     "text": ", I can sim"
+    },
+    {
+     "type": "delta",
+     "text": "ulate the rest of the day"
+    },
+    {
+     "type": "delta",
+     "text": "."
+    },
+    {
+     "type": "final",
+     "answer": "The live KPIs don't give a count of late hub orders. They only give an on-time rate, which is **100.0 %** as of 14:00 (scenario S-b8420c85). That points to no late orders, but I can't confirm an exact number from the tools.\n\nOther hub figures from S-b8420c85:\n- Throughput: 58.0 orders/hour\n- Backlog: 690.0 lines still open. These aren't late yet, but the KPIs don't show how many might become late.\n- Dock wait: 0.0 min. Dock use: 14.2 %. Forklift use: 26.5 %.\n\nTo see whether any of the open backlog is at risk of running late later today, I can simulate the rest of the day.",
+     "verified": true,
+     "unsupported": [],
+     "unknown_ids": [],
+     "numbers_checked": 7,
+     "cost_usd": 0.0232
+    }
+   ]
+  }
+ ],
+ "actions": [],
+ "live_changes": [],
+ "usage": {
+  "input_tokens": 6,
+  "output_tokens": 398,
+  "cache_read_tokens": 2605,
+  "cost_usd": 0.0232,
+  "model_calls": 2
+ }
+}

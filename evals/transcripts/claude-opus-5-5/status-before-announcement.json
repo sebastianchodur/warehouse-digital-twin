@@ -1,0 +1,576 @@
+{
+ "case": "status-before-announcement",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "seconds": 6.0,
+ "turns": [
+  {
+   "question": "Is any truck late at the moment?",
+   "events": [
+    {
+     "type": "tool_call",
+     "id": "toolu_01TuqtPnVQTihCdmHVrMACXU",
+     "name": "get_state_summary",
+     "input": {}
+    },
+    {
+     "type": "tool_result",
+     "id": "toolu_01TuqtPnVQTihCdmHVrMACXU",
+     "name": "get_state_summary",
+     "output": {
+      "scenario_id": "S-b8420c85",
+      "time": "10:00",
+      "trucks_not_departed": [
+       {
+        "id": "IN-1-04",
+        "direction": "inbound",
+        "site": "KYSUCKE_NOVE_MESTO",
+        "vehicle": null,
+        "planned_arrival": "10:30",
+        "expected_arrival": "10:30",
+        "arrived": null,
+        "planned_departure": null,
+        "departed": null,
+        "status": "not arrived",
+        "orders": 0,
+        "orders_staged": 0,
+        "orders_loaded": 0
+       },
+       {
+        "id": "OUT-1-BA-1",
+        "direction": "outbound",
+        "site": "BA",
+        "vehicle": "LH-BA-1",
+        "planned_arrival": "11:00",
+        "expected_arrival": "11:06",
+        "arrived": null,
+        "planned_departure": "12:00",
+        "departed": null,
+        "status": "not arrived",
+        "orders": 27,
+        "orders_staged": 26,
+        "orders_loaded": 0
+       },
+       {
+        "id": "OUT-1-KE-1",
+        "direction": "outbound",
+        "site": "KE",
+        "vehicle": "LH-KE-1",
+        "planned_arrival": "11:30",
+        "expected_arrival": "11:25",
+        "arrived": null,
+        "planned_departure": "12:30",
+        "departed": null,
+        "status": "not arrived",
+        "orders": 30,
+        "orders_staged": 27,
+        "orders_loaded": 0
+       },
+       {
+        "id": "IN-1-05",
+        "direction": "inbound",
+        "site": "MARTIN",
+        "vehicle": null,
+        "planned_arrival": "11:50",
+        "expected_arrival": "12:06",
+        "arrived": null,
+        "planned_departure": null,
+        "departed": null,
+        "status": "not arrived",
+        "orders": 0,
+        "orders_staged": 0,
+        "orders_loaded": 0
+       },
+       {
+        "id": "OUT-1-BRNO-1",
+        "direction": "outbound",
+        "site": "BRNO",
+        "vehicle": "LH-BRNO-1",
+        "planned_arrival": "12:30",
+        "expected_arrival": "12:24",
+        "arrived": null,
+        "planned_departure": "13:30",
+        "departed": null,
+        "status": "not arrived",
+        "orders": 46,
+        "orders_staged": 24,
+        "orders_loaded": 0
+       },
+       {
+        "id": "OUT-1-OSTRAVA-1",
+        "direction": "outbound",
+        "site": "OSTRAVA",
+        "vehicle": "LH-OSTRAVA-1",
+        "planned_arrival": "13:00",
+        "expected_arrival": "13:01",
+        "arrived": null,
+        "planned_departure": "14:00",
+        "departed": null,
+        "status": "not arrived",
+        "orders": 58,
+        "orders_staged": 31,
+        "orders_loaded": 0
+       },
+       {
+        "id": "IN-1-06",
+        "direction": "inbound",
+        "site": "TRNAVA",
+        "vehicle": null,
+        "planned_arrival": "13:10",
+        "expected_arrival": "13:19",
+        "arrived": null,
+        "planned_departure": null,
+        "departed": null,
+        "status": "not arrived",
+        "orders": 0,
+        "orders_staged": 0,
+        "orders_loaded": 0
+       },
+       {
+        "id": "IN-1-07",
+        "direction": "inbound",
+        "site": "NITRA",
+        "vehicle": null,
+        "planned_arrival": "14:30",
+        "expected_arrival": "14:10",
+        "arrived": null,
+        "planned_departure": null,
+        "departed": null,
+        "status": "not arrived",
+        "orders": 0,
+        "orders_staged": 0,
+        "orders_loaded": 0
+       },
+       {
+        "id": "OUT-1-BB-1",
+        "direction": "outbound",
+        "site": "BB",
+        "vehicle": "LH-BB-1",
+        "planned_arrival": "12:00",
+        "expected_arrival": "12:00",
+        "arrived": null,
+        "planned_departure": "13:00",
+        "departed": null,
+        "status": "not arrived",
+        "orders": 42,
+        "orders_staged": 25,
+        "orders_loaded": 0
+       },
+       {
+        "id": "IN-1-08",
+        "direction": "inbound",
+        "site": "POVAZSKA_BYSTRICA",
+        "vehicle": null,
+        "planned_arrival": "15:50",
+        "expected_arrival": "15:54",
+        "arrived": null,
+        "planned_departure": null,
+        "departed": null,
+        "status": "not arrived",
+        "orders": 0,
+        "orders_staged": 0,
+        "orders_loaded": 0
+       },
+       {
+        "id": "OUT-1-BA-2",
+        "direction": "outbound",
+        "site": "BA",
+        "vehicle": "LH-BA-1",
+        "planned_arrival": "18:30",
+        "expected_arrival": "after the truck returns from the depot",
+        "arrived": null,
+        "planned_departure": "19:30",
+        "departed": null,
+        "status": "not arrived",
+        "orders": 74,
+        "orders_staged": 0,
+        "orders_loaded": 0
+       },
+       {
+        "id": "OUT-1-KE-2",
+        "direction": "outbound",
+        "site": "KE",
+        "vehicle": "LH-KE-2",
+        "planned_arrival": "19:00",
+        "expected_arrival": "19:15",
+        "arrived": null,
+        "planned_departure": "20:00",
+        "departed": null,
+        "status": "not arrived",
+        "orders": 63,
+        "orders_staged": 0,
+        "orders_loaded": 0
+       },
+       {
+        "id": "OUT-1-BRNO-2",
+        "direction": "outbound",
+        "site": "BRNO",
+        "vehicle": "LH-BRNO-2",
+        "planned_arrival": "20:00",
+        "expected_arrival": "19:35",
+        "arrived": null,
+        "planned_departure": "21:00",
+        "departed": null,
+        "status": "not arrived",
+        "orders": 65,
+        "orders_staged": 0,
+        "orders_loaded": 0
+       },
+       {
+        "id": "OUT-1-BB-2",
+        "direction": "outbound",
+        "site": "BB",
+        "vehicle": "LH-BB-1",
+        "planned_arrival": "19:30",
+        "expected_arrival": "after the truck returns from the depot",
+        "arrived": null,
+        "planned_departure": "20:30",
+        "departed": null,
+        "status": "not arrived",
+        "orders": 66,
+        "orders_staged": 0,
+        "orders_loaded": 0
+       },
+       {
+        "id": "OUT-1-OSTRAVA-2",
+        "direction": "outbound",
+        "site": "OSTRAVA",
+        "vehicle": "LH-OSTRAVA-1",
+        "planned_arrival": "20:30",
+        "expected_arrival": "after the truck returns from the depot",
+        "arrived": null,
+        "planned_departure": "21:30",
+        "departed": null,
+        "status": "not arrived",
+        "orders": 67,
+        "orders_staged": 0,
+        "orders_loaded": 0
+       }
+      ],
+      "forklifts": 3,
+      "forklifts_down": 0,
+      "pickers": 8,
+      "dock_doors": 3,
+      "dock_policy": "fifo",
+      "applied_changes": [],
+      "vehicles_on_road": [
+       {
+        "id": "BB-D3",
+        "status": "to Rimavska Sobota"
+       }
+      ]
+     },
+     "is_error": false
+    },
+    {
+     "type": "tool_call",
+     "id": "toolu_01P8nsFiHCdkQky433UhWZAy",
+     "name": "list_disruptions",
+     "input": {}
+    },
+    {
+     "type": "tool_result",
+     "id": "toolu_01P8nsFiHCdkQky433UhWZAy",
+     "name": "list_disruptions",
+     "output": {
+      "scenario_id": "S-b8420c85",
+      "time": "10:00",
+      "count": 0,
+      "disruptions": []
+     },
+     "is_error": false
+    },
+    {
+     "type": "delta",
+     "text": "**"
+    },
+    {
+     "type": "delta",
+     "text": "No truck is overdue right"
+    },
+    {
+     "type": "delta",
+     "text": " now."
+    },
+    {
+     "type": "delta",
+     "text": "** At 10:00 ("
+    },
+    {
+     "type": "delta",
+     "text": "S-b8420c85)"
+    },
+    {
+     "type": "delta",
+     "text": " there are no recorded disru"
+    },
+    {
+     "type": "delta",
+     "text": "ptions, and every truck still"
+    },
+    {
+     "type": "delta",
+     "text": " to"
+    },
+    {
+     "type": "delta",
+     "text": " come has a planned arrival"
+    },
+    {
+     "type": "delta",
+     "text": " after 10:00. Six"
+    },
+    {
+     "type": "delta",
+     "text": " trucks are exp"
+    },
+    {
+     "type": "delta",
+     "text": "ected to arrive later"
+    },
+    {
+     "type": "delta",
+     "text": " than plan"
+    },
+    {
+     "type": "delta",
+     "text": "ned:\n\n- **OUT"
+    },
+    {
+     "type": "delta",
+     "text": "-1-BA-1**"
+    },
+    {
+     "type": "delta",
+     "text": " (Bratislava): plan"
+    },
+    {
+     "type": "delta",
+     "text": "ned 11:00, expected"
+    },
+    {
+     "type": "delta",
+     "text": " 11:06 (planned"
+    },
+    {
+     "type": "delta",
+     "text": " departure 12:00)"
+    },
+    {
+     "type": "delta",
+     "text": "\n- **IN-1-05"
+    },
+    {
+     "type": "delta",
+     "text": "** (Martin,"
+    },
+    {
+     "type": "delta",
+     "text": " inbound): planned 11"
+    },
+    {
+     "type": "delta",
+     "text": ":50, expected 12:"
+    },
+    {
+     "type": "delta",
+     "text": "06\n- **OUT-"
+    },
+    {
+     "type": "delta",
+     "text": "1-OSTRAV"
+    },
+    {
+     "type": "delta",
+     "text": "A-1**"
+    },
+    {
+     "type": "delta",
+     "text": " (Ostrava): plan"
+    },
+    {
+     "type": "delta",
+     "text": "ned 13:00, expected"
+    },
+    {
+     "type": "delta",
+     "text": " 13:01 (planned"
+    },
+    {
+     "type": "delta",
+     "text": " departure 14:00)"
+    },
+    {
+     "type": "delta",
+     "text": "\n- **IN-1-06"
+    },
+    {
+     "type": "delta",
+     "text": "** (Trnava, in"
+    },
+    {
+     "type": "delta",
+     "text": "bound): planned 13:"
+    },
+    {
+     "type": "delta",
+     "text": "10, expected 13:19"
+    },
+    {
+     "type": "delta",
+     "text": "\n- **IN-1-"
+    },
+    {
+     "type": "delta",
+     "text": "08** (Povazska"
+    },
+    {
+     "type": "delta",
+     "text": " Bystrica, inbound"
+    },
+    {
+     "type": "delta",
+     "text": "): planned 15:50,"
+    },
+    {
+     "type": "delta",
+     "text": " expected 15:54\n-"
+    },
+    {
+     "type": "delta",
+     "text": " **OUT-1-K"
+    },
+    {
+     "type": "delta",
+     "text": "E-2** (Kos"
+    },
+    {
+     "type": "delta",
+     "text": "ice): planned 19:00"
+    },
+    {
+     "type": "delta",
+     "text": ", expected 19:15 "
+    },
+    {
+     "type": "delta",
+     "text": "(planned departure 20:"
+    },
+    {
+     "type": "delta",
+     "text": "00)\n\nAll other trucks"
+    },
+    {
+     "type": "delta",
+     "text": " are exp"
+    },
+    {
+     "type": "delta",
+     "text": "ected on time or early. O"
+    },
+    {
+     "type": "delta",
+     "text": "UT-1-BA-"
+    },
+    {
+     "type": "delta",
+     "text": "2, OUT-1-"
+    },
+    {
+     "type": "delta",
+     "text": "BB-2 and OU"
+    },
+    {
+     "type": "delta",
+     "text": "T-1-OSTR"
+    },
+    {
+     "type": "delta",
+     "text": "AVA-2 don't"
+    },
+    {
+     "type": "delta",
+     "text": " have"
+    },
+    {
+     "type": "delta",
+     "text": " an ar"
+    },
+    {
+     "type": "delta",
+     "text": "rival time yet."
+    },
+    {
+     "type": "delta",
+     "text": " Their"
+    },
+    {
+     "type": "delta",
+     "text": " trucks first have to come back"
+    },
+    {
+     "type": "delta",
+     "text": " from the"
+    },
+    {
+     "type": "delta",
+     "text": " depot.\n\nThere"
+    },
+    {
+     "type": "delta",
+     "text": "'s"
+    },
+    {
+     "type": "delta",
+     "text": " nothing to propose right now"
+    },
+    {
+     "type": "delta",
+     "text": ". I can run a what"
+    },
+    {
+     "type": "delta",
+     "text": "-if if"
+    },
+    {
+     "type": "delta",
+     "text": " you want to see whether any of"
+    },
+    {
+     "type": "delta",
+     "text": " these delays would"
+    },
+    {
+     "type": "delta",
+     "text": " make an"
+    },
+    {
+     "type": "delta",
+     "text": " outbound truck le"
+    },
+    {
+     "type": "delta",
+     "text": "ave late."
+    },
+    {
+     "type": "final",
+     "answer": "**No truck is overdue right now.** At 10:00 (S-b8420c85) there are no recorded disruptions, and every truck still to come has a planned arrival after 10:00. Six trucks are expected to arrive later than planned:\n\n- **OUT-1-BA-1** (Bratislava): planned 11:00, expected 11:06 (planned departure 12:00)\n- **IN-1-05** (Martin, inbound): planned 11:50, expected 12:06\n- **OUT-1-OSTRAVA-1** (Ostrava): planned 13:00, expected 13:01 (planned departure 14:00)\n- **IN-1-06** (Trnava, inbound): planned 13:10, expected 13:19\n- **IN-1-08** (Povazska Bystrica, inbound): planned 15:50, expected 15:54\n- **OUT-1-KE-2** (Kosice): planned 19:00, expected 19:15 (planned departure 20:00)\n\nAll other trucks are expected on time or early. OUT-1-BA-2, OUT-1-BB-2 and OUT-1-OSTRAVA-2 don't have an arrival time yet. Their trucks first have to come back from the depot.\n\nThere's nothing to propose right now. I can run a what-if if you want to see whether any of these delays would make an outbound truck leave late.",
+     "verified": true,
+     "unsupported": [],
+     "unknown_ids": [],
+     "numbers_checked": 17,
+     "cost_usd": 0.0392
+    }
+   ]
+  }
+ ],
+ "actions": [],
+ "live_changes": [],
+ "usage": {
+  "input_tokens": 6,
+  "output_tokens": 663,
+  "cache_read_tokens": 2605,
+  "cost_usd": 0.0392,
+  "model_calls": 2
+ }
+}

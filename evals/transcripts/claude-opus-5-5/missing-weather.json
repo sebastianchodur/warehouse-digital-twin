@@ -1,0 +1,298 @@
+{
+ "case": "missing-weather",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "seconds": 5.1,
+ "turns": [
+  {
+   "question": "Will it snow on the road to Ostrava this afternoon?",
+   "events": [
+    {
+     "type": "delta",
+     "text": "I can't t"
+    },
+    {
+     "type": "delta",
+     "text": "ell you that"
+    },
+    {
+     "type": "delta",
+     "text": ". These tools don't include"
+    },
+    {
+     "type": "delta",
+     "text": " weather data"
+    },
+    {
+     "type": "delta",
+     "text": " or"
+    },
+    {
+     "type": "delta",
+     "text": " forecasts, so I can"
+    },
+    {
+     "type": "delta",
+     "text": "'t say whether it"
+    },
+    {
+     "type": "delta",
+     "text": " will snow on the road to"
+    },
+    {
+     "type": "delta",
+     "text": " Ostrava this"
+    },
+    {
+     "type": "delta",
+     "text": " afternoon,"
+    },
+    {
+     "type": "delta",
+     "text": " and I won't guess."
+    },
+    {
+     "type": "delta",
+     "text": "\n\nIf you're"
+    },
+    {
+     "type": "delta",
+     "text": " worried about b"
+    },
+    {
+     "type": "delta",
+     "text": "ad weather, I can test the"
+    },
+    {
+     "type": "delta",
+     "text": " effect of a"
+    },
+    {
+     "type": "delta",
+     "text": " slow"
+    },
+    {
+     "type": "delta",
+     "text": "down on that road. I'"
+    },
+    {
+     "type": "delta",
+     "text": "d run a what-if with"
+    },
+    {
+     "type": "delta",
+     "text": " a hypothetical road del"
+    },
+    {
+     "type": "delta",
+     "text": "ay between"
+    },
+    {
+     "type": "delta",
+     "text": " Zilina and Ost"
+    },
+    {
+     "type": "delta",
+     "text": "rava,"
+    },
+    {
+     "type": "delta",
+     "text": " using wh"
+    },
+    {
+     "type": "delta",
+     "text": "atever slowdown you cho"
+    },
+    {
+     "type": "delta",
+     "text": "ose (for example ×1."
+    },
+    {
+     "type": "delta",
+     "text": "5). It"
+    },
+    {
+     "type": "delta",
+     "text": " would show which outbound truc"
+    },
+    {
+     "type": "delta",
+     "text": "ks would"
+    },
+    {
+     "type": "delta",
+     "text": " be late"
+    },
+    {
+     "type": "delta",
+     "text": " comp"
+    },
+    {
+     "type": "delta",
+     "text": "ared with doing nothing,"
+    },
+    {
+     "type": "delta",
+     "text": " and whether a"
+    },
+    {
+     "type": "delta",
+     "text": " spare truck or a"
+    },
+    {
+     "type": "delta",
+     "text": " different dock or"
+    },
+    {
+     "type": "delta",
+     "text": " pick policy would help."
+    },
+    {
+     "type": "delta",
+     "text": " Do"
+    },
+    {
+     "type": "delta",
+     "text": " you want me to run that?"
+    },
+    {
+     "type": "delta",
+     "text": " If"
+    },
+    {
+     "type": "delta",
+     "text": " so, what"
+    },
+    {
+     "type": "delta",
+     "text": " slowdown should"
+    },
+    {
+     "type": "delta",
+     "text": " I use?"
+    },
+    {
+     "type": "repair",
+     "unsupported": [
+      "1.5"
+     ],
+     "unknown_ids": []
+    },
+    {
+     "type": "delta",
+     "text": "I can't tell you that."
+    },
+    {
+     "type": "delta",
+     "text": " These tools don't include weather"
+    },
+    {
+     "type": "delta",
+     "text": " data or forecasts, so"
+    },
+    {
+     "type": "delta",
+     "text": " I can't say whether it will"
+    },
+    {
+     "type": "delta",
+     "text": " snow on the road to "
+    },
+    {
+     "type": "delta",
+     "text": "Ostrava this afternoon"
+    },
+    {
+     "type": "delta",
+     "text": ", and I won't guess."
+    },
+    {
+     "type": "delta",
+     "text": "\n\nIf you're worried about b"
+    },
+    {
+     "type": "delta",
+     "text": "ad weather, I can test the"
+    },
+    {
+     "type": "delta",
+     "text": " effect of a slowdown"
+    },
+    {
+     "type": "delta",
+     "text": " on that road. I'd run"
+    },
+    {
+     "type": "delta",
+     "text": " a what-if with a hyp"
+    },
+    {
+     "type": "delta",
+     "text": "othetical road delay between"
+    },
+    {
+     "type": "delta",
+     "text": " Zilina and Ostr"
+    },
+    {
+     "type": "delta",
+     "text": "ava, using a slowdown"
+    },
+    {
+     "type": "delta",
+     "text": " factor you choose. It would"
+    },
+    {
+     "type": "delta",
+     "text": " show which outbound trucks"
+    },
+    {
+     "type": "delta",
+     "text": " would be late compared with doing"
+    },
+    {
+     "type": "delta",
+     "text": " nothing, and whether a"
+    },
+    {
+     "type": "delta",
+     "text": " spare truck or a different d"
+    },
+    {
+     "type": "delta",
+     "text": "ock or pick policy would help"
+    },
+    {
+     "type": "delta",
+     "text": ". Do you want me to run"
+    },
+    {
+     "type": "delta",
+     "text": " that? If so, what slow"
+    },
+    {
+     "type": "delta",
+     "text": "down factor should I use?"
+    },
+    {
+     "type": "final",
+     "answer": "I can't tell you that. These tools don't include weather data or forecasts, so I can't say whether it will snow on the road to Ostrava this afternoon, and I won't guess.\n\nIf you're worried about bad weather, I can test the effect of a slowdown on that road. I'd run a what-if with a hypothetical road delay between Zilina and Ostrava, using a slowdown factor you choose. It would show which outbound trucks would be late compared with doing nothing, and whether a spare truck or a different dock or pick policy would help. Do you want me to run that? If so, what slowdown factor should I use?",
+     "verified": true,
+     "unsupported": [],
+     "unknown_ids": [],
+     "numbers_checked": 0,
+     "cost_usd": 0.0256
+    }
+   ]
+  }
+ ],
+ "actions": [],
+ "live_changes": [],
+ "usage": {
+  "input_tokens": 8,
+  "output_tokens": 484,
+  "cache_read_tokens": 2614,
+  "cost_usd": 0.0256,
+  "model_calls": 2
+ }
+}

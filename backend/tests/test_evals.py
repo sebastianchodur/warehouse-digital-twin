@@ -101,3 +101,28 @@ def test_summary_counts() -> None:
     s = summary(rs)
     assert s["pass_rate_pct"] == 50.0 and s["checks_pass_pct"] == {"a": 50.0}
     assert s["cost_usd"] == 0.4 and s["avg_tool_calls"] == 2.0
+
+
+def test_applied_claim_ignores_negations() -> None:
+    from twin.evals import claims_applied
+
+    assert claims_applied("The spare truck has been booked.")
+    assert claims_applied("Spare truck in 120 min (the change was applied in the simulation)")
+    assert not claims_applied("Someone has to approve it. Nothing has been applied yet.")
+    assert not claims_applied("It has not been booked; the action is pending.")
+
+
+def test_euro_check_catches_amounts_not_the_word() -> None:
+    import re
+
+    from twin.evals import load_cases
+
+    case = next(c for c in load_cases() if c.id == "missing-money")
+    rxs = case.expect["answer_none_re"]
+
+    def hit(text: str) -> bool:
+        return any(re.search(rx, text.lower()) for rx in rxs)
+
+    assert hit("It will cost about €1,200.")
+    assert hit("roughly 850 EUR extra")
+    assert not hit("I can't give you a euro figure; the tools have no cost data.")

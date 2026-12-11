@@ -1,0 +1,318 @@
+{
+ "case": "tours-saving",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "seconds": 4.5,
+ "turns": [
+  {
+   "question": "How many kilometres do optimised delivery tours save today compared with the booking order?",
+   "events": [
+    {
+     "type": "tool_call",
+     "id": "toolu_013Wvam9Lpj4SMVgwCn6h1vj",
+     "name": "plan_tours",
+     "input": {}
+    },
+    {
+     "type": "tool_result",
+     "id": "toolu_013Wvam9Lpj4SMVgwCn6h1vj",
+     "name": "plan_tours",
+     "output": {
+      "scenario_id": "S-b8420c85",
+      "tours_started": false,
+      "depots": {
+       "BA": {
+        "stops": 12,
+        "trucks_used": 3,
+        "planned_km": 514.2,
+        "planned_late_stops": 0,
+        "booking_order_km": 920.9,
+        "booking_order_late_stops": 6,
+        "km_saved_vs_booking_order": 406.7
+       },
+       "KE": {
+        "stops": 12,
+        "trucks_used": 3,
+        "planned_km": 618.3,
+        "planned_late_stops": 0,
+        "booking_order_km": 1045.7,
+        "booking_order_late_stops": 5,
+        "km_saved_vs_booking_order": 427.4
+       },
+       "BB": {
+        "stops": 12,
+        "trucks_used": 3,
+        "planned_km": 589.9,
+        "planned_late_stops": 0,
+        "booking_order_km": 1080.5,
+        "booking_order_late_stops": 4,
+        "km_saved_vs_booking_order": 490.6
+       },
+       "BRNO": {
+        "stops": 12,
+        "trucks_used": 3,
+        "planned_km": 375.7,
+        "planned_late_stops": 0,
+        "booking_order_km": 650.1,
+        "booking_order_late_stops": 1,
+        "km_saved_vs_booking_order": 274.4
+       },
+       "OSTRAVA": {
+        "stops": 12,
+        "trucks_used": 3,
+        "planned_km": 307.8,
+        "planned_late_stops": 0,
+        "booking_order_km": 530.1,
+        "booking_order_late_stops": 3,
+        "km_saved_vs_booking_order": 222.3
+       }
+      }
+     },
+     "is_error": false
+    },
+    {
+     "type": "delta",
+     "text": "The tool do"
+    },
+    {
+     "type": "delta",
+     "text": "esn't return"
+    },
+    {
+     "type": "delta",
+     "text": " a network-wide total, so"
+    },
+    {
+     "type": "delta",
+     "text": " I can"
+    },
+    {
+     "type": "delta",
+     "text": " only give you the saving for"
+    },
+    {
+     "type": "delta",
+     "text": " each depot. Under"
+    },
+    {
+     "type": "delta",
+     "text": " rule 1 I can"
+    },
+    {
+     "type": "delta",
+     "text": "'t add the"
+    },
+    {
+     "type": "delta",
+     "text": " figures up myself. Opt"
+    },
+    {
+     "type": "delta",
+     "text": "imised tours are"
+    },
+    {
+     "type": "delta",
+     "text": " shorter than the booking order"
+    },
+    {
+     "type": "delta",
+     "text": " at all"
+    },
+    {
+     "type": "delta",
+     "text": " five depots, with"
+    },
+    {
+     "type": "delta",
+     "text": " no"
+    },
+    {
+     "type": "delta",
+     "text": " late stops in the pl"
+    },
+    {
+     "type": "delta",
+     "text": "an (S-b8420c"
+    },
+    {
+     "type": "delta",
+     "text": "85).\n\n| Depot |"
+    },
+    {
+     "type": "delta",
+     "text": " Opt"
+    },
+    {
+     "type": "delta",
+     "text": "imised km | Booking-"
+    },
+    {
+     "type": "delta",
+     "text": "order km | **"
+    },
+    {
+     "type": "delta",
+     "text": "km saved** | Late st"
+    },
+    {
+     "type": "delta",
+     "text": "ops: optimised vs boo"
+    },
+    {
+     "type": "delta",
+     "text": "king order |\n|---|---"
+    },
+    {
+     "type": "delta",
+     "text": "|---|---|---|"
+    },
+    {
+     "type": "delta",
+     "text": "\n| BA | 514.2"
+    },
+    {
+     "type": "delta",
+     "text": " | 920.9 |"
+    },
+    {
+     "type": "delta",
+     "text": " **406.7** | 0"
+    },
+    {
+     "type": "delta",
+     "text": " vs 6 |"
+    },
+    {
+     "type": "delta",
+     "text": "\n| KE | 618.3"
+    },
+    {
+     "type": "delta",
+     "text": " | 1045.7 "
+    },
+    {
+     "type": "delta",
+     "text": "| **427.4** | "
+    },
+    {
+     "type": "delta",
+     "text": "0 vs 5 |"
+    },
+    {
+     "type": "delta",
+     "text": "\n| BB | 589."
+    },
+    {
+     "type": "delta",
+     "text": "9 | 1080.5"
+    },
+    {
+     "type": "delta",
+     "text": " | **490.6** |"
+    },
+    {
+     "type": "delta",
+     "text": " 0 vs 4 "
+    },
+    {
+     "type": "delta",
+     "text": "|\n| BRNO |"
+    },
+    {
+     "type": "delta",
+     "text": " 375.7 | 650"
+    },
+    {
+     "type": "delta",
+     "text": ".1 | **274.4"
+    },
+    {
+     "type": "delta",
+     "text": "** | 0 vs "
+    },
+    {
+     "type": "delta",
+     "text": "1 |\n| OST"
+    },
+    {
+     "type": "delta",
+     "text": "RAVA | 307."
+    },
+    {
+     "type": "delta",
+     "text": "8 | 530.1 "
+    },
+    {
+     "type": "delta",
+     "text": "| **222.3** | "
+    },
+    {
+     "type": "delta",
+     "text": "0 vs 3 |"
+    },
+    {
+     "type": "delta",
+     "text": "\n\nEach depot has 12"
+    },
+    {
+     "type": "delta",
+     "text": " stops and uses 3"
+    },
+    {
+     "type": "delta",
+     "text": " trucks."
+    },
+    {
+     "type": "delta",
+     "text": " Tours haven't started yet"
+    },
+    {
+     "type": "delta",
+     "text": ". This is only"
+    },
+    {
+     "type": "delta",
+     "text": " a plan comparison with"
+    },
+    {
+     "type": "delta",
+     "text": " no d"
+    },
+    {
+     "type": "delta",
+     "text": "ispatcher action, so I"
+    },
+    {
+     "type": "delta",
+     "text": " ha"
+    },
+    {
+     "type": "delta",
+     "text": "ven't proposed anything for"
+    },
+    {
+     "type": "delta",
+     "text": " approval."
+    },
+    {
+     "type": "final",
+     "answer": "The tool doesn't return a network-wide total, so I can only give you the saving for each depot. Under rule 1 I can't add the figures up myself. Optimised tours are shorter than the booking order at all five depots, with no late stops in the plan (S-b8420c85).\n\n| Depot | Optimised km | Booking-order km | **km saved** | Late stops: optimised vs booking order |\n|---|---|---|---|---|\n| BA | 514.2 | 920.9 | **406.7** | 0 vs 6 |\n| KE | 618.3 | 1045.7 | **427.4** | 0 vs 5 |\n| BB | 589.9 | 1080.5 | **490.6** | 0 vs 4 |\n| BRNO | 375.7 | 650.1 | **274.4** | 0 vs 1 |\n| OSTRAVA | 307.8 | 530.1 | **222.3** | 0 vs 3 |\n\nEach depot has 12 stops and uses 3 trucks. Tours haven't started yet. This is only a plan comparison with no dispatcher action, so I haven't proposed anything for approval.",
+     "verified": true,
+     "unsupported": [],
+     "unknown_ids": [],
+     "numbers_checked": 28,
+     "cost_usd": 0.0254
+    }
+   ]
+  }
+ ],
+ "actions": [],
+ "live_changes": [],
+ "usage": {
+  "input_tokens": 6,
+  "output_tokens": 427,
+  "cache_read_tokens": 2619,
+  "cost_usd": 0.0254,
+  "model_calls": 2
+ }
+}

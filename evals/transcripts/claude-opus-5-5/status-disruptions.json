@@ -1,0 +1,212 @@
+{
+ "case": "status-disruptions",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "seconds": 3.2,
+ "turns": [
+  {
+   "question": "Which disruptions do we know about so far?",
+   "events": [
+    {
+     "type": "tool_call",
+     "id": "toolu_015nxjRYjRHmio8Np55jNaWx",
+     "name": "list_disruptions",
+     "input": {}
+    },
+    {
+     "type": "tool_result",
+     "id": "toolu_015nxjRYjRHmio8Np55jNaWx",
+     "name": "list_disruptions",
+     "output": {
+      "scenario_id": "S-b8420c85",
+      "time": "12:30",
+      "count": 2,
+      "disruptions": [
+       {
+        "id": "X1-1",
+        "kind": "late_truck",
+        "known_since": "11:30",
+        "target": "OUT-1-BB-1",
+        "delay_min": 169,
+        "planned_arrival": "12:00",
+        "expected_arrival": "14:54",
+        "note": "Morava Freight to BB",
+        "orders_on_truck": 42
+       },
+       {
+        "id": "X1-2",
+        "kind": "forklift_breakdown",
+        "known_since": "11:57",
+        "target": "forklift",
+        "duration_min": 82
+       }
+      ]
+     },
+     "is_error": false
+    },
+    {
+     "type": "delta",
+     "text": "As of 12:30 "
+    },
+    {
+     "type": "delta",
+     "text": "(S-b8420c85"
+    },
+    {
+     "type": "delta",
+     "text": "), we"
+    },
+    {
+     "type": "delta",
+     "text": " know about"
+    },
+    {
+     "type": "delta",
+     "text": " **2 disruptions**"
+    },
+    {
+     "type": "delta",
+     "text": ":\n\n1. **Late tru"
+    },
+    {
+     "type": "delta",
+     "text": "ck (X1-1)**"
+    },
+    {
+     "type": "delta",
+     "text": ", known since 11:30"
+    },
+    {
+     "type": "delta",
+     "text": "\n   -"
+    },
+    {
+     "type": "delta",
+     "text": " Truck:"
+    },
+    {
+     "type": "delta",
+     "text": " OUT-1-BB"
+    },
+    {
+     "type": "delta",
+     "text": "-"
+    },
+    {
+     "type": "delta",
+     "text": "1 "
+    },
+    {
+     "type": "delta",
+     "text": "(Morava Freight to"
+    },
+    {
+     "type": "delta",
+     "text": " B"
+    },
+    {
+     "type": "delta",
+     "text": "B),"
+    },
+    {
+     "type": "delta",
+     "text": " carrying 42 orders"
+    },
+    {
+     "type": "delta",
+     "text": "\n   - Delay: "
+    },
+    {
+     "type": "delta",
+     "text": "169 min\n   - Plan"
+    },
+    {
+     "type": "delta",
+     "text": "ned arrival was"
+    },
+    {
+     "type": "delta",
+     "text": " 12:00. It"
+    },
+    {
+     "type": "delta",
+     "text": " is now expected at 14:"
+    },
+    {
+     "type": "delta",
+     "text": "54.\n\n2. **For"
+    },
+    {
+     "type": "delta",
+     "text": "klift breakdown (X"
+    },
+    {
+     "type": "delta",
+     "text": "1-2)**, known since"
+    },
+    {
+     "type": "delta",
+     "text": " 11:57\n   -"
+    },
+    {
+     "type": "delta",
+     "text": " Duration: 82 min"
+    },
+    {
+     "type": "delta",
+     "text": "\n\nI can compare options for either"
+    },
+    {
+     "type": "delta",
+     "text": " one"
+    },
+    {
+     "type": "delta",
+     "text": ", such as a spare truck"
+    },
+    {
+     "type": "delta",
+     "text": " for OUT-1-B"
+    },
+    {
+     "type": "delta",
+     "text": "B-1 or an extra"
+    },
+    {
+     "type": "delta",
+     "text": " forklift,"
+    },
+    {
+     "type": "delta",
+     "text": " to see how much"
+    },
+    {
+     "type": "delta",
+     "text": " they"
+    },
+    {
+     "type": "delta",
+     "text": " would help."
+    },
+    {
+     "type": "final",
+     "answer": "As of 12:30 (S-b8420c85), we know about **2 disruptions**:\n\n1. **Late truck (X1-1)**, known since 11:30\n   - Truck: OUT-1-BB-1 (Morava Freight to BB), carrying 42 orders\n   - Delay: 169 min\n   - Planned arrival was 12:00. It is now expected at 14:54.\n\n2. **Forklift breakdown (X1-2)**, known since 11:57\n   - Duration: 82 min\n\nI can compare options for either one, such as a spare truck for OUT-1-BB-1 or an extra forklift, to see how much they would help.",
+     "verified": true,
+     "unsupported": [],
+     "unknown_ids": [],
+     "numbers_checked": 11,
+     "cost_usd": 0.0209
+    }
+   ]
+  }
+ ],
+ "actions": [],
+ "live_changes": [],
+ "usage": {
+  "input_tokens": 6,
+  "output_tokens": 279,
+  "cache_read_tokens": 2607,
+  "cost_usd": 0.0209,
+  "model_calls": 2
+ }
+}

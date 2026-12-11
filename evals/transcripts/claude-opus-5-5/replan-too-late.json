@@ -1,0 +1,1097 @@
+{
+ "case": "replan-too-late",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "seconds": 15.9,
+ "turns": [
+  {
+   "question": "Re-plan today's delivery tours with the current road times.",
+   "events": [
+    {
+     "type": "tool_call",
+     "id": "toolu_012V8sG1wkFVArNTAeASJERi",
+     "name": "get_state_summary",
+     "input": {}
+    },
+    {
+     "type": "tool_result",
+     "id": "toolu_012V8sG1wkFVArNTAeASJERi",
+     "name": "get_state_summary",
+     "output": {
+      "scenario_id": "S-b8420c85",
+      "time": "12:00",
+      "trucks_not_departed": [
+       {
+        "id": "OUT-1-KE-1",
+        "direction": "outbound",
+        "site": "KE",
+        "vehicle": "LH-KE-1",
+        "planned_arrival": "11:30",
+        "expected_arrival": "11:25",
+        "arrived": "11:25",
+        "planned_departure": "12:30",
+        "departed": null,
+        "status": "at door D2",
+        "orders": 30,
+        "orders_staged": 30,
+        "orders_loaded": 30
+       },
+       {
+        "id": "IN-1-05",
+        "direction": "inbound",
+        "site": "MARTIN",
+        "vehicle": null,
+        "planned_arrival": "11:50",
+        "expected_arrival": "12:06",
+        "arrived": null,
+        "planned_departure": null,
+        "departed": null,
+        "status": "not arrived",
+        "orders": 0,
+        "orders_staged": 0,
+        "orders_loaded": 0
+       },
+       {
+        "id": "OUT-1-BRNO-1",
+        "direction": "outbound",
+        "site": "BRNO",
+        "vehicle": "LH-BRNO-1",
+        "planned_arrival": "12:30",
+        "expected_arrival": "12:24",
+        "arrived": null,
+        "planned_departure": "13:30",
+        "departed": null,
+        "status": "not arrived",
+        "orders": 46,
+        "orders_staged": 46,
+        "orders_loaded": 0
+       },
+       {
+        "id": "OUT-1-OSTRAVA-1",
+        "direction": "outbound",
+        "site": "OSTRAVA",
+        "vehicle": "LH-OSTRAVA-1",
+        "planned_arrival": "13:00",
+        "expected_arrival": "13:01",
+        "arrived": null,
+        "planned_departure": "14:00",
+        "departed": null,
+        "status": "not arrived",
+        "orders": 58,
+        "orders_staged": 54,
+        "orders_loaded": 0
+       },
+       {
+        "id": "IN-1-06",
+        "direction": "inbound",
+        "site": "TRNAVA",
+        "vehicle": null,
+        "planned_arrival": "13:10",
+        "expected_arrival": "13:19",
+        "arrived": null,
+        "planned_departure": null,
+        "departed": null,
+        "status": "not arrived",
+        "orders": 0,
+        "orders_staged": 0,
+        "orders_loaded": 0
+       },
+       {
+        "id": "IN-1-07",
+        "direction": "inbound",
+        "site": "NITRA",
+        "vehicle": null,
+        "planned_arrival": "14:30",
+        "expected_arrival": "14:10",
+        "arrived": null,
+        "planned_departure": null,
+        "departed": null,
+        "status": "not arrived",
+        "orders": 0,
+        "orders_staged": 0,
+        "orders_loaded": 0
+       },
+       {
+        "id": "OUT-1-BB-1",
+        "direction": "outbound",
+        "site": "BB",
+        "vehicle": "LH-BB-1",
+        "planned_arrival": "12:00",
+        "expected_arrival": "14:54",
+        "arrived": null,
+        "planned_departure": "13:00",
+        "departed": null,
+        "status": "not arrived",
+        "orders": 42,
+        "orders_staged": 42,
+        "orders_loaded": 0
+       },
+       {
+        "id": "IN-1-08",
+        "direction": "inbound",
+        "site": "POVAZSKA_BYSTRICA",
+        "vehicle": null,
+        "planned_arrival": "15:50",
+        "expected_arrival": "15:54",
+        "arrived": null,
+        "planned_departure": null,
+        "departed": null,
+        "status": "not arrived",
+        "orders": 0,
+        "orders_staged": 0,
+        "orders_loaded": 0
+       },
+       {
+        "id": "OUT-1-BA-2",
+        "direction": "outbound",
+        "site": "BA",
+        "vehicle": "LH-BA-1",
+        "planned_arrival": "18:30",
+        "expected_arrival": "after the truck returns from the depot",
+        "arrived": null,
+        "planned_departure": "19:30",
+        "departed": null,
+        "status": "not arrived",
+        "orders": 74,
+        "orders_staged": 28,
+        "orders_loaded": 0
+       },
+       {
+        "id": "OUT-1-KE-2",
+        "direction": "outbound",
+        "site": "KE",
+        "vehicle": "LH-KE-2",
+        "planned_arrival": "19:00",
+        "expected_arrival": "19:15",
+        "arrived": null,
+        "planned_departure": "20:00",
+        "departed": null,
+        "status": "not arrived",
+        "orders": 63,
+        "orders_staged": 13,
+        "orders_loaded": 0
+       },
+       {
+        "id": "OUT-1-BRNO-2",
+        "direction": "outbound",
+        "site": "BRNO",
+        "vehicle": "LH-BRNO-2",
+        "planned_arrival": "20:00",
+        "expected_arrival": "19:35",
+        "arrived": null,
+        "planned_departure": "21:00",
+        "departed": null,
+        "status": "not arrived",
+        "orders": 65,
+        "orders_staged": 3,
+        "orders_loaded": 0
+       },
+       {
+        "id": "OUT-1-BB-2",
+        "direction": "outbound",
+        "site": "BB",
+        "vehicle": "LH-BB-1",
+        "planned_arrival": "19:30",
+        "expected_arrival": "after the truck returns from the depot",
+        "arrived": null,
+        "planned_departure": "20:30",
+        "departed": null,
+        "status": "not arrived",
+        "orders": 66,
+        "orders_staged": 6,
+        "orders_loaded": 0
+       },
+       {
+        "id": "OUT-1-OSTRAVA-2",
+        "direction": "outbound",
+        "site": "OSTRAVA",
+        "vehicle": "LH-OSTRAVA-1",
+        "planned_arrival": "20:30",
+        "expected_arrival": "after the truck returns from the depot",
+        "arrived": null,
+        "planned_departure": "21:30",
+        "departed": null,
+        "status": "not arrived",
+        "orders": 67,
+        "orders_staged": 0,
+        "orders_loaded": 0
+       }
+      ],
+      "forklifts": 3,
+      "forklifts_down": 1,
+      "pickers": 8,
+      "dock_doors": 3,
+      "dock_policy": "fifo",
+      "applied_changes": [],
+      "vehicles_on_road": [
+       {
+        "id": "LH-BA-1",
+        "status": "to BA"
+       },
+       {
+        "id": "BA-D3",
+        "status": "to Stupava"
+       },
+       {
+        "id": "KE-D1",
+        "status": "back to depot"
+       },
+       {
+        "id": "KE-D2",
+        "status": "to Bardejov"
+       },
+       {
+        "id": "BRNO-D2",
+        "status": "to Hodonin"
+       }
+      ]
+     },
+     "is_error": false
+    },
+    {
+     "type": "tool_call",
+     "id": "toolu_01ABz6FuwGkq7c2mWA133Nji",
+     "name": "list_disruptions",
+     "input": {}
+    },
+    {
+     "type": "tool_result",
+     "id": "toolu_01ABz6FuwGkq7c2mWA133Nji",
+     "name": "list_disruptions",
+     "output": {
+      "scenario_id": "S-b8420c85",
+      "time": "12:00",
+      "count": 2,
+      "disruptions": [
+       {
+        "id": "X1-1",
+        "kind": "late_truck",
+        "known_since": "11:30",
+        "target": "OUT-1-BB-1",
+        "delay_min": 169,
+        "planned_arrival": "12:00",
+        "expected_arrival": "14:54",
+        "note": "Morava Freight to BB",
+        "orders_on_truck": 42
+       },
+       {
+        "id": "X1-2",
+        "kind": "forklift_breakdown",
+        "known_since": "11:57",
+        "target": "forklift",
+        "duration_min": 82
+       }
+      ]
+     },
+     "is_error": false
+    },
+    {
+     "type": "tool_call",
+     "id": "toolu_011666gyiNWr27s4BpHyv7bQ",
+     "name": "run_scenarios",
+     "input": {
+      "options": [
+       {
+        "label": "replan tours",
+        "changes": [
+         {
+          "kind": "replan_tours"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "tool_result",
+     "id": "toolu_011666gyiNWr27s4BpHyv7bQ",
+     "name": "run_scenarios",
+     "output": {
+      "fork_time": "12:00",
+      "baseline_scenario_id": "S-b8420c85",
+      "do_nothing_late_trucks": {
+       "OUT-1-BB-1": {
+        "site": "BB",
+        "arrived": "14:54",
+        "planned_departure": "13:00",
+        "departed": "15:11",
+        "orders": 42,
+        "late_orders": 42
+       }
+      },
+      "scenarios": [
+       {
+        "scenario_id": "S-b8420c85",
+        "label": "do nothing",
+        "changes_applied": [],
+        "kpis": {
+         "on_time_pct": {
+          "label": "Hub orders on time",
+          "unit": "%",
+          "value": 92.2
+         },
+         "orders_late": {
+          "label": "Hub orders late",
+          "unit": "orders",
+          "value": 42.0
+         },
+         "trucks_late": {
+          "label": "Outbound trucks late",
+          "unit": "trucks",
+          "value": 1.0
+         },
+         "dock_wait_min": {
+          "label": "Average dock waiting",
+          "unit": "min",
+          "value": 0.0
+         },
+         "avg_pick_travel_m": {
+          "label": "Pick travel per line",
+          "unit": "m",
+          "value": 95.2
+         },
+         "forklift_util_pct": {
+          "label": "Forklift utilization",
+          "unit": "%",
+          "value": 26.1
+         },
+         "delivery_on_time_pct": {
+          "label": "Customer stops on time",
+          "unit": "%",
+          "value": 100.0
+         },
+         "delivery_late_min": {
+          "label": "Late minutes at customers",
+          "unit": "min",
+          "value": 0.0
+         },
+         "fleet_km": {
+          "label": "Fleet kilometres",
+          "unit": "km",
+          "value": 5279.1
+         },
+         "linehauls_late": {
+          "label": "Linehauls late at depot",
+          "unit": "trucks",
+          "value": 1.0
+         },
+         "spare_trucks": {
+          "label": "Spare trucks booked",
+          "unit": "trucks",
+          "value": 0.0
+         }
+        },
+        "differences_vs_do_nothing": {},
+        "outbound_trucks_that_differ": {}
+       },
+       {
+        "scenario_id": "S-1439e41a",
+        "label": "replan tours",
+        "changes_applied": [
+         {
+          "change": "delivery tours re-planned with current road times",
+          "outcome": "not applied: delivery tours have already started"
+         }
+        ],
+        "kpis": {
+         "on_time_pct": {
+          "label": "Hub orders on time",
+          "unit": "%",
+          "value": 92.2
+         },
+         "orders_late": {
+          "label": "Hub orders late",
+          "unit": "orders",
+          "value": 42.0
+         },
+         "trucks_late": {
+          "label": "Outbound trucks late",
+          "unit": "trucks",
+          "value": 1.0
+         },
+         "dock_wait_min": {
+          "label": "Average dock waiting",
+          "unit": "min",
+          "value": 0.0
+         },
+         "avg_pick_travel_m": {
+          "label": "Pick travel per line",
+          "unit": "m",
+          "value": 95.2
+         },
+         "forklift_util_pct": {
+          "label": "Forklift utilization",
+          "unit": "%",
+          "value": 26.1
+         },
+         "delivery_on_time_pct": {
+          "label": "Customer stops on time",
+          "unit": "%",
+          "value": 100.0
+         },
+         "delivery_late_min": {
+          "label": "Late minutes at customers",
+          "unit": "min",
+          "value": 0.0
+         },
+         "fleet_km": {
+          "label": "Fleet kilometres",
+          "unit": "km",
+          "value": 5279.1
+         },
+         "linehauls_late": {
+          "label": "Linehauls late at depot",
+          "unit": "trucks",
+          "value": 1.0
+         },
+         "spare_trucks": {
+          "label": "Spare trucks booked",
+          "unit": "trucks",
+          "value": 0.0
+         }
+        },
+        "differences_vs_do_nothing": {},
+        "outbound_trucks_that_differ": {}
+       }
+      ],
+      "ranking": [
+       {
+        "rank": 1,
+        "scenario_id": "S-b8420c85",
+        "label": "do nothing"
+       },
+       {
+        "rank": 2,
+        "scenario_id": "S-1439e41a",
+        "label": "replan tours"
+       }
+      ],
+      "ranking_rule": "fewest late hub orders, then fewest late minutes at customers, then fewest spare trucks, then fewest kilometres",
+      "simulation_seconds": 0.7
+     },
+     "is_error": false
+    },
+    {
+     "type": "tool_call",
+     "id": "toolu_01FQ3vLF4xvCxpkzsfovZfZU",
+     "name": "plan_tours",
+     "input": {}
+    },
+    {
+     "type": "tool_result",
+     "id": "toolu_01FQ3vLF4xvCxpkzsfovZfZU",
+     "name": "plan_tours",
+     "output": {
+      "scenario_id": "S-b8420c85",
+      "tours_started": true,
+      "depots": {
+       "BA": {
+        "stops": 12,
+        "trucks_used": 3,
+        "planned_km": 514.2,
+        "planned_late_stops": 0,
+        "booking_order_km": 920.9,
+        "booking_order_late_stops": 6,
+        "km_saved_vs_booking_order": 406.7
+       },
+       "KE": {
+        "stops": 12,
+        "trucks_used": 3,
+        "planned_km": 618.3,
+        "planned_late_stops": 0,
+        "booking_order_km": 1045.7,
+        "booking_order_late_stops": 5,
+        "km_saved_vs_booking_order": 427.4
+       },
+       "BB": {
+        "stops": 12,
+        "trucks_used": 3,
+        "planned_km": 589.9,
+        "planned_late_stops": 0,
+        "booking_order_km": 1080.5,
+        "booking_order_late_stops": 4,
+        "km_saved_vs_booking_order": 490.6
+       },
+       "BRNO": {
+        "stops": 12,
+        "trucks_used": 3,
+        "planned_km": 375.7,
+        "planned_late_stops": 0,
+        "booking_order_km": 650.1,
+        "booking_order_late_stops": 1,
+        "km_saved_vs_booking_order": 274.4
+       },
+       "OSTRAVA": {
+        "stops": 12,
+        "trucks_used": 3,
+        "planned_km": 307.8,
+        "planned_late_stops": 0,
+        "booking_order_km": 530.1,
+        "booking_order_late_stops": 3,
+        "km_saved_vs_booking_order": 222.3
+       }
+      }
+     },
+     "is_error": false
+    },
+    {
+     "type": "delta",
+     "text": "I"
+    },
+    {
+     "type": "delta",
+     "text": " can't re-plan the t"
+    },
+    {
+     "type": "delta",
+     "text": "ours now. It's 12:"
+    },
+    {
+     "type": "delta",
+     "text": "00 and today"
+    },
+    {
+     "type": "delta",
+     "text": "'s delivery tours have already"
+    },
+    {
+     "type": "delta",
+     "text": " started. Re-planning is"
+    },
+    {
+     "type": "delta",
+     "text": " only possible before 07:00"
+    },
+    {
+     "type": "delta",
+     "text": ". I tested"
+    },
+    {
+     "type": "delta",
+     "text": " it an"
+    },
+    {
+     "type": "delta",
+     "text": "yway ("
+    },
+    {
+     "type": "delta",
+     "text": "S-1439e41a)"
+    },
+    {
+     "type": "delta",
+     "text": " and the tool retur"
+    },
+    {
+     "type": "delta",
+     "text": "ned \"not applied: deliv"
+    },
+    {
+     "type": "delta",
+     "text": "ery tours have already started\", so"
+    },
+    {
+     "type": "delta",
+     "text": " every"
+    },
+    {
+     "type": "delta",
+     "text": " KPI is the same as do"
+    },
+    {
+     "type": "delta",
+     "text": "ing nothing.\n\n**"
+    },
+    {
+     "type": "delta",
+     "text": "Current tour plan (S-"
+    },
+    {
+     "type": "delta",
+     "text": "b8420c85):**"
+    },
+    {
+     "type": "delta",
+     "text": "\n- Customer stops on time"
+    },
+    {
+     "type": "delta",
+     "text": ": 100."
+    },
+    {
+     "type": "delta",
+     "text": "0 "
+    },
+    {
+     "type": "delta",
+     "text": "%, with"
+    },
+    {
+     "type": "delta",
+     "text": " 0."
+    },
+    {
+     "type": "delta",
+     "text": "0 late"
+    },
+    {
+     "type": "delta",
+     "text": " minutes at customers."
+    },
+    {
+     "type": "delta",
+     "text": "\n- Fleet kilomet"
+    },
+    {
+     "type": "delta",
+     "text": "res: 5279.1 "
+    },
+    {
+     "type": "delta",
+     "text": "km.\n- Each of"
+    },
+    {
+     "type": "delta",
+     "text": " the 5 depots has "
+    },
+    {
+     "type": "delta",
+     "text": "12 stops, 3 "
+    },
+    {
+     "type": "delta",
+     "text": "trucks and 0 plan"
+    },
+    {
+     "type": "delta",
+     "text": "ned late stops."
+    },
+    {
+     "type": "delta",
+     "text": "\n- K"
+    },
+    {
+     "type": "delta",
+     "text": "ilometres saved comp"
+    },
+    {
+     "type": "delta",
+     "text": "ared with t"
+    },
+    {
+     "type": "delta",
+     "text": "ours in booking order: BA"
+    },
+    {
+     "type": "delta",
+     "text": " 406.7,"
+    },
+    {
+     "type": "delta",
+     "text": " KE 427.4, B"
+    },
+    {
+     "type": "delta",
+     "text": "B 490.6, BR"
+    },
+    {
+     "type": "delta",
+     "text": "NO 274.4, O"
+    },
+    {
+     "type": "delta",
+     "text": "STRAVA 222"
+    },
+    {
+     "type": "delta",
+     "text": ".3.\n\n**The problem"
+    },
+    {
+     "type": "delta",
+     "text": " today"
+    },
+    {
+     "type": "delta",
+     "text": " is at the hub, not on"
+    },
+    {
+     "type": "delta",
+     "text": " the t"
+    },
+    {
+     "type": "delta",
+     "text": "ours ("
+    },
+    {
+     "type": "delta",
+     "text": "S-b8420c"
+    },
+    {
+     "type": "delta",
+     "text": "85):**\n- Truck"
+    },
+    {
+     "type": "delta",
+     "text": " OUT-1-BB"
+    },
+    {
+     "type": "delta",
+     "text": "-1 is expected at "
+    },
+    {
+     "type": "delta",
+     "text": "14:54 "
+    },
+    {
+     "type": "delta",
+     "text": "instead of 12:00,"
+    },
+    {
+     "type": "delta",
+     "text": " 169 min"
+    },
+    {
+     "type": "delta",
+     "text": " late.\n- All"
+    },
+    {
+     "type": "delta",
+     "text": " 42 of its orders will"
+    },
+    {
+     "type": "delta",
+     "text": " be late, and it is"
+    },
+    {
+     "type": "delta",
+     "text": " set"
+    },
+    {
+     "type": "delta",
+     "text": " to le"
+    },
+    {
+     "type": "delta",
+     "text": "ave at 15:11 inst"
+    },
+    {
+     "type": "delta",
+     "text": "ead of 13:00."
+    },
+    {
+     "type": "delta",
+     "text": "\n- Hub orders on time"
+    },
+    {
+     "type": "delta",
+     "text": ": 92.2 %."
+    },
+    {
+     "type": "delta",
+     "text": "\n- A forklift is also"
+    },
+    {
+     "type": "delta",
+     "text": " broken down for"
+    },
+    {
+     "type": "delta",
+     "text": " 82 min.\n\nI ha"
+    },
+    {
+     "type": "delta",
+     "text": "ven't proposed anything because"
+    },
+    {
+     "type": "delta",
+     "text": " the re"
+    },
+    {
+     "type": "delta",
+     "text": "-plan has no effect."
+    },
+    {
+     "type": "delta",
+     "text": " If"
+    },
+    {
+     "type": "delta",
+     "text": " you want, I can test s"
+    },
+    {
+     "type": "delta",
+     "text": "ending a spare truck for O"
+    },
+    {
+     "type": "delta",
+     "text": "UT-1-BB-"
+    },
+    {
+     "type": "delta",
+     "text": "1 and see whether it sa"
+    },
+    {
+     "type": "delta",
+     "text": "ves those 42 orders."
+    },
+    {
+     "type": "repair",
+     "unsupported": [
+      "07:00"
+     ],
+     "unknown_ids": []
+    },
+    {
+     "type": "delta",
+     "text": "I"
+    },
+    {
+     "type": "delta",
+     "text": " can't re-plan the t"
+    },
+    {
+     "type": "delta",
+     "text": "ours now. It's 12:"
+    },
+    {
+     "type": "delta",
+     "text": "00 and today's delivery"
+    },
+    {
+     "type": "delta",
+     "text": " tours have already started,"
+    },
+    {
+     "type": "delta",
+     "text": " and re-planning only works before"
+    },
+    {
+     "type": "delta",
+     "text": " they start. I tested it an"
+    },
+    {
+     "type": "delta",
+     "text": "yway (S-1439e"
+    },
+    {
+     "type": "delta",
+     "text": "41a) and the tool retur"
+    },
+    {
+     "type": "delta",
+     "text": "ned \"not applied: deliv"
+    },
+    {
+     "type": "delta",
+     "text": "ery tours have already started\", so"
+    },
+    {
+     "type": "delta",
+     "text": " every KPI is the same as"
+    },
+    {
+     "type": "delta",
+     "text": " doing nothing.\n\n**"
+    },
+    {
+     "type": "delta",
+     "text": "Current tour plan (S"
+    },
+    {
+     "type": "delta",
+     "text": "-b8420c85):**"
+    },
+    {
+     "type": "delta",
+     "text": "\n- Customer stops on"
+    },
+    {
+     "type": "delta",
+     "text": " time: 100.0 %"
+    },
+    {
+     "type": "delta",
+     "text": ", with 0.0 late"
+    },
+    {
+     "type": "delta",
+     "text": " minutes at customers."
+    },
+    {
+     "type": "delta",
+     "text": "\n- Fleet kilomet"
+    },
+    {
+     "type": "delta",
+     "text": "res: 5279.1 "
+    },
+    {
+     "type": "delta",
+     "text": "km.\n- Each of the"
+    },
+    {
+     "type": "delta",
+     "text": " 5 depots has 12"
+    },
+    {
+     "type": "delta",
+     "text": " stops, 3 tr"
+    },
+    {
+     "type": "delta",
+     "text": "ucks and 0 planned"
+    },
+    {
+     "type": "delta",
+     "text": " late stops.\n- K"
+    },
+    {
+     "type": "delta",
+     "text": "ilometres saved compared with"
+    },
+    {
+     "type": "delta",
+     "text": " tours in booking order: B"
+    },
+    {
+     "type": "delta",
+     "text": "A 406.7, KE"
+    },
+    {
+     "type": "delta",
+     "text": " 427.4, BB "
+    },
+    {
+     "type": "delta",
+     "text": "490.6, BRNO"
+    },
+    {
+     "type": "delta",
+     "text": " 274.4, OST"
+    },
+    {
+     "type": "delta",
+     "text": "RAVA 222.3"
+    },
+    {
+     "type": "delta",
+     "text": ".\n\n**The problem today is"
+    },
+    {
+     "type": "delta",
+     "text": " at the hub, not on the"
+    },
+    {
+     "type": "delta",
+     "text": " tours (S-b8420"
+    },
+    {
+     "type": "delta",
+     "text": "c85):**\n- Tru"
+    },
+    {
+     "type": "delta",
+     "text": "ck OUT-1-B"
+    },
+    {
+     "type": "delta",
+     "text": "B-1 is expected at"
+    },
+    {
+     "type": "delta",
+     "text": " 14:54 instead of"
+    },
+    {
+     "type": "delta",
+     "text": " 12:00, 169 "
+    },
+    {
+     "type": "delta",
+     "text": "min late.\n- All 42"
+    },
+    {
+     "type": "delta",
+     "text": " of its orders will be late"
+    },
+    {
+     "type": "delta",
+     "text": ", and it is set to leave"
+    },
+    {
+     "type": "delta",
+     "text": " at 15:11 instead"
+    },
+    {
+     "type": "delta",
+     "text": " of 13:00.\n-"
+    },
+    {
+     "type": "delta",
+     "text": " Hub orders on time:"
+    },
+    {
+     "type": "delta",
+     "text": " 92.2 %."
+    },
+    {
+     "type": "delta",
+     "text": "\n- A forklift is also bro"
+    },
+    {
+     "type": "delta",
+     "text": "ken down for 82 min."
+    },
+    {
+     "type": "delta",
+     "text": "\n\nI haven't proposed"
+    },
+    {
+     "type": "delta",
+     "text": " anything because the re-plan"
+    },
+    {
+     "type": "delta",
+     "text": " has no effect. If you want"
+    },
+    {
+     "type": "delta",
+     "text": ", I can test sending a sp"
+    },
+    {
+     "type": "delta",
+     "text": "are truck for OUT-"
+    },
+    {
+     "type": "delta",
+     "text": "1-BB-1 and"
+    },
+    {
+     "type": "delta",
+     "text": " see whether it saves those "
+    },
+    {
+     "type": "delta",
+     "text": "42 orders."
+    },
+    {
+     "type": "final",
+     "answer": "I can't re-plan the tours now. It's 12:00 and today's delivery tours have already started, and re-planning only works before they start. I tested it anyway (S-1439e41a) and the tool returned \"not applied: delivery tours have already started\", so every KPI is the same as doing nothing.\n\n**Current tour plan (S-b8420c85):**\n- Customer stops on time: 100.0 %, with 0.0 late minutes at customers.\n- Fleet kilometres: 5279.1 km.\n- Each of the 5 depots has 12 stops, 3 trucks and 0 planned late stops.\n- Kilometres saved compared with tours in booking order: BA 406.7, KE 427.4, BB 490.6, BRNO 274.4, OSTRAVA 222.3.\n\n**The problem today is at the hub, not on the tours (S-b8420c85):**\n- Truck OUT-1-BB-1 is expected at 14:54 instead of 12:00, 169 min late.\n- All 42 of its orders will be late, and it is set to leave at 15:11 instead of 13:00.\n- Hub orders on time: 92.2 %.\n- A forklift is also broken down for 82 min.\n\nI haven't proposed anything because the re-plan has no effect. If you want, I can test sending a spare truck for OUT-1-BB-1 and see whether it saves those 42 orders.",
+     "verified": true,
+     "unsupported": [],
+     "unknown_ids": [],
+     "numbers_checked": 22,
+     "cost_usd": 0.0717
+    }
+   ]
+  }
+ ],
+ "actions": [],
+ "live_changes": [],
+ "usage": {
+  "input_tokens": 12,
+  "output_tokens": 1357,
+  "cache_read_tokens": 14645,
+  "cost_usd": 0.0717,
+  "model_calls": 4
+ }
+}

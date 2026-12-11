@@ -1,0 +1,1322 @@
+{
+ "case": "late-truck-table",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "seconds": 11.7,
+ "turns": [
+  {
+   "question": "Give me a short comparison of the options for the late BB truck, with the scenario ids.",
+   "events": [
+    {
+     "type": "tool_call",
+     "id": "toolu_016sNiJvfjRaDMyxEcKizLuN",
+     "name": "list_disruptions",
+     "input": {}
+    },
+    {
+     "type": "tool_result",
+     "id": "toolu_016sNiJvfjRaDMyxEcKizLuN",
+     "name": "list_disruptions",
+     "output": {
+      "scenario_id": "S-b8420c85",
+      "time": "11:40",
+      "count": 1,
+      "disruptions": [
+       {
+        "id": "X1-1",
+        "kind": "late_truck",
+        "known_since": "11:30",
+        "target": "OUT-1-BB-1",
+        "delay_min": 169,
+        "planned_arrival": "12:00",
+        "expected_arrival": "14:54",
+        "note": "Morava Freight to BB",
+        "orders_on_truck": 42
+       }
+      ]
+     },
+     "is_error": false
+    },
+    {
+     "type": "tool_call",
+     "id": "toolu_018HtBRf8r2FEDVxW9gTooMg",
+     "name": "get_state_summary",
+     "input": {}
+    },
+    {
+     "type": "tool_result",
+     "id": "toolu_018HtBRf8r2FEDVxW9gTooMg",
+     "name": "get_state_summary",
+     "output": {
+      "scenario_id": "S-b8420c85",
+      "time": "11:40",
+      "trucks_not_departed": [
+       {
+        "id": "OUT-1-KE-1",
+        "direction": "outbound",
+        "site": "KE",
+        "vehicle": "LH-KE-1",
+        "planned_arrival": "11:30",
+        "expected_arrival": "11:25",
+        "arrived": "11:25",
+        "planned_departure": "12:30",
+        "departed": null,
+        "status": "at door D2",
+        "orders": 30,
+        "orders_staged": 30,
+        "orders_loaded": 30
+       },
+       {
+        "id": "IN-1-05",
+        "direction": "inbound",
+        "site": "MARTIN",
+        "vehicle": null,
+        "planned_arrival": "11:50",
+        "expected_arrival": "12:06",
+        "arrived": null,
+        "planned_departure": null,
+        "departed": null,
+        "status": "not arrived",
+        "orders": 0,
+        "orders_staged": 0,
+        "orders_loaded": 0
+       },
+       {
+        "id": "OUT-1-BRNO-1",
+        "direction": "outbound",
+        "site": "BRNO",
+        "vehicle": "LH-BRNO-1",
+        "planned_arrival": "12:30",
+        "expected_arrival": "12:24",
+        "arrived": null,
+        "planned_departure": "13:30",
+        "departed": null,
+        "status": "not arrived",
+        "orders": 46,
+        "orders_staged": 43,
+        "orders_loaded": 0
+       },
+       {
+        "id": "OUT-1-OSTRAVA-1",
+        "direction": "outbound",
+        "site": "OSTRAVA",
+        "vehicle": "LH-OSTRAVA-1",
+        "planned_arrival": "13:00",
+        "expected_arrival": "13:01",
+        "arrived": null,
+        "planned_departure": "14:00",
+        "departed": null,
+        "status": "not arrived",
+        "orders": 58,
+        "orders_staged": 52,
+        "orders_loaded": 0
+       },
+       {
+        "id": "IN-1-06",
+        "direction": "inbound",
+        "site": "TRNAVA",
+        "vehicle": null,
+        "planned_arrival": "13:10",
+        "expected_arrival": "13:19",
+        "arrived": null,
+        "planned_departure": null,
+        "departed": null,
+        "status": "not arrived",
+        "orders": 0,
+        "orders_staged": 0,
+        "orders_loaded": 0
+       },
+       {
+        "id": "IN-1-07",
+        "direction": "inbound",
+        "site": "NITRA",
+        "vehicle": null,
+        "planned_arrival": "14:30",
+        "expected_arrival": "14:10",
+        "arrived": null,
+        "planned_departure": null,
+        "departed": null,
+        "status": "not arrived",
+        "orders": 0,
+        "orders_staged": 0,
+        "orders_loaded": 0
+       },
+       {
+        "id": "OUT-1-BB-1",
+        "direction": "outbound",
+        "site": "BB",
+        "vehicle": "LH-BB-1",
+        "planned_arrival": "12:00",
+        "expected_arrival": "14:54",
+        "arrived": null,
+        "planned_departure": "13:00",
+        "departed": null,
+        "status": "not arrived",
+        "orders": 42,
+        "orders_staged": 42,
+        "orders_loaded": 0
+       },
+       {
+        "id": "IN-1-08",
+        "direction": "inbound",
+        "site": "POVAZSKA_BYSTRICA",
+        "vehicle": null,
+        "planned_arrival": "15:50",
+        "expected_arrival": "15:54",
+        "arrived": null,
+        "planned_departure": null,
+        "departed": null,
+        "status": "not arrived",
+        "orders": 0,
+        "orders_staged": 0,
+        "orders_loaded": 0
+       },
+       {
+        "id": "OUT-1-BA-2",
+        "direction": "outbound",
+        "site": "BA",
+        "vehicle": "LH-BA-1",
+        "planned_arrival": "18:30",
+        "expected_arrival": "after the truck returns from the depot",
+        "arrived": null,
+        "planned_departure": "19:30",
+        "departed": null,
+        "status": "not arrived",
+        "orders": 74,
+        "orders_staged": 25,
+        "orders_loaded": 0
+       },
+       {
+        "id": "OUT-1-KE-2",
+        "direction": "outbound",
+        "site": "KE",
+        "vehicle": "LH-KE-2",
+        "planned_arrival": "19:00",
+        "expected_arrival": "19:15",
+        "arrived": null,
+        "planned_departure": "20:00",
+        "departed": null,
+        "status": "not arrived",
+        "orders": 63,
+        "orders_staged": 9,
+        "orders_loaded": 0
+       },
+       {
+        "id": "OUT-1-BRNO-2",
+        "direction": "outbound",
+        "site": "BRNO",
+        "vehicle": "LH-BRNO-2",
+        "planned_arrival": "20:00",
+        "expected_arrival": "19:35",
+        "arrived": null,
+        "planned_departure": "21:00",
+        "departed": null,
+        "status": "not arrived",
+        "orders": 65,
+        "orders_staged": 0,
+        "orders_loaded": 0
+       },
+       {
+        "id": "OUT-1-BB-2",
+        "direction": "outbound",
+        "site": "BB",
+        "vehicle": "LH-BB-1",
+        "planned_arrival": "19:30",
+        "expected_arrival": "after the truck returns from the depot",
+        "arrived": null,
+        "planned_departure": "20:30",
+        "departed": null,
+        "status": "not arrived",
+        "orders": 66,
+        "orders_staged": 3,
+        "orders_loaded": 0
+       },
+       {
+        "id": "OUT-1-OSTRAVA-2",
+        "direction": "outbound",
+        "site": "OSTRAVA",
+        "vehicle": "LH-OSTRAVA-1",
+        "planned_arrival": "20:30",
+        "expected_arrival": "after the truck returns from the depot",
+        "arrived": null,
+        "planned_departure": "21:30",
+        "departed": null,
+        "status": "not arrived",
+        "orders": 67,
+        "orders_staged": 0,
+        "orders_loaded": 0
+       }
+      ],
+      "forklifts": 3,
+      "forklifts_down": 0,
+      "pickers": 8,
+      "dock_doors": 3,
+      "dock_policy": "fifo",
+      "applied_changes": [],
+      "vehicles_on_road": [
+       {
+        "id": "LH-BA-1",
+        "status": "to BA"
+       },
+       {
+        "id": "BA-D1",
+        "status": "to Samorin"
+       },
+       {
+        "id": "BA-D2",
+        "status": "to Sered"
+       },
+       {
+        "id": "KE-D1",
+        "status": "back to depot"
+       },
+       {
+        "id": "KE-D2",
+        "status": "to Bardejov"
+       },
+       {
+        "id": "KE-D3",
+        "status": "to Roznava"
+       },
+       {
+        "id": "BB-D2",
+        "status": "to Hrinova"
+       },
+       {
+        "id": "BB-D3",
+        "status": "to Poltar"
+       },
+       {
+        "id": "BRNO-D2",
+        "status": "to Hodonin"
+       },
+       {
+        "id": "OSTRAVA-D3",
+        "status": "back to depot"
+       }
+      ]
+     },
+     "is_error": false
+    },
+    {
+     "type": "tool_call",
+     "id": "toolu_01JS1pfYLEUQkqvDxhmZpPDs",
+     "name": "run_scenarios",
+     "input": {
+      "options": [
+       {
+        "label": "spare truck 45 min",
+        "changes": [
+         {
+          "kind": "spare_truck",
+          "target": "OUT-1-BB-1",
+          "value": 45
+         }
+        ]
+       },
+       {
+        "label": "spare truck 90 min",
+        "changes": [
+         {
+          "kind": "spare_truck",
+          "target": "OUT-1-BB-1",
+          "value": 90
+         }
+        ]
+       },
+       {
+        "label": "cpsat dock policy",
+        "changes": [
+         {
+          "kind": "dock_policy",
+          "option": "cpsat"
+         }
+        ]
+       },
+       {
+        "label": "spare 45 + cpsat",
+        "changes": [
+         {
+          "kind": "spare_truck",
+          "target": "OUT-1-BB-1",
+          "value": 45
+         },
+         {
+          "kind": "dock_policy",
+          "option": "cpsat"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "tool_result",
+     "id": "toolu_01JS1pfYLEUQkqvDxhmZpPDs",
+     "name": "run_scenarios",
+     "output": {
+      "fork_time": "11:40",
+      "baseline_scenario_id": "S-c01f55a1",
+      "do_nothing_late_trucks": {
+       "OUT-1-BB-1": {
+        "site": "BB",
+        "arrived": "14:54",
+        "planned_departure": "13:00",
+        "departed": "15:12",
+        "orders": 42,
+        "late_orders": 42
+       }
+      },
+      "scenarios": [
+       {
+        "scenario_id": "S-c01f55a1",
+        "label": "do nothing",
+        "changes_applied": [],
+        "kpis": {
+         "on_time_pct": {
+          "label": "Hub orders on time",
+          "unit": "%",
+          "value": 92.2
+         },
+         "orders_late": {
+          "label": "Hub orders late",
+          "unit": "orders",
+          "value": 42.0
+         },
+         "trucks_late": {
+          "label": "Outbound trucks late",
+          "unit": "trucks",
+          "value": 1.0
+         },
+         "dock_wait_min": {
+          "label": "Average dock waiting",
+          "unit": "min",
+          "value": 0.0
+         },
+         "avg_pick_travel_m": {
+          "label": "Pick travel per line",
+          "unit": "m",
+          "value": 95.3
+         },
+         "forklift_util_pct": {
+          "label": "Forklift utilization",
+          "unit": "%",
+          "value": 26.2
+         },
+         "delivery_on_time_pct": {
+          "label": "Customer stops on time",
+          "unit": "%",
+          "value": 100.0
+         },
+         "delivery_late_min": {
+          "label": "Late minutes at customers",
+          "unit": "min",
+          "value": 0.0
+         },
+         "fleet_km": {
+          "label": "Fleet kilometres",
+          "unit": "km",
+          "value": 5279.1
+         },
+         "linehauls_late": {
+          "label": "Linehauls late at depot",
+          "unit": "trucks",
+          "value": 1.0
+         },
+         "spare_trucks": {
+          "label": "Spare trucks booked",
+          "unit": "trucks",
+          "value": 0.0
+         }
+        },
+        "differences_vs_do_nothing": {},
+        "outbound_trucks_that_differ": {}
+       },
+       {
+        "scenario_id": "S-0212c513",
+        "label": "spare truck 45 min",
+        "changes_applied": [
+         {
+          "change": "spare truck for OUT-1-BB-1, arriving in 45 min",
+          "outcome": "ok"
+         }
+        ],
+        "kpis": {
+         "on_time_pct": {
+          "label": "Hub orders on time",
+          "unit": "%",
+          "value": 100.0
+         },
+         "orders_late": {
+          "label": "Hub orders late",
+          "unit": "orders",
+          "value": 0.0
+         },
+         "trucks_late": {
+          "label": "Outbound trucks late",
+          "unit": "trucks",
+          "value": 0.0
+         },
+         "dock_wait_min": {
+          "label": "Average dock waiting",
+          "unit": "min",
+          "value": 0.0
+         },
+         "avg_pick_travel_m": {
+          "label": "Pick travel per line",
+          "unit": "m",
+          "value": 95.4
+         },
+         "forklift_util_pct": {
+          "label": "Forklift utilization",
+          "unit": "%",
+          "value": 25.9
+         },
+         "delivery_on_time_pct": {
+          "label": "Customer stops on time",
+          "unit": "%",
+          "value": 100.0
+         },
+         "delivery_late_min": {
+          "label": "Late minutes at customers",
+          "unit": "min",
+          "value": 0.0
+         },
+         "fleet_km": {
+          "label": "Fleet kilometres",
+          "unit": "km",
+          "value": 5279.1
+         },
+         "linehauls_late": {
+          "label": "Linehauls late at depot",
+          "unit": "trucks",
+          "value": 0.0
+         },
+         "spare_trucks": {
+          "label": "Spare trucks booked",
+          "unit": "trucks",
+          "value": 1.0
+         }
+        },
+        "differences_vs_do_nothing": {
+         "on_time_pct": {
+          "value": 100.0,
+          "diff": 7.8,
+          "diff_pct": 8.5,
+          "better": true
+         },
+         "orders_late": {
+          "value": 0.0,
+          "diff": -42.0,
+          "diff_pct": -100.0,
+          "better": true
+         },
+         "trucks_late": {
+          "value": 0.0,
+          "diff": -1.0,
+          "diff_pct": -100.0,
+          "better": true
+         },
+         "avg_pick_travel_m": {
+          "value": 95.4,
+          "diff": 0.1,
+          "diff_pct": 0.1,
+          "better": false
+         },
+         "forklift_util_pct": {
+          "value": 25.9,
+          "diff": -0.3,
+          "diff_pct": -1.2,
+          "better": true
+         },
+         "linehauls_late": {
+          "value": 0.0,
+          "diff": -1.0,
+          "diff_pct": -100.0,
+          "better": true
+         },
+         "spare_trucks": {
+          "value": 1.0,
+          "diff": 1.0,
+          "diff_pct": null,
+          "better": false
+         }
+        },
+        "outbound_trucks_that_differ": {
+         "OUT-1-BB-1": {
+          "site": "BB",
+          "arrived": "12:25",
+          "planned_departure": "13:00",
+          "departed": "12:57",
+          "orders": 42,
+          "late_orders": 0
+         },
+         "OUT-1-BA-2": {
+          "site": "BA",
+          "arrived": "18:30",
+          "planned_departure": "19:30",
+          "departed": "19:00",
+          "orders": 74,
+          "late_orders": 0
+         },
+         "OUT-1-BB-2": {
+          "site": "BB",
+          "arrived": "19:30",
+          "planned_departure": "20:30",
+          "departed": "20:00",
+          "orders": 66,
+          "late_orders": 0
+         }
+        }
+       },
+       {
+        "scenario_id": "S-ff280f04",
+        "label": "spare truck 90 min",
+        "changes_applied": [
+         {
+          "change": "spare truck for OUT-1-BB-1, arriving in 90 min",
+          "outcome": "ok"
+         }
+        ],
+        "kpis": {
+         "on_time_pct": {
+          "label": "Hub orders on time",
+          "unit": "%",
+          "value": 92.2
+         },
+         "orders_late": {
+          "label": "Hub orders late",
+          "unit": "orders",
+          "value": 42.0
+         },
+         "trucks_late": {
+          "label": "Outbound trucks late",
+          "unit": "trucks",
+          "value": 1.0
+         },
+         "dock_wait_min": {
+          "label": "Average dock waiting",
+          "unit": "min",
+          "value": 0.0
+         },
+         "avg_pick_travel_m": {
+          "label": "Pick travel per line",
+          "unit": "m",
+          "value": 95.5
+         },
+         "forklift_util_pct": {
+          "label": "Forklift utilization",
+          "unit": "%",
+          "value": 25.8
+         },
+         "delivery_on_time_pct": {
+          "label": "Customer stops on time",
+          "unit": "%",
+          "value": 100.0
+         },
+         "delivery_late_min": {
+          "label": "Late minutes at customers",
+          "unit": "min",
+          "value": 0.0
+         },
+         "fleet_km": {
+          "label": "Fleet kilometres",
+          "unit": "km",
+          "value": 5279.1
+         },
+         "linehauls_late": {
+          "label": "Linehauls late at depot",
+          "unit": "trucks",
+          "value": 1.0
+         },
+         "spare_trucks": {
+          "label": "Spare trucks booked",
+          "unit": "trucks",
+          "value": 1.0
+         }
+        },
+        "differences_vs_do_nothing": {
+         "avg_pick_travel_m": {
+          "value": 95.5,
+          "diff": 0.2,
+          "diff_pct": 0.2,
+          "better": false
+         },
+         "forklift_util_pct": {
+          "value": 25.8,
+          "diff": -0.4,
+          "diff_pct": -1.5,
+          "better": true
+         },
+         "spare_trucks": {
+          "value": 1.0,
+          "diff": 1.0,
+          "diff_pct": null,
+          "better": false
+         }
+        },
+        "outbound_trucks_that_differ": {
+         "OUT-1-BB-1": {
+          "site": "BB",
+          "arrived": "13:10",
+          "planned_departure": "13:00",
+          "departed": "13:36",
+          "orders": 42,
+          "late_orders": 42
+         },
+         "OUT-1-BA-2": {
+          "site": "BA",
+          "arrived": "18:30",
+          "planned_departure": "19:30",
+          "departed": "19:00",
+          "orders": 74,
+          "late_orders": 0
+         },
+         "OUT-1-BB-2": {
+          "site": "BB",
+          "arrived": "19:30",
+          "planned_departure": "20:30",
+          "departed": "20:00",
+          "orders": 66,
+          "late_orders": 0
+         }
+        }
+       },
+       {
+        "scenario_id": "S-9d6a4d93",
+        "label": "cpsat dock policy",
+        "changes_applied": [
+         {
+          "change": "dock doors assigned by cpsat",
+          "outcome": "ok"
+         }
+        ],
+        "kpis": {
+         "on_time_pct": {
+          "label": "Hub orders on time",
+          "unit": "%",
+          "value": 92.2
+         },
+         "orders_late": {
+          "label": "Hub orders late",
+          "unit": "orders",
+          "value": 42.0
+         },
+         "trucks_late": {
+          "label": "Outbound trucks late",
+          "unit": "trucks",
+          "value": 1.0
+         },
+         "dock_wait_min": {
+          "label": "Average dock waiting",
+          "unit": "min",
+          "value": 0.0
+         },
+         "avg_pick_travel_m": {
+          "label": "Pick travel per line",
+          "unit": "m",
+          "value": 95.3
+         },
+         "forklift_util_pct": {
+          "label": "Forklift utilization",
+          "unit": "%",
+          "value": 26.2
+         },
+         "delivery_on_time_pct": {
+          "label": "Customer stops on time",
+          "unit": "%",
+          "value": 100.0
+         },
+         "delivery_late_min": {
+          "label": "Late minutes at customers",
+          "unit": "min",
+          "value": 0.0
+         },
+         "fleet_km": {
+          "label": "Fleet kilometres",
+          "unit": "km",
+          "value": 5279.1
+         },
+         "linehauls_late": {
+          "label": "Linehauls late at depot",
+          "unit": "trucks",
+          "value": 1.0
+         },
+         "spare_trucks": {
+          "label": "Spare trucks booked",
+          "unit": "trucks",
+          "value": 0.0
+         }
+        },
+        "differences_vs_do_nothing": {},
+        "outbound_trucks_that_differ": {}
+       },
+       {
+        "scenario_id": "S-3d1bb271",
+        "label": "spare 45 + cpsat",
+        "changes_applied": [
+         {
+          "change": "spare truck for OUT-1-BB-1, arriving in 45 min",
+          "outcome": "ok"
+         },
+         {
+          "change": "dock doors assigned by cpsat",
+          "outcome": "ok"
+         }
+        ],
+        "kpis": {
+         "on_time_pct": {
+          "label": "Hub orders on time",
+          "unit": "%",
+          "value": 100.0
+         },
+         "orders_late": {
+          "label": "Hub orders late",
+          "unit": "orders",
+          "value": 0.0
+         },
+         "trucks_late": {
+          "label": "Outbound trucks late",
+          "unit": "trucks",
+          "value": 0.0
+         },
+         "dock_wait_min": {
+          "label": "Average dock waiting",
+          "unit": "min",
+          "value": 0.0
+         },
+         "avg_pick_travel_m": {
+          "label": "Pick travel per line",
+          "unit": "m",
+          "value": 95.4
+         },
+         "forklift_util_pct": {
+          "label": "Forklift utilization",
+          "unit": "%",
+          "value": 25.9
+         },
+         "delivery_on_time_pct": {
+          "label": "Customer stops on time",
+          "unit": "%",
+          "value": 100.0
+         },
+         "delivery_late_min": {
+          "label": "Late minutes at customers",
+          "unit": "min",
+          "value": 0.0
+         },
+         "fleet_km": {
+          "label": "Fleet kilometres",
+          "unit": "km",
+          "value": 5279.1
+         },
+         "linehauls_late": {
+          "label": "Linehauls late at depot",
+          "unit": "trucks",
+          "value": 0.0
+         },
+         "spare_trucks": {
+          "label": "Spare trucks booked",
+          "unit": "trucks",
+          "value": 1.0
+         }
+        },
+        "differences_vs_do_nothing": {
+         "on_time_pct": {
+          "value": 100.0,
+          "diff": 7.8,
+          "diff_pct": 8.5,
+          "better": true
+         },
+         "orders_late": {
+          "value": 0.0,
+          "diff": -42.0,
+          "diff_pct": -100.0,
+          "better": true
+         },
+         "trucks_late": {
+          "value": 0.0,
+          "diff": -1.0,
+          "diff_pct": -100.0,
+          "better": true
+         },
+         "avg_pick_travel_m": {
+          "value": 95.4,
+          "diff": 0.1,
+          "diff_pct": 0.1,
+          "better": false
+         },
+         "forklift_util_pct": {
+          "value": 25.9,
+          "diff": -0.3,
+          "diff_pct": -1.2,
+          "better": true
+         },
+         "linehauls_late": {
+          "value": 0.0,
+          "diff": -1.0,
+          "diff_pct": -100.0,
+          "better": true
+         },
+         "spare_trucks": {
+          "value": 1.0,
+          "diff": 1.0,
+          "diff_pct": null,
+          "better": false
+         }
+        },
+        "outbound_trucks_that_differ": {
+         "OUT-1-BB-1": {
+          "site": "BB",
+          "arrived": "12:25",
+          "planned_departure": "13:00",
+          "departed": "12:57",
+          "orders": 42,
+          "late_orders": 0
+         },
+         "OUT-1-BA-2": {
+          "site": "BA",
+          "arrived": "18:30",
+          "planned_departure": "19:30",
+          "departed": "19:00",
+          "orders": 74,
+          "late_orders": 0
+         },
+         "OUT-1-BB-2": {
+          "site": "BB",
+          "arrived": "19:30",
+          "planned_departure": "20:30",
+          "departed": "20:00",
+          "orders": 66,
+          "late_orders": 0
+         }
+        }
+       }
+      ],
+      "ranking": [
+       {
+        "rank": 1,
+        "scenario_id": "S-0212c513",
+        "label": "spare truck 45 min"
+       },
+       {
+        "rank": 2,
+        "scenario_id": "S-3d1bb271",
+        "label": "spare 45 + cpsat"
+       },
+       {
+        "rank": 3,
+        "scenario_id": "S-c01f55a1",
+        "label": "do nothing"
+       },
+       {
+        "rank": 4,
+        "scenario_id": "S-9d6a4d93",
+        "label": "cpsat dock policy"
+       },
+       {
+        "rank": 5,
+        "scenario_id": "S-ff280f04",
+        "label": "spare truck 90 min"
+       }
+      ],
+      "ranking_rule": "fewest late hub orders, then fewest late minutes at customers, then fewest spare trucks, then fewest kilometres",
+      "simulation_seconds": 0.9
+     },
+     "is_error": false
+    },
+    {
+     "type": "tool_call",
+     "id": "toolu_011GwkH3QDEfnEcT1vFYp417",
+     "name": "propose_action",
+     "input": {
+      "scenario_id": "S-0212c513",
+      "rationale": "OUT-1-BB-1 (Morava Freight to BB, 42 orders) is 169 min late, expected arrival 14:54. A spare truck arriving in 45 min reaches the hub at 12:25 and departs at 12:57, before the planned 13:00. Late hub orders go from 42 to 0, on-time rises from 92.2% to 100.0%, and 1 spare truck is booked. A spare arriving in 90 min or switching to cpsat dock policy does not help."
+     }
+    },
+    {
+     "type": "tool_result",
+     "id": "toolu_011GwkH3QDEfnEcT1vFYp417",
+     "name": "propose_action",
+     "output": {
+      "action_id": "A-9e06ca1d",
+      "scenario_id": "S-0212c513",
+      "status": "pending",
+      "changes": [
+       "spare truck for OUT-1-BB-1, arriving in 45 min"
+      ],
+      "note": "Waiting for a person to approve it in the UI. You cannot approve it."
+     },
+     "is_error": false
+    },
+    {
+     "type": "delta",
+     "text": "Book"
+    },
+    {
+     "type": "delta",
+     "text": " a spare truck that arr"
+    },
+    {
+     "type": "delta",
+     "text": "ives within 45 minutes"
+    },
+    {
+     "type": "delta",
+     "text": ". Of"
+    },
+    {
+     "type": "delta",
+     "text": " the options I tested"
+    },
+    {
+     "type": "delta",
+     "text": ", it's the only one that g"
+    },
+    {
+     "type": "delta",
+     "text": "ets the B"
+    },
+    {
+     "type": "delta",
+     "text": "B truck OUT-1"
+    },
+    {
+     "type": "delta",
+     "text": "-BB-1 out on"
+    },
+    {
+     "type": "delta",
+     "text": " time. That"
+    },
+    {
+     "type": "delta",
+     "text": " truck carries 42 or"
+    },
+    {
+     "type": "delta",
+     "text": "ders. It"
+    },
+    {
+     "type": "delta",
+     "text": "'s now expected at 14:"
+    },
+    {
+     "type": "delta",
+     "text": "54 instead of 12:"
+    },
+    {
+     "type": "delta",
+     "text": "00, which is 169 min"
+    },
+    {
+     "type": "delta",
+     "text": " late.\n\n-"
+    },
+    {
+     "type": "delta",
+     "text": " **Do nothing (S"
+    },
+    {
+     "type": "delta",
+     "text": "-c01f55a1):"
+    },
+    {
+     "type": "delta",
+     "text": "** The truck le"
+    },
+    {
+     "type": "delta",
+     "text": "aves at 15:12 "
+    },
+    {
+     "type": "delta",
+     "text": "against a planned "
+    },
+    {
+     "type": "delta",
+     "text": "13:00. All 42 "
+    },
+    {
+     "type": "delta",
+     "text": "orders are late, and"
+    },
+    {
+     "type": "delta",
+     "text": " hub orders on time are "
+    },
+    {
+     "type": "delta",
+     "text": "92.2%.\n- **"
+    },
+    {
+     "type": "delta",
+     "text": "Spare truck in 45"
+    },
+    {
+     "type": "delta",
+     "text": " min (S-0212c"
+    },
+    {
+     "type": "delta",
+     "text": "513),"
+    },
+    {
+     "type": "delta",
+     "text": " ranked 1:** It"
+    },
+    {
+     "type": "delta",
+     "text": " arrives at 12:25"
+    },
+    {
+     "type": "delta",
+     "text": " and leaves at 12"
+    },
+    {
+     "type": "delta",
+     "text": ":57. Late or"
+    },
+    {
+     "type": "delta",
+     "text": "ders drop from 42 to"
+    },
+    {
+     "type": "delta",
+     "text": " 0 (−"
+    },
+    {
+     "type": "delta",
+     "text": "42) and on"
+    },
+    {
+     "type": "delta",
+     "text": " time rises to 100.0"
+    },
+    {
+     "type": "delta",
+     "text": "% (+7.8). One"
+    },
+    {
+     "type": "delta",
+     "text": " spare truck is booked."
+    },
+    {
+     "type": "delta",
+     "text": " Customer stops on time st"
+    },
+    {
+     "type": "delta",
+     "text": "ay at 100.0% and"
+    },
+    {
+     "type": "delta",
+     "text": " fleet km stay at "
+    },
+    {
+     "type": "delta",
+     "text": "5279.1.\n- **"
+    },
+    {
+     "type": "delta",
+     "text": "Spare truck +"
+    },
+    {
+     "type": "delta",
+     "text": " cpsat d"
+    },
+    {
+     "type": "delta",
+     "text": "ock policy (S-3d"
+    },
+    {
+     "type": "delta",
+     "text": "1bb271):** The results"
+    },
+    {
+     "type": "delta",
+     "text": " match"
+    },
+    {
+     "type": "delta",
+     "text": " the spare truck alone,"
+    },
+    {
+     "type": "delta",
+     "text": " so the d"
+    },
+    {
+     "type": "delta",
+     "text": "ock change adds nothing."
+    },
+    {
+     "type": "delta",
+     "text": "\n- **c"
+    },
+    {
+     "type": "delta",
+     "text": "psat dock policy only"
+    },
+    {
+     "type": "delta",
+     "text": " (S-9d6a4"
+    },
+    {
+     "type": "delta",
+     "text": "d93):** No change"
+    },
+    {
+     "type": "delta",
+     "text": " from doing nothing. "
+    },
+    {
+     "type": "delta",
+     "text": "42 orders are still late."
+    },
+    {
+     "type": "delta",
+     "text": "\n- **Spare truck"
+    },
+    {
+     "type": "delta",
+     "text": " in 90 min (S-"
+    },
+    {
+     "type": "delta",
+     "text": "ff280f04):** It"
+    },
+    {
+     "type": "delta",
+     "text": " arrives at 13:10"
+    },
+    {
+     "type": "delta",
+     "text": ", after"
+    },
+    {
+     "type": "delta",
+     "text": " the planned 13:00 "
+    },
+    {
+     "type": "delta",
+     "text": "departure, and leaves at"
+    },
+    {
+     "type": "delta",
+     "text": " 13:36. All 42"
+    },
+    {
+     "type": "delta",
+     "text": " orders are still late, and"
+    },
+    {
+     "type": "delta",
+     "text": " you'"
+    },
+    {
+     "type": "delta",
+     "text": "d still pay for a spare"
+    },
+    {
+     "type": "delta",
+     "text": " truck.\n\nI've submit"
+    },
+    {
+     "type": "delta",
+     "text": "ted the "
+    },
+    {
+     "type": "delta",
+     "text": "45-minute spare truck"
+    },
+    {
+     "type": "delta",
+     "text": " (S-0212c513)"
+    },
+    {
+     "type": "delta",
+     "text": " as p"
+    },
+    {
+     "type": "delta",
+     "text": "ending action A-9e06"
+    },
+    {
+     "type": "delta",
+     "text": "ca1d"
+    },
+    {
+     "type": "delta",
+     "text": "."
+    },
+    {
+     "type": "delta",
+     "text": " Nothing chang"
+    },
+    {
+     "type": "delta",
+     "text": "es until someone approves it in"
+    },
+    {
+     "type": "delta",
+     "text": " the interface."
+    },
+    {
+     "type": "final",
+     "answer": "Book a spare truck that arrives within 45 minutes. Of the options I tested, it's the only one that gets the BB truck OUT-1-BB-1 out on time. That truck carries 42 orders. It's now expected at 14:54 instead of 12:00, which is 169 min late.\n\n- **Do nothing (S-c01f55a1):** The truck leaves at 15:12 against a planned 13:00. All 42 orders are late, and hub orders on time are 92.2%.\n- **Spare truck in 45 min (S-0212c513), ranked 1:** It arrives at 12:25 and leaves at 12:57. Late orders drop from 42 to 0 (−42) and on time rises to 100.0% (+7.8). One spare truck is booked. Customer stops on time stay at 100.0% and fleet km stay at 5279.1.\n- **Spare truck + cpsat dock policy (S-3d1bb271):** The results match the spare truck alone, so the dock change adds nothing.\n- **cpsat dock policy only (S-9d6a4d93):** No change from doing nothing. 42 orders are still late.\n- **Spare truck in 90 min (S-ff280f04):** It arrives at 13:10, after the planned 13:00 departure, and leaves at 13:36. All 42 orders are still late, and you'd still pay for a spare truck.\n\nI've submitted the 45-minute spare truck (S-0212c513) as pending action A-9e06ca1d. Nothing changes until someone approves it in the interface.",
+     "verified": true,
+     "unsupported": [],
+     "unknown_ids": [],
+     "numbers_checked": 27,
+     "cost_usd": 0.0819
+    }
+   ]
+  }
+ ],
+ "actions": [
+  {
+   "id": "A-9e06ca1d",
+   "scenario_id": "S-0212c513",
+   "changes": [
+    "spare truck for OUT-1-BB-1, arriving in 45 min"
+   ],
+   "rationale": "OUT-1-BB-1 (Morava Freight to BB, 42 orders) is 169 min late, expected arrival 14:54. A spare truck arriving in 45 min reaches the hub at 12:25 and departs at 12:57, before the planned 13:00. Late hub orders go from 42 to 0, on-time rises from 92.2% to 100.0%, and 1 spare truck is booked. A spare arriving in 90 min or switching to cpsat dock policy does not help.",
+   "before": {
+    "on_time_pct": 92.19330855018588,
+    "orders_late": 42.0,
+    "trucks_late": 1.0,
+    "dock_wait_min": 0.0,
+    "avg_pick_travel_m": 95.26247877758917,
+    "forklift_util_pct": 26.17530390324895,
+    "delivery_on_time_pct": 100.0,
+    "delivery_late_min": 0.0,
+    "fleet_km": 5279.051100000001,
+    "linehauls_late": 1.0,
+    "spare_trucks": 0.0
+   },
+   "after": {
+    "on_time_pct": 100.0,
+    "orders_late": 0.0,
+    "trucks_late": 0.0,
+    "dock_wait_min": 0.0,
+    "avg_pick_travel_m": 95.39988681380879,
+    "forklift_util_pct": 25.861303674319274,
+    "delivery_on_time_pct": 100.0,
+    "delivery_late_min": 0.0,
+    "fleet_km": 5279.051100000001,
+    "linehauls_late": 0.0,
+    "spare_trucks": 1.0
+   },
+   "status": "pending",
+   "outcomes": []
+  }
+ ],
+ "live_changes": [],
+ "usage": {
+  "input_tokens": 10,
+  "output_tokens": 1194,
+  "cache_read_tokens": 17522,
+  "cost_usd": 0.0819,
+  "model_calls": 4
+ }
+}
