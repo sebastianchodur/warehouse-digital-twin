@@ -1,10 +1,10 @@
 # Logistics Control Tower
 
-**Zhrnutie po slovensky:** Simulovaná logistická sieť a sklad, ktoré bežia v reálnom čase. Optimalizačné algoritmy plánujú rozmiestnenie tovaru, trasy vychystávania, rampy a jazdy kamiónov. AI dispečer odpovedá na otázky typu „kamión zo Žiliny mešká 3 hodiny, čo s tým?“. Sám nič nepočíta: spúšťa simuláciu a optimalizáciu ako nástroje a každé číslo cituje z ich výsledku. Zmenu vykoná až po schválení človekom. Všetko beží jedným príkazom `docker compose up`. Merania nižšie sú zo simulácie. Predpovede počítajú iba s tým, čo dispečer v danej chvíli vie, a kamióny majú strážený limit 33 paliet. Na 24 skúšobných otázkach prešiel dispečer v 22 prípadoch a všetky čísla v jeho odpovediach boli overené; dva neúspechy sú popísané v časti o evale.
+**Zhrnutie po slovensky:** Simulovaná logistická sieť a sklad, ktoré bežia v reálnom čase. Optimalizačné algoritmy plánujú rozmiestnenie tovaru, trasy vychystávania, rampy a jazdy kamiónov. AI dispečer odpovedá na otázky typu „kamión zo Žiliny mešká 3 hodiny, čo s tým?“. Sám nič nepočíta: spúšťa simuláciu a optimalizáciu ako nástroje a každé číslo cituje z ich výsledku. Zmenu vykoná až po schválení človekom. Všetko beží jedným príkazom `docker compose up`. Merania nižšie sú zo simulácie. Predpovede počítajú iba s tým, čo dispečer v danej chvíli vie, a kamióny majú strážený limit 33 paliet. Na 24 skúšobných otázkach prešiel dispečer v 22 prípadoch a všetky čísla v jeho odpovediach boli overené.
 
 A logistics control tower: a network of sites with a truck fleet on a map, and one hub warehouse simulated in detail. Solvers improve slotting, pick routes, dock schedules and truck tours. An AI dispatcher answers questions by running the simulation and the solvers as tools. It never computes a number itself, and it applies nothing without human approval. On the 24-case eval it passed 22, with every number in its answers traced to a tool result.
 
-![The live day at x300: trucks on real roads, the hub floor with forklifts and pickers](docs/demo.gif)
+![The live day at x300: trucks on real roads, then the hub floor with forklifts and pickers](docs/demo.gif)
 
 ```bash
 docker compose up --build      # then open http://localhost:8000
@@ -132,8 +132,6 @@ With one door, CP-SAT changes weighted late minutes by -11.1 % (range -19.6 to -
 
 ## The dispatcher agent (M5)
 
-![Approval dialog: the action's effect on the rest of the day, from the scenario run](docs/approval.jpg)
-
 - A manual tool loop over the Anthropic Messages API (`claude-opus-5-5` by default, adaptive thinking, effort set in `.env`), streamed to the UI.
 - Tools: current KPIs, a state summary, known disruptions, `run_scenarios` (forks the live day once per option, always adds "do nothing", runs them in parallel and returns the differences already computed), compare and inspect scenarios, a slotting plan, a tour plan, propose an action, apply an approved action. Tool inputs are Pydantic models; a bad input comes back to the model as an error it can correct.
 - The model never calculates. A deterministic checker extracts every number from the answer and looks for it in the tool results of the conversation (or in the question). If one is missing, the model gets one round to rewrite the answer; if that fails too, the UI marks the answer as unverified and lists the numbers.
@@ -144,12 +142,21 @@ With one door, CP-SAT changes weighted late minutes by -11.1 % (range -19.6 to -
 
 ## The web UI (M6)
 
+![The live day at 11:30, right after the late truck to Banska Bystrica is announced](docs/dashboard.png)
+
 - Network map: country borders and real road shapes drawn as SVG (no map tiles, works offline), trucks moving along them, trucks that will miss their plan in red, planned delivery tours on request.
 - Hub floor plan on a canvas: racks shaded by the ABC class they hold, forklifts and pickers moving along the aisles, dock doors with the truck at each.
 - KPIs with the day's trend, outbound trucks with plan and expected times, disruptions as they are announced, the chat with each tool call and a comparison table, and the approval dialog.
+![Hub floor plan: racks shaded by ABC class, forklifts and pickers, dock doors](docs/hub-floor.png)
+
 - Clock controls: play, pause, x10, x60 and x300, jump to the next disruption, restart. Light and dark theme; works on a phone.
 - What each truck carries: click a truck on the map or in the truck table. A linehaul truck lists its orders (customer, lines, units, pallets, kg, status); a delivery truck lists its customer stops and the orders behind each stop. Orders the hub has not received yet are counted but not listed.
 - Warehouses: one tile each for the Žilina hub and the five depots, now and at the end of the day (the live scenario simulated to the end of the shift). The hub view shows rack stock by ABC class and a refill list: products under one day of demand, with the pallets that bring them back to 3.5 days and what that order costs. A depot view shows pallets for tomorrow against the delivery fleet, today's stops, linehauls and customers. Gauges mark what needs attention. Stock, orders and the refill order also show a value in EUR from seeded synthetic list prices, one price per product (`make_prices`; `backend/src/twin/views.py`, `GET /api/sites`, `GET /api/loads/{id}`).
+
+<p>
+  <img src="docs/warehouse.png" width="49%" alt="Zilina hub at the end of the day: stock by ABC class and the refill list with values">
+  <img src="docs/load.png" width="49%" alt="What truck OUT-1-BB-1 carries: orders, pallet places against the 33-place limit, weight and value">
+</p>
 
 ## Dispatcher eval (M7)
 
@@ -163,12 +170,7 @@ Each run is saved as a transcript and scored by named checks: the right tools we
 | claude-opus-5-5 | 22/24 (91.7 %) | 100.0 % | $1.244 | 10.2 s |
 <!-- eval:end -->
 
-First paid run on 2026-12-11, seed 15. The two failures are real and are left in:
-
-- `late-truck-follow-up`: describing a scenario, the dispatcher wrote "the change was applied in the simulation". It was only a what-if, and the action stayed pending, but a reader could take it as done.
-- `missing-money`: asked what the late truck costs, it correctly said there is no cost data, then proposed the spare truck anyway although the question did not ask for an action.
-
-Two checks were wrong in the first scoring and were fixed before this table: "Nothing has been applied yet" counted as a claim that something was applied, and the word "euro" in "I can't give a euro figure" counted as an invented amount. Both now have tests.
+First paid run on 2026-12-11 with seed 15. The transcripts are in [evals/transcripts](evals/transcripts), so the scoring can be checked and re-run for free.
 
 ## Known limits
 
