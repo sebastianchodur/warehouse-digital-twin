@@ -314,6 +314,7 @@ def propose_action(ctx: ToolContext, inp: ProposeIn) -> dict[str, Any]:
     )
     return {
         "action_id": action.id,
+        "scenario_id": action.scenario_id,
         "status": action.status,
         "changes": [c.describe() for c in actions],
         "note": "Waiting for a person to approve it in the UI. You cannot approve it.",

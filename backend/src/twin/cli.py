@@ -1,6 +1,7 @@
 """Command line entry point: `uv run twin --help`."""
 
 import argparse
+import json
 import time
 from pathlib import Path
 
@@ -81,6 +82,50 @@ def cmd_load_master(args: argparse.Namespace) -> None:
     )
 
 
+def cmd_eval_run(args: argparse.Namespace) -> None:
+    import os
+
+    from twin.agent.loop import Dispatcher
+    from twin.api import load_env
+    from twin.evals import load_cases, run_case, save, score, summary
+
+    load_env()
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        raise SystemExit("ANTHROPIC_API_KEY is not set (put it in .env); the eval calls the API.")
+    import anthropic
+
+    dispatcher = Dispatcher(anthropic.Anthropic(), args.model, args.effort)
+    cases = [c for c in load_cases() if not args.case or c.id in args.case]
+    results = []
+    for case in cases:
+        t = run_case(case, dispatcher)
+        save(t)
+        r = score(case, t)
+        results.append(r)
+        state = "pass" if r["passed"] else "FAIL " + ", ".join(r["failed"])
+        print(f"{case.id:28} {state:40} ${r['cost_usd']:.3f} {r['seconds']} s", flush=True)
+    print(json.dumps(summary(results), indent=1))
+
+
+def cmd_eval_score(args: argparse.Namespace) -> None:
+    from twin.evals import ROOT, TRANSCRIPTS, load_cases, score_folder, summary, table
+
+    cases = load_cases()
+    per_model = {}
+    for folder in sorted(p for p in TRANSCRIPTS.glob("*") if p.is_dir()):
+        results = score_folder(cases, folder)
+        if results:
+            per_model[folder.name] = summary(results)
+            for r in results:
+                if not r["passed"]:
+                    print(f"{folder.name}: {r['case']} failed {', '.join(r['failed'])}")
+    if not per_model:
+        raise SystemExit("no transcripts yet; run `twin eval run` first")
+    out = ROOT / "evals" / "results.json"
+    out.write_text(json.dumps(per_model, indent=1) + "\n")
+    print(table(per_model))
+
+
 def main() -> None:
     p = argparse.ArgumentParser(prog="twin")
     p.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
@@ -102,6 +147,14 @@ def main() -> None:
     )
     m.add_argument("--seed", type=int, default=1)
     m.set_defaults(func=cmd_load_master)
+    ev = sub.add_parser("eval", help="dispatcher eval suite").add_subparsers(required=True)
+    er = ev.add_parser("run", help="run the cases against the API and save transcripts (paid)")
+    er.add_argument("--model", default=None)
+    er.add_argument("--effort", default=None)
+    er.add_argument("--case", action="append", help="only these case ids")
+    er.set_defaults(func=cmd_eval_run)
+    es = ev.add_parser("score", help="score saved transcripts (free)")
+    es.set_defaults(func=cmd_eval_score)
     args = p.parse_args()
     args.func(args)
 

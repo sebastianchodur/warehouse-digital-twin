@@ -16,7 +16,7 @@ The full plan is in [docs/PLAN.md](docs/PLAN.md), and decisions with their reaso
 | M4 | Dock scheduling, disruptions, forkable scenarios | done |
 | M5 | Dispatcher agent, approval flow, trace | done |
 | M6 | Web UI: network map, hub floor plan, chat | done |
-| M7 | Agent eval suite, CI | planned |
+| M7 | Agent eval suite, CI | done |
 | M8 | README, demo, deployment notes | planned |
 
 ## What works today (M1)

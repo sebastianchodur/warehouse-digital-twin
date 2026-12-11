@@ -218,14 +218,13 @@ class LiveTower:
         if appt_id in hub.arrival_at or expected is None:
             return expected
         for d in hub.data.disruptions:
-            if (d.kind is DisruptionKind.LATE_TRUCK and d.target_id == appt_id
-                    and d.at_s > self.now):
+            if d.kind is DisruptionKind.LATE_TRUCK and d.target_id == appt_id and d.at_s > self.now:
                 return hub.trucks[appt_id].appt.planned_arrival_s
         return expected
 
     def _late(self, v: Any) -> bool:
         """A vehicle is shown as late when its current job will miss its plan."""
-        now, hub, net = self.now, self.sim.hub, self.sim.net
+        now, net = self.now, self.sim.net
         if v.kind == "delivery":
             if v.leg is None:
                 return False
