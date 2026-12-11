@@ -14,8 +14,8 @@ The full plan is in [docs/PLAN.md](docs/PLAN.md), and decisions with their reaso
 | M2 | Slotting and pick-route solvers, benchmark | done |
 | M3 | Network, road distances, fleet, tour solver | done |
 | M4 | Dock scheduling, disruptions, forkable scenarios | done |
-| M5 | Dispatcher agent, approval flow, trace | planned |
-| M6 | Web UI: network map, hub floor plan, chat | planned |
+| M5 | Dispatcher agent, approval flow, trace | done |
+| M6 | Web UI: network map, hub floor plan, chat | done |
 | M7 | Agent eval suite, CI | planned |
 | M8 | README, demo, deployment notes | planned |
 

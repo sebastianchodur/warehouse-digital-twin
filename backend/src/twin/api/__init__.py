@@ -217,6 +217,10 @@ def create_app(seed: int = DEMO_SEED, *, run_clock: bool = True) -> FastAPI:
             }
 
     # -------------------------------------------------------------- live state
+    @app.get("/api/kpi_history")
+    def kpi_history() -> dict[str, Any]:
+        return state.live.kpi_history()
+
     @app.get("/api/state")
     def get_state() -> dict[str, Any]:
         return state.live.frame()

@@ -47,3 +47,8 @@ Defaults chosen without asking, with the reason. Newest at the bottom.
 | 2026-12-11 | Approving an action in the UI applies it immediately; the agent's `apply_action` tool refuses anything not approved | Matches the done criterion (approve, then KPIs change) and keeps the rule that the model can never approve. Tested in the agent and API tests. |
 | 2026-12-11 | Model calls use adaptive thinking and `output_config.effort` from `.env`; no temperature | Current API for Claude 5.5 models. Default model `claude-opus-5-5` until the eval compares models (needs the API key in this project's `.env`). |
 | 2026-12-11 | Postgres writes (traces, actions, scenarios) are best effort | The demo must keep running if the database is down; the API health endpoint reports it. |
+| 2026-12-11 | Hub floor plan on a plain 2D canvas, not PixiJS | 2,016 bins and 11 movers draw well within a frame on Canvas 2D; one dependency less. The hub is drawn lying down when the panel is wider than tall. |
+| 2026-12-11 | Map as SVG with d3-geo and the world-atlas country borders bundled; no tile server | Works offline and in Docker without API keys; roads are the OSRM shapes already in `data/road_matrix.json`. |
+| 2026-12-11 | Clock speeds x10, x60 and x300 instead of x1, x10 and x100 | At x1 nothing visibly happens; at x300 the whole day plays in about 3 minutes, which suits a demo. |
+| 2026-12-11 | The WebSocket sends the full live state every 200 ms instead of diffs | The state is small (tens of vehicles and trucks); full frames make reconnects and replays trivial. |
+| 2026-12-11 | A truck's delay shows only once it is announced (`known_since`) | The live view must not know the future; the day's data already contains when the delay becomes known. |

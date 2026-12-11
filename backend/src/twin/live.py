@@ -156,7 +156,7 @@ class LiveTower:
         out = []
         for t in hub.trucks.values():
             aid = t.appt.id
-            expected = hub.expected_arrival(aid)
+            expected = self.known_arrival(aid)
             if t.departed_at is not None:
                 status = "departed"
             elif t.door is not None:
@@ -210,6 +210,47 @@ class LiveTower:
             ],
         }
 
+    def known_arrival(self, appt_id: str) -> float | None:
+        """Expected arrival as the dispatcher knows it now: a late truck in the day's data
+        counts as on plan until its delay is announced."""
+        hub = self.sim.hub
+        expected = hub.expected_arrival(appt_id)
+        if appt_id in hub.arrival_at or expected is None:
+            return expected
+        for d in hub.data.disruptions:
+            if (d.kind is DisruptionKind.LATE_TRUCK and d.target_id == appt_id
+                    and d.at_s > self.now):
+                return hub.trucks[appt_id].appt.planned_arrival_s
+        return expected
+
+    def _late(self, v: Any) -> bool:
+        """A vehicle is shown as late when its current job will miss its plan."""
+        now, hub, net = self.now, self.sim.hub, self.sim.net
+        if v.kind == "delivery":
+            if v.leg is None:
+                return False
+            node = v.leg[1]
+            stop = next((s for s in net.deliveries if s.node_id == node), None)
+            return stop is not None and v.leg[3] > stop.window_end_s
+        for run in net.runs:
+            if run.vehicle != v.id or run.arrived_depot_s is not None:
+                continue
+            if run.departed_hub_s is not None:
+                eta = v.leg[3] if v.leg is not None else now
+                return bool(eta > run.planned_arrival_depot_s + 1800)
+            expected = self.known_arrival(run.appt.id)
+            planned_dep = run.appt.planned_departure_s or 0.0
+            return bool(
+                (expected is not None and expected > run.appt.planned_arrival_s + 900)
+                or now > planned_dep + 900
+            )
+        return False
+
+    def kpi_history(self) -> dict[str, Any]:
+        with self.lock:
+            hub = [{"t_s": s.t_s, **s.values} for s in self.sim.hub.samples]
+            return {"hub": hub, "network": list(self.sim.net.samples)}
+
     def frame(self) -> dict[str, Any]:
         """Positions for the UI: vehicles on the map, movers and doors in the hub."""
         with self.lock:
@@ -228,6 +269,7 @@ class LiveTower:
                 vehicles.append(
                     {
                         "id": v.id,
+                        "late": self._late(v),
                         "kind": v.kind,
                         "lat": round(lat, 5),
                         "lon": round(lon, 5),

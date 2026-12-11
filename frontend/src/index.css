@@ -1,0 +1,68 @@
+@import 'tailwindcss';
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-alert: var(--alert);
+  --color-field: var(--field);
+}
+
+:root {
+  --bg: #f6f6f4;
+  --panel: #ffffff;
+  --ink: #161616;
+  --muted: #6b6b6b;
+  --line: #e2e2de;
+  --alert: #b3261e;
+  --field: #efefec;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #111213;
+  --panel: #1a1b1d;
+  --ink: #ececea;
+  --muted: #9a9a96;
+  --line: #2c2d30;
+  --alert: #ff7a6e;
+  --field: #232427;
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+button {
+  cursor: pointer;
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
