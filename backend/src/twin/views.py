@@ -7,8 +7,8 @@ Two questions a planner asks every day:
     now and as the simulation expects it at the end of the day, with gauges that
     say where something should be refilled.
 
-Everything is counted from simulation state. The synthetic data has no prices,
-so stock is given in units, pallets and kilograms, not in money.
+Everything is counted from simulation state. Money values use the seeded list
+prices from `make_prices` (synthetic, like the rest of the data).
 """
 
 from __future__ import annotations
@@ -16,9 +16,10 @@ from __future__ import annotations
 import math
 from collections import defaultdict
 from collections.abc import Iterable
+from functools import cache
 from typing import Any
 
-from twin.datagen import DemandConfig, mean_qty
+from twin.datagen import DemandConfig, make_prices, make_products, mean_qty
 from twin.datagen.deliveries import (
     LINES_PER_DELIVERY_PALLET,
     customer_nodes,
@@ -62,6 +63,21 @@ def _gauge(label: str, value: float, unit: str, watch: float, act: float) -> dic
     return {"label": label, "value": round(value, 1), "unit": unit, "state": state}
 
 
+@cache
+def prices(seed: int) -> dict[str, float]:
+    """EUR per unit for every product of a seed."""
+    return make_prices(seed, make_products(seed, CFG))
+
+
+def _price(sim: TowerSim) -> dict[str, float]:
+    return prices(sim.hub.data.seed)
+
+
+def _eur(sim: TowerSim, o: OutboundOrder) -> float:
+    pr = _price(sim)
+    return sum(line.qty * pr[line.product_id] for line in o.lines)
+
+
 # ----------------------------------------------------------------- orders
 def _units(o: OutboundOrder) -> int:
     return sum(line.qty for line in o.lines)
@@ -102,6 +118,7 @@ def _order_row(sim: TowerSim, st: OrderState, run: LinehaulRun | None) -> dict[s
         "short_units": st.short_units,
         "pallets": _hub_pallets(sim, st.order),
         "kg": round(_kg(sim, st.order)),
+        "eur": round(_eur(sim, st.order)),
         "status": _order_status(st, run),
         "rush": st.order.rush,
     }
@@ -138,12 +155,20 @@ def appointment_load(sim: TowerSim, appt_id: str) -> dict[str, Any]:
         for hu in delivery.hus if delivery else ():
             by_product[hu.product_id][0] += 1
             by_product[hu.product_id][1] += hu.qty
+        pr = _price(sim)
         rows: list[dict[str, Any]] = [
-            {"product": pid, "name": hub.products[pid].name, "pallets": n, "units": u}
+            {
+                "product": pid,
+                "name": hub.products[pid].name,
+                "pallets": n,
+                "units": u,
+                "eur": round(u * pr[pid]),
+            }
             for pid, (n, u) in sorted(by_product.items(), key=lambda kv: -kv[1][0])
         ]
         return head | {
             "pallets": sum(r["pallets"] for r in rows),
+            "eur": sum(r["eur"] for r in rows),
             "products": rows,
         }
     run = _run(sim, appt_id)
@@ -162,6 +187,7 @@ def appointment_load(sim: TowerSim, appt_id: str) -> dict[str, Any]:
             "units": sum(r["units"] for r in rows),
             "pallets": sum(r["pallets"] for r in rows),
             "kg": sum(r["kg"] for r in rows),
+            "eur": sum(r["eur"] for r in rows),
         },
     }
 
@@ -221,6 +247,7 @@ def load(sim: TowerSim, vid: str) -> dict[str, Any]:
                         "kg": round(
                             sum(ln.qty * products[ln.product_id].unit_weight_kg for ln in o.lines)
                         ),
+                        "eur": round(_eur(sim, o)),
                     }
                     for o in orders.get(s.customer_id, [])
                 ],
@@ -237,6 +264,7 @@ def load(sim: TowerSim, vid: str) -> dict[str, Any]:
             "delivered": sum(1 for s in stops if s["status"] == "delivered"),
             "orders": sum(len(s["orders"]) for s in stops),
             "pallets": sum(s["pallets"] for s in stops),
+            "eur": sum(o["eur"] for s in stops for o in s["orders"]),
         },
     }
 
@@ -250,6 +278,7 @@ def _daily_demand(hub: HubSim, pid: str) -> float:
 def hub_site(sim: TowerSim) -> dict[str, Any]:
     """Stock in the hub racks, cover in days of demand, and what to refill."""
     hub = sim.hub
+    pr = _price(sim)
     units: dict[str, int] = defaultdict(int)
     pallets: dict[str, int] = defaultdict(int)
     for hu in hub.bin_hu.values():
@@ -267,6 +296,7 @@ def hub_site(sim: TowerSim) -> dict[str, Any]:
         key=lambda r: (r[0].abc.value, r[2]),
     ):
         missing = max(0.0, TARGET_COVER_DAYS * demand - units[p.id])
+        order_pallets = math.ceil(missing / p.units_per_hu)
         refill.append(
             {
                 "product": p.id,
@@ -275,7 +305,9 @@ def hub_site(sim: TowerSim) -> dict[str, Any]:
                 "units": units[p.id],
                 "daily_demand": round(demand, 1),
                 "cover_days": math.floor((cover or 0.0) * 100) / 100,  # never shown as 1.0
-                "order_pallets": math.ceil(missing / p.units_per_hu),
+                "order_pallets": order_pallets,
+                "unit_eur": pr[p.id],
+                "order_eur": round(order_pallets * p.units_per_hu * pr[p.id]),
             }
         )
     abc: list[dict[str, Any]] = []
@@ -287,6 +319,7 @@ def hub_site(sim: TowerSim) -> dict[str, Any]:
                 "products": len(group),
                 "pallets": sum(pallets[p.id] for p, _, _ in group),
                 "units": sum(units[p.id] for p, _, _ in group),
+                "eur": round(sum(units[p.id] * pr[p.id] for p, _, _ in group)),
                 "below_cover": sum(1 for r in refill if r["abc"] == cls),
             }
         )
@@ -308,6 +341,8 @@ def hub_site(sim: TowerSim) -> dict[str, Any]:
             "bin_fill_pct": round(fill, 1),
             "units": sum(units.values()),
             "kg": round(kg),
+            "eur": sum(g["eur"] for g in abc),
+            "refill_eur": sum(r["order_eur"] for r in refill),
             "products_in_stock": sum(1 for v in units.values() if v > 0),
         },
         "today": {
@@ -338,15 +373,18 @@ def depot_site(sim: TowerSim, depot: str) -> dict[str, Any]:
     towns = customer_nodes(hub.data.customers, network)
     lines_by_customer: dict[str, int] = defaultdict(int)
     orders_by_customer: dict[str, int] = defaultdict(int)
+    eur_by_customer: dict[str, float] = defaultdict(float)
     for st in received:
         lines_by_customer[st.order.customer_id] += len(st.order.lines)
         orders_by_customer[st.order.customer_id] += 1
+        eur_by_customer[st.order.customer_id] += _eur(sim, st.order)
     tomorrow: list[dict[str, Any]] = [
         {
             "customer": names[cid],
             "town": network.nodes[towns[cid]].name,
             "orders": orders_by_customer[cid],
             "pallets": max(1, math.ceil(n / LINES_PER_DELIVERY_PALLET)),
+            "eur": round(eur_by_customer[cid]),
         }
         for cid, n in sorted(lines_by_customer.items())
     ]
@@ -354,6 +392,7 @@ def depot_site(sim: TowerSim, depot: str) -> dict[str, Any]:
     visits = {v.stop.id: v for v in net.visits if v.stop.depot == depot}
     left_today = [s for s in stops if s.id not in visits]
     products = hub.products
+    pr = _price(sim)
     units: dict[str, int] = defaultdict(int)
     for st in received:
         for line in st.order.lines:
@@ -365,9 +404,12 @@ def depot_site(sim: TowerSim, depot: str) -> dict[str, Any]:
             "abc": products[pid].abc.value,
             "units": u,
             "kg": round(u * products[pid].unit_weight_kg),
+            "eur": round(u * pr[pid]),
         }
         for pid, u in sorted(units.items(), key=lambda kv: (-kv[1], kv[0]))[:8]
     ]
+    yesterday = _yesterday(sim)
+    left_eur = sum(_eur(sim, o) for s in left_today for o in yesterday.get(s.customer_id, []))
     pallets_tomorrow = sum(c["pallets"] for c in tomorrow)
     capacity = fleet.delivery_per_depot * fleet.delivery_capacity
     load_pct = 100.0 * pallets_tomorrow / capacity
@@ -385,6 +427,9 @@ def depot_site(sim: TowerSim, depot: str) -> dict[str, Any]:
             "orders": len(received),
             "units": sum(units.values()),
             "kg": round(sum(u * products[p].unit_weight_kg for p, u in units.items())),
+            "eur_from_hub": round(sum(u * pr[p] for p, u in units.items())),
+            "eur_left_today": round(left_eur),
+            "eur": round(sum(u * pr[p] for p, u in units.items()) + left_eur),
         },
         "today": {
             "stops_planned": len(stops),

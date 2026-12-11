@@ -253,6 +253,8 @@ def create_app(seed: int = DEMO_SEED, *, run_clock: bool = True) -> FastAPI:
                     "kind": end["kind"],
                     "pallets_now": now[sid]["stock"]["pallets"],
                     "pallets_end": end["stock"]["pallets"],
+                    "eur_now": now[sid]["stock"]["eur"],
+                    "eur_end": end["stock"]["eur"],
                     "state_now": now[sid]["state"],
                     "state_end": end["state"],
                 }

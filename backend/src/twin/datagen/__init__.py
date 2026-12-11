@@ -96,6 +96,20 @@ def make_products(seed: int, cfg: DemandConfig) -> tuple[Product, ...]:
     return tuple(out)
 
 
+def make_prices(seed: int, products: tuple[Product, ...]) -> dict[str, float]:
+    """List price per unit in EUR, from its own random stream so other data does not change.
+
+    Prices are log-normal around 18 EUR and rise mildly with unit weight, like
+    industrial spare parts: most are cheap, a few cost a few hundred euros.
+    """
+    rng = stream(seed, "prices")
+    out = {}
+    for p in products:
+        base = float(rng.lognormal(math.log(18.0), 0.9)) * p.unit_weight_kg**0.3
+        out[p.id] = round(min(900.0, max(0.4, base)), 2)
+    return out
+
+
 def make_customers(seed: int, cfg: DemandConfig) -> tuple[Customer, ...]:
     rng = stream(seed, "customers")
     out = []

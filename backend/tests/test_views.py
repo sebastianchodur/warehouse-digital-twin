@@ -105,3 +105,33 @@ def test_site_and_load_endpoints() -> None:
     assert c.get("/api/sites/PRAHA").status_code == 404
     assert c.get("/api/loads/LH-BB-1").json()["kind"] == "linehaul"
     assert c.get("/api/loads/NOPE").status_code == 404
+
+
+def test_prices_are_seeded_and_do_not_change_other_data() -> None:
+    from twin.datagen import make_prices, make_products
+
+    products = make_products(15, views.CFG)
+    assert make_prices(15, products) == make_prices(15, products)
+    assert make_prices(15, products) != make_prices(16, products)
+    assert all(0.4 <= v <= 900 for v in make_prices(15, products).values())
+
+
+def test_euro_values_match_units_times_price() -> None:
+    sim = views.end_of_day(SPEC)
+    pr = views.prices(15)
+    hub = views.site(sim, "ZA")
+    held = [hu for hu in sim.hub.bin_hu.values() if hu is not None and hu.qty > 0]
+    stock_eur = sum(hu.qty * pr[hu.product_id] for hu in held)
+    assert abs(hub["stock"]["eur"] - stock_eur) <= 3  # rounded per ABC class
+    for r in hub["refill"]:
+        units = r["order_pallets"] * sim.hub.products[r["product"]].units_per_hu
+        assert r["order_eur"] == round(units * r["unit_eur"])
+    run = views.load(sim, "OUT-1-BB-1")
+    assert run["totals"]["eur"] == sum(o["eur"] for o in run["orders"]) > 0
+    bb = views.site(sim, "BB")
+    customers = bb["customers_tomorrow"]
+    assert abs(bb["stock"]["eur_from_hub"] - sum(c["eur"] for c in customers)) <= len(customers)
+    start = build(SPEC)
+    start.run_until(0.0)
+    ke = views.site(start, "KE")["stock"]
+    assert ke["eur_from_hub"] == 0 and ke["eur"] == ke["eur_left_today"] > 0

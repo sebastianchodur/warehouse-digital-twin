@@ -15,11 +15,12 @@ type OrderRow = {
   short_units: number
   pallets: number
   kg: number
+  eur: number
   status: string
   rush: boolean
 }
 
-type Totals = { orders: number; lines: number; units: number; pallets: number; kg: number }
+type Totals = { orders: number; lines: number; units: number; pallets: number; kg: number; eur: number }
 
 type AppointmentLoad = {
   id: string
@@ -33,7 +34,8 @@ type AppointmentLoad = {
   orders_later?: number
   totals?: Totals
   pallets?: number
-  products?: { product: string; name: string; pallets: number; units: number }[]
+  eur?: number
+  products?: { product: string; name: string; pallets: number; units: number; eur: number }[]
 }
 
 type Stop = {
@@ -45,7 +47,7 @@ type Stop = {
   status: string
   arrived: string | null
   late_min: number | null
-  orders: { id: string; lines: number; units: number; kg: number }[]
+  orders: { id: string; lines: number; units: number; kg: number; eur: number }[]
 }
 
 type Load =
@@ -57,7 +59,7 @@ type Load =
       depot: string
       status: string
       stops: Stop[]
-      totals: { stops: number; delivered: number; orders: number; pallets: number }
+      totals: { stops: number; delivered: number; orders: number; pallets: number; eur: number }
     }
 
 type SiteView = {
@@ -67,7 +69,7 @@ type SiteView = {
   gauges: Gauge[]
   stock: Record<string, number>
   today: Record<string, number>
-  abc?: { abc: string; products: number; pallets: number; units: number; below_cover: number }[]
+  abc?: { abc: string; products: number; pallets: number; units: number; eur: number; below_cover: number }[]
   refill?: {
     product: string
     name: string
@@ -76,11 +78,13 @@ type SiteView = {
     daily_demand: number
     cover_days: number
     order_pallets: number
+    unit_eur: number
+    order_eur: number
   }[]
   fleet?: Record<string, number>
   linehauls?: { id: string; vehicle: string; orders: number; status: string }[]
-  customers_tomorrow?: { customer: string; town: string; orders: number; pallets: number }[]
-  top_products?: { product: string; name: string; abc: string; units: number; kg: number }[]
+  customers_tomorrow?: { customer: string; town: string; orders: number; pallets: number; eur: number }[]
+  top_products?: { product: string; name: string; abc: string; units: number; kg: number; eur: number }[]
 }
 
 type Site = { id: string; name: string; now: SiteView; end: SiteView }
@@ -91,6 +95,8 @@ export type SiteTile = {
   kind: 'hub' | 'depot'
   pallets_now: number
   pallets_end: number
+  eur_now: number
+  eur_end: number
   state_now: State
   state_end: State
 }
@@ -105,6 +111,10 @@ const SITE_NAME: Record<string, string> = {
   BRNO: 'Brno',
   OSTRAVA: 'Ostrava',
 }
+const eur = (v: number | undefined, digits = 0) =>
+  v === undefined
+    ? '–'
+    : `€${v.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })}`
 const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1)
 const unitFor = (g: Gauge) => (g.value === 1 && g.unit.endsWith('s') ? g.unit.slice(0, -1) : g.unit)
 const siteName = (id: string, fallback = id) => SITE_NAME[id] ?? fallback
@@ -124,6 +134,9 @@ export function SiteTiles({ version, onOpen }: { version?: number; onOpen: (d: D
           <span className="block font-semibold">{siteName(t.id, t.name)}</span>
           <span className="num block text-muted">
             {fmt(t.pallets_now, 0)} pallets now, {fmt(t.pallets_end, 0)} at day end
+          </span>
+          <span className="num block text-muted">
+            {eur(t.eur_now)} now, {eur(t.eur_end)} at day end
           </span>
           <span className={`block text-xs font-semibold ${STATE_CLASS[t.state_end]}`}>
             Day end: {STATE_TEXT[t.state_end]}
@@ -253,12 +266,12 @@ function Appointment({ a }: { a: AppointmentLoad }) {
     return (
       <Section title={`${a.id} from ${a.site}, ${a.carrier}`}>
         <p className="mb-2 text-muted">
-          {cap(a.status)}. {fmt(a.pallets, 0)} pallets for the hub racks.
+          {cap(a.status)}. {fmt(a.pallets, 0)} pallets for the hub racks, worth {eur(a.eur)}.
         </p>
         <Table
-          head={['Product', 'Pallets', 'Units']}
-          align="lrr"
-          rows={(a.products ?? []).map((p) => [`${p.product} ${p.name}`, p.pallets, fmt(p.units, 0)])}
+          head={['Product', 'Pallets', 'Units', 'Value']}
+          align="lrrr"
+          rows={(a.products ?? []).map((p) => [`${p.product} ${p.name}`, p.pallets, fmt(p.units, 0), eur(p.eur)])}
         />
       </Section>
     )
@@ -277,14 +290,15 @@ function Appointment({ a }: { a: AppointmentLoad }) {
             ['Units', fmt(t.units, 0)],
             ['Pallets', fmt(t.pallets, 0)],
             ['Weight', `${fmt(t.kg, 0)} kg`],
+            ['Value', eur(t.eur)],
           ]}
         />
       )}
       <div className="mt-3">
         {a.orders && a.orders.length > 0 ? (
           <Table
-            head={['Order', 'Customer', 'Received', 'Lines', 'Units', 'Pallets', 'kg', 'Status']}
-            align="lllrrrrl"
+            head={['Order', 'Customer', 'Received', 'Lines', 'Units', 'Pallets', 'kg', 'Value', 'Status']}
+            align="lllrrrrrl"
             rows={a.orders.map((o) => [
               <span key="id" className="font-semibold">
                 {o.id}
@@ -302,6 +316,7 @@ function Appointment({ a }: { a: AppointmentLoad }) {
               ),
               o.pallets,
               fmt(o.kg, 0),
+              eur(o.eur),
               o.status,
             ])}
           />
@@ -330,6 +345,7 @@ function Tour({ t }: { t: Extract<Load, { kind: 'delivery' }> }) {
           ['Delivered', fmt(t.totals.delivered, 0)],
           ['Orders', fmt(t.totals.orders, 0)],
           ['Pallets', fmt(t.totals.pallets, 0)],
+          ['Value', eur(t.totals.eur)],
         ]}
       />
       <div className="mt-3">
@@ -341,7 +357,7 @@ function Tour({ t }: { t: Extract<Load, { kind: 'delivery' }> }) {
             <div key="c">
               <span className="font-semibold">{s.customer}</span>, {s.town}
               <span className="block text-xs text-muted">
-                {s.orders.map((o) => `${o.id} (${o.lines} lines)`).join(', ')}
+                {s.orders.map((o) => `${o.id} (${o.lines} lines, ${eur(o.eur)})`).join(', ')}
               </span>
             </div>,
             s.window,
@@ -388,7 +404,7 @@ function SiteDetail({ id, version, onOpen }: { id: string; version?: number; onO
         {when === 'end'
           ? 'End of day is the live scenario simulated to the end of the shift, with every change approved so far. '
           : ''}
-        The data has no prices, so stock is counted in units, pallets and kilograms.
+        Values use the synthetic list prices of the data generator, one fixed price per product.
       </p>
     </>
   )
@@ -435,6 +451,7 @@ function HubBody({ v }: { v: SiteView }) {
             ['Bins in use', `${fmt(s.bin_fill_pct)} % of ${fmt(s.bins, 0)}`],
             ['Units', fmt(s.units, 0)],
             ['Weight', `${fmt(s.kg, 0)} kg`],
+            ['Stock value', eur(s.eur)],
             ['Products in stock', fmt(s.products_in_stock, 0)],
           ]}
         />
@@ -452,13 +469,14 @@ function HubBody({ v }: { v: SiteView }) {
       </Section>
       <Section title="By ABC class">
         <Table
-          head={['Class', 'Products', 'Pallets', 'Units', 'Under one day']}
-          align="lrrrr"
+          head={['Class', 'Products', 'Pallets', 'Units', 'Value', 'Under one day']}
+          align="lrrrrr"
           rows={(v.abc ?? []).map((g) => [
             g.abc,
             g.products,
             fmt(g.pallets, 0),
             fmt(g.units, 0),
+            eur(g.eur),
             <span key="b" className={g.below_cover ? 'text-alert' : ''}>
               {g.below_cover}
             </span>,
@@ -469,11 +487,12 @@ function HubBody({ v }: { v: SiteView }) {
         {v.refill && v.refill.length > 0 ? (
           <>
             <p className="mb-2 text-muted">
-              Pallets to order bring a product back to 3.5 days of demand, the level the hub is stocked for.
+              Pallets to order bring a product back to 3.5 days of demand, the level the hub is stocked for. The
+              whole refill order is worth <span className="font-semibold text-ink">{eur(s.refill_eur)}</span>.
             </p>
             <Table
-              head={['Product', 'Class', 'Units left', 'Demand per day', 'Days left', 'Pallets to order']}
-              align="llrrrr"
+              head={['Product', 'Class', 'Units left', 'Demand per day', 'Days left', 'Pallets to order', 'Unit price', 'Order value']}
+              align="llrrrrrr"
               rows={v.refill.map((r) => [
                 `${r.product} ${r.name}`,
                 r.abc,
@@ -485,6 +504,8 @@ function HubBody({ v }: { v: SiteView }) {
                 <span key="p" className="font-semibold">
                   {r.order_pallets}
                 </span>,
+                eur(r.unit_eur, 2),
+                eur(r.order_eur),
               ])}
             />
           </>
@@ -514,6 +535,8 @@ function DepotBody({ v, onOpen }: { v: SiteView; onOpen: (d: Detail) => void }) 
             ['Orders from the hub', fmt(s.orders, 0)],
             ['Units', fmt(s.units, 0)],
             ['Weight', `${fmt(s.kg, 0)} kg`],
+            ['Value on hand', eur(s.eur)],
+            ['Value from the hub', eur(s.eur_from_hub)],
           ]}
         />
       </Section>
@@ -557,9 +580,9 @@ function DepotBody({ v, onOpen }: { v: SiteView; onOpen: (d: Detail) => void }) 
       <Section title="Customers to deliver tomorrow">
         {v.customers_tomorrow && v.customers_tomorrow.length > 0 ? (
           <Table
-            head={['Customer', 'Town', 'Orders', 'Pallets']}
-            align="llrr"
-            rows={v.customers_tomorrow.map((c) => [c.customer, c.town, c.orders, c.pallets])}
+            head={['Customer', 'Town', 'Orders', 'Pallets', 'Value']}
+            align="llrrr"
+            rows={v.customers_tomorrow.map((c) => [c.customer, c.town, c.orders, c.pallets, eur(c.eur)])}
           />
         ) : (
           <p className="text-muted">Nothing from the hub has arrived yet.</p>
@@ -568,9 +591,9 @@ function DepotBody({ v, onOpen }: { v: SiteView; onOpen: (d: Detail) => void }) 
       {v.top_products && v.top_products.length > 0 && (
         <Section title="Most units waiting, by product">
           <Table
-            head={['Product', 'Class', 'Units', 'kg']}
-            align="llrr"
-            rows={v.top_products.map((p) => [`${p.product} ${p.name}`, p.abc, fmt(p.units, 0), fmt(p.kg, 0)])}
+            head={['Product', 'Class', 'Units', 'kg', 'Value']}
+            align="llrrr"
+            rows={v.top_products.map((p) => [`${p.product} ${p.name}`, p.abc, fmt(p.units, 0), fmt(p.kg, 0), eur(p.eur)])}
           />
         </Section>
       )}
