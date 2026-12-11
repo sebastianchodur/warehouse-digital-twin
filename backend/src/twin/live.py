@@ -93,10 +93,26 @@ class LiveTower:
             self.version += 1
             return outcomes
 
+    def known_at(self) -> float | None:
+        """The forecast horizon of knowledge: when the latest disruption so far was announced.
+
+        Disruptions announced after that are hidden from forecasts. None once every
+        disruption of the day is known. Pinned to announcement times rather than to `now`,
+        so a forecast stays the same scenario (and stays cached) while the clock runs.
+        """
+        times = [d.at_s for d in self.sim.hub.data.disruptions]
+        if all(t <= self.now for t in times):
+            return None
+        return max((t for t in times if t <= self.now), default=-1.0)
+
+    def forecast(self) -> ScenarioSpec:
+        """The live day as far as the dispatcher knows it now, played to the end."""
+        return self.spec.model_copy(update={"known_at": self.known_at()})
+
     def fork(self, *changes: Change) -> ScenarioSpec:
-        """The live day with extra changes from now on (not applied to the live day)."""
+        """The forecast with extra changes from now on (not applied to the live day)."""
         now = self.now
-        return self.spec.with_change(*(c.model_copy(update={"at_s": now}) for c in changes))
+        return self.forecast().with_change(*(c.model_copy(update={"at_s": now}) for c in changes))
 
     # ------------------------------------------------------------- read views
     def known_disruptions(self) -> list[dict[str, Any]]:

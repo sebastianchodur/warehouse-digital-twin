@@ -240,7 +240,7 @@ def create_app(seed: int = DEMO_SEED, *, run_clock: bool = True) -> FastAPI:
     def sites() -> list[dict[str, Any]]:
         """One tile per warehouse: the gauge state now and at the end of the day."""
         with state.live.lock:
-            spec, sim = state.live.spec, state.live.sim
+            spec, sim = state.live.forecast(), state.live.sim
             now = {sid: views.site(sim, sid) for sid, _ in views.site_ids()}
         end_sim = views.end_of_day(spec)
         out = []
@@ -267,7 +267,7 @@ def create_app(seed: int = DEMO_SEED, *, run_clock: bool = True) -> FastAPI:
         if sid not in dict(views.site_ids()):
             raise HTTPException(404, f"unknown site {sid}")
         with state.live.lock:
-            spec = state.live.spec
+            spec = state.live.forecast()
             now = views.site(state.live.sim, sid)
         end = views.site(views.end_of_day(spec), sid)
         return {"id": sid, "name": dict(views.site_ids())[sid], "now": now, "end": end}

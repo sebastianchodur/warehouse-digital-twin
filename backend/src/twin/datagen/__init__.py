@@ -30,6 +30,7 @@ from twin.domain import (
     TruckAppointment,
 )
 from twin.layout import Layout
+from twin.load import pallets
 from twin.rng import stream
 
 HOUR = 3600.0
@@ -55,6 +56,7 @@ class DemandConfig:
     stock_cover_days: float = 3.5
     max_bin_fill: float = 0.75
     inbound_trucks: int = 8
+    linehaul_pallets: float = 33.0  # must match fleet.linehaul.capacity_pallets in network.yaml
     # Relative order intake per hour from 06:00 to 20:00. Orders after a site's last
     # cut-off ship tomorrow and are not part of this day.
     hourly_profile: tuple[float, ...] = field(default=(3, 5, 8, 10, 10, 7, 6, 8, 9, 8, 6, 4, 3, 2))
@@ -210,18 +212,28 @@ def make_inbound(
 
 
 def _assign_truck(
-    release: float, site: str, outbound: list[TruckAppointment], lead_s: float
+    release: float,
+    site: str,
+    outbound: list[TruckAppointment],
+    lead_s: float,
+    room: dict[str, float] | None = None,
+    need: float = 0.0,
 ) -> TruckAppointment | None:
-    """First truck to the site whose cut-off (departure minus lead time) is after the release.
+    """First truck to the site whose cut-off (departure minus lead time) is after the release
+    and that still has `need` pallet places free in `room`.
 
-    None means the order missed today's last cut-off and ships tomorrow.
+    None means the order missed today's last cut-off, or every truck is full, and it ships
+    tomorrow.
     """
     options = sorted(
         (a for a in outbound if a.site_id == site), key=lambda a: a.planned_departure_s or 0
     )
     for a in options:
-        if a.planned_departure_s is not None and a.planned_departure_s - lead_s >= release:
-            return a
+        if a.planned_departure_s is None or a.planned_departure_s - lead_s < release:
+            continue
+        if room is not None and room[a.id] < need:
+            continue
+        return a
     return None
 
 
@@ -241,6 +253,8 @@ def make_orders(
     n_orders = int(rng.poisson(cfg.orders_per_day))
     hours = rng.choice(len(prof), size=n_orders, p=prof / prof.sum())
     releases = np.sort(hours * HOUR + rng.uniform(0, HOUR, n_orders))
+    by_id = {p.id: p for p in products}
+    room = {a.id: cfg.linehaul_pallets for a in outbound}
     out = []
     for n, release in enumerate(releases):
         cust = customers[int(rng.integers(0, len(customers)))]
@@ -270,9 +284,13 @@ def make_orders(
                     id=f"{oid}-{k + 1}", product_id=p.id, qty=min(qty, p.units_per_hu)
                 )
             )
-        truck = _assign_truck(float(release), cust.site_id, outbound, lead_s=CUTOFF_LEAD_S)
+        need = pallets(lines, by_id)
+        truck = _assign_truck(
+            float(release), cust.site_id, outbound, CUTOFF_LEAD_S, room=room, need=need
+        )
         if truck is None:
             continue
+        room[truck.id] -= need
         out.append(
             OutboundOrder(
                 id=oid,

@@ -15,12 +15,12 @@ from twin.datagen import (
     make_outbound_appointments,
     make_products,
 )
-from twin.domain import Customer, DeliveryStop, OutboundOrder
+from twin.domain import Customer, DeliveryStop, OutboundOrder, OutboundOrderLine, Product
+from twin.load import pallets as pallet_places
 from twin.network import Network
 from twin.rng import stream
 
 HOUR = 3600.0
-LINES_PER_DELIVERY_PALLET = 8
 # Delivery windows, seconds from 06:00: 07:30-11:00, 08:00-12:00, 10:00-14:00, 07:00-16:00.
 WINDOWS = (
     (1.5 * HOUR, 5 * HOUR),
@@ -28,6 +28,11 @@ WINDOWS = (
     (4 * HOUR, 8 * HOUR),
     (1 * HOUR, 10 * HOUR),
 )
+
+
+def customer_pallets(lines: list[OutboundOrderLine], products: dict[str, Product]) -> int:
+    """Pallets for one customer delivery: the customer's goods on whole pallets."""
+    return max(1, math.ceil(pallet_places(lines, products) - 1e-9))
 
 
 def customer_nodes(customers: tuple[Customer, ...], network: Network) -> dict[str, str]:
@@ -63,14 +68,15 @@ def make_deliveries(
 ) -> list[DeliveryStop]:
     cfg = cfg or DemandConfig()
     customers = make_customers(seed, cfg)
+    products = {p.id: p for p in make_products(seed, cfg)}
     orders = previous_day_orders(seed, day, cfg)
     nodes = customer_nodes(customers, network)
     windows = customer_windows(seed, customers)
     site = {c.id: c.site_id for c in customers}
-    lines: dict[str, int] = defaultdict(int)
+    lines: dict[str, list[OutboundOrderLine]] = defaultdict(list)
     booked: dict[str, float] = {}
     for o in orders:
-        lines[o.customer_id] += len(o.lines)
+        lines[o.customer_id].extend(o.lines)
         booked[o.customer_id] = min(booked.get(o.customer_id, math.inf), o.release_s)
     stops = []
     for cid in sorted(lines):
@@ -81,7 +87,7 @@ def make_deliveries(
                 customer_id=cid,
                 node_id=nodes[cid],
                 depot=site[cid],
-                pallets=max(1, math.ceil(lines[cid] / LINES_PER_DELIVERY_PALLET)),
+                pallets=customer_pallets(lines[cid], products),
                 window_start_s=start,
                 window_end_s=end,
                 booked_s=booked[cid],

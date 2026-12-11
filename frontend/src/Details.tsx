@@ -32,6 +32,7 @@ type AppointmentLoad = {
   planned_departure?: string | null
   orders?: OrderRow[]
   orders_later?: number
+  capacity_pallets?: number
   totals?: Totals
   pallets?: number
   eur?: number
@@ -288,7 +289,7 @@ function Appointment({ a }: { a: AppointmentLoad }) {
             ['Orders', fmt(t.orders, 0)],
             ['Order lines', fmt(t.lines, 0)],
             ['Units', fmt(t.units, 0)],
-            ['Pallets', fmt(t.pallets, 0)],
+            ['Pallet places', a.capacity_pallets ? `${fmt(t.pallets, 0)} of ${a.capacity_pallets}` : fmt(t.pallets, 0)],
             ['Weight', `${fmt(t.kg, 0)} kg`],
             ['Value', eur(t.eur)],
           ]}
@@ -314,7 +315,7 @@ function Appointment({ a }: { a: AppointmentLoad }) {
               ) : (
                 o.units
               ),
-              o.pallets,
+              o.pallets < 0.1 ? '<0.1' : fmt(o.pallets, 1),
               fmt(o.kg, 0),
               eur(o.eur),
               o.status,
@@ -323,6 +324,9 @@ function Appointment({ a }: { a: AppointmentLoad }) {
         ) : (
           <p className="text-muted">No orders for this truck received yet.</p>
         )}
+        <p className="mt-2 text-muted">
+          Pallet places count the goods' volume and weight. Small orders share mixed pallets, so one order can take less than a pallet.
+        </p>
         {(a.orders_later ?? 0) > 0 && (
           <p className="mt-2 text-muted">
             {a.orders_later} more orders for this truck come in later today. They are listed once received.

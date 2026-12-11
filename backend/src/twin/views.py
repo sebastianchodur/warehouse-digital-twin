@@ -20,13 +20,10 @@ from functools import cache
 from typing import Any
 
 from twin.datagen import DemandConfig, make_prices, make_products, mean_qty
-from twin.datagen.deliveries import (
-    LINES_PER_DELIVERY_PALLET,
-    customer_nodes,
-    previous_day_orders,
-)
-from twin.domain import Direction, OutboundOrder
+from twin.datagen.deliveries import customer_nodes, customer_pallets, previous_day_orders
+from twin.domain import Direction, OutboundOrder, OutboundOrderLine
 from twin.live import clock
+from twin.load import pallets as pallet_places
 from twin.scenarios import ScenarioSpec, build, static
 from twin.sim.hub import HubSim, OrderState, TruckState
 from twin.sim.network import LinehaulRun
@@ -88,8 +85,9 @@ def _kg(sim: TowerSim, o: OutboundOrder) -> float:
     return sum(line.qty * products[line.product_id].unit_weight_kg for line in o.lines)
 
 
-def _hub_pallets(sim: TowerSim, o: OutboundOrder) -> int:
-    return max(1, math.ceil(len(o.lines) / sim.hub.t.lines_per_pallet))
+def _space(sim: TowerSim, o: OutboundOrder) -> float:
+    """Pallet places the order takes on the truck; small orders share mixed pallets."""
+    return pallet_places(o.lines, sim.hub.products)
 
 
 def _order_status(st: OrderState, run: LinehaulRun | None) -> str:
@@ -116,7 +114,7 @@ def _order_row(sim: TowerSim, st: OrderState, run: LinehaulRun | None) -> dict[s
         "lines": len(st.order.lines),
         "units": _units(st.order) - st.short_units,
         "short_units": st.short_units,
-        "pallets": _hub_pallets(sim, st.order),
+        "pallets": round(_space(sim, st.order), 1),
         "kg": round(_kg(sim, st.order)),
         "eur": round(_eur(sim, st.order)),
         "status": _order_status(st, run),
@@ -176,8 +174,11 @@ def appointment_load(sim: TowerSim, appt_id: str) -> dict[str, Any]:
     rows = [_order_row(sim, st, run) for st in sorted(known, key=lambda s: s.order.release_s)]
     if run is not None and run.arrived_depot_s is not None:
         head["status"] = f"arrived in {t.appt.site_id} {clock(run.arrived_depot_s)}"
+    capacity = static()[1].fleet.linehaul_capacity
+    space = sum(_space(sim, st.order) for st in known)
     return head | {
         "vehicle": run.vehicle if run else None,
+        "capacity_pallets": capacity,
         "planned_departure": clock(t.appt.planned_departure_s),
         "orders": rows,
         "orders_later": len(t.orders) - len(known),
@@ -185,7 +186,7 @@ def appointment_load(sim: TowerSim, appt_id: str) -> dict[str, Any]:
             "orders": len(rows),
             "lines": sum(r["lines"] for r in rows),
             "units": sum(r["units"] for r in rows),
-            "pallets": sum(r["pallets"] for r in rows),
+            "pallets": math.ceil(space - 1e-9),
             "kg": sum(r["kg"] for r in rows),
             "eur": sum(r["eur"] for r in rows),
         },
@@ -371,11 +372,11 @@ def depot_site(sim: TowerSim, depot: str) -> dict[str, Any]:
     received = [st for r in arrived for st in hub.trucks[r.appt.id].orders]
     names = {c.id: c.name for c in hub.data.customers}
     towns = customer_nodes(hub.data.customers, network)
-    lines_by_customer: dict[str, int] = defaultdict(int)
+    lines_by_customer: dict[str, list[OutboundOrderLine]] = defaultdict(list)
     orders_by_customer: dict[str, int] = defaultdict(int)
     eur_by_customer: dict[str, float] = defaultdict(float)
     for st in received:
-        lines_by_customer[st.order.customer_id] += len(st.order.lines)
+        lines_by_customer[st.order.customer_id].extend(st.order.lines)
         orders_by_customer[st.order.customer_id] += 1
         eur_by_customer[st.order.customer_id] += _eur(sim, st.order)
     tomorrow: list[dict[str, Any]] = [
@@ -383,7 +384,7 @@ def depot_site(sim: TowerSim, depot: str) -> dict[str, Any]:
             "customer": names[cid],
             "town": network.nodes[towns[cid]].name,
             "orders": orders_by_customer[cid],
-            "pallets": max(1, math.ceil(n / LINES_PER_DELIVERY_PALLET)),
+            "pallets": customer_pallets(n, hub.products),
             "eur": round(eur_by_customer[cid]),
         }
         for cid, n in sorted(lines_by_customer.items())

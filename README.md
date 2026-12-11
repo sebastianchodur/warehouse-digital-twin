@@ -72,10 +72,10 @@ Measured in simulation on a held-out day, 10 seeds, no disruptions. Travel is me
 | Route solver (OR-Tools) per order | 89.8 m | -8.4 % | -6.6 % | -10.9 % | 59.5 % | 100.0 % |
 | Order batching, S-shape route | 54.1 m | -44.8 % | -43.5 % | -48.1 % | 46.0 % | 100.0 % |
 | Order batching + route solver | 47.2 m | -51.8 % | -50.3 % | -53.6 % | 43.5 % | 100.0 % |
-| Slotting, at most 300 moves | 65.5 m | -33.1 % | -29.3 % | -35.2 % | 49.7 % | 100.0 % |
-| Slotting with affinity, at most 300 moves | 67.5 m | -31.1 % | -27.6 % | -32.9 % | 50.5 % | 100.0 % |
-| Slotting without a move limit | 55.9 m | -43.0 % | -41.3 % | -44.8 % | 45.9 % | 100.0 % |
-| Slotting (300 moves) + batching + route solver | 37.9 m | -61.3 % | -60.2 % | -62.5 % | 39.2 % | 100.0 % |
+| Slotting, at most 300 moves | 65.5 m | -33.2 % | -29.3 % | -35.2 % | 49.6 % | 100.0 % |
+| Slotting with affinity, at most 300 moves | 67.5 m | -31.2 % | -27.6 % | -32.9 % | 50.5 % | 100.0 % |
+| Slotting without a move limit | 55.8 m | -43.0 % | -41.3 % | -44.8 % | 45.9 % | 100.0 % |
+| Slotting (300 moves) + batching + route solver | 38.0 m | -61.3 % | -60.2 % | -62.5 % | 39.2 % | 100.0 % |
 <!-- bench:end -->
 
 What the table shows, and what it does not:
@@ -97,15 +97,13 @@ Reproduce: `cd backend && uv run python ../benchmarks/run_all.py` (about 80 s on
 - Depot trucks deliver yesterday's orders to customers within their time windows. The OR-Tools solver plans the tours with truck capacities and soft time windows.
 
 <!-- tours:start -->
-Delivery tours of all five depots for one day, driven in the simulation with random travel variation, 10 seeds. About 60 customer stops and 258 pallets a day; 4 trucks of 18 pallets per depot.
+Delivery tours of all five depots for one day, driven in the simulation with random travel variation, 10 seeds. About 60 customer stops and 181 pallets a day; 4 trucks of 18 pallets per depot.
 
 | Method | Kilometres a day | Change vs booking order (range) | Trucks used | On-time stops | Late minutes |
 |---|---:|---:|---:|---:|---:|
-| Booking order, trucks filled one after another | 4,228 | - | 17.8 | 81.1 % | 1132 |
-| Nearest neighbour | 3,027 | -28.3 % (-33.9 to -22.5) | 17.3 | 89.3 % | 430 |
-| OR-Tools routing with time windows | 2,681 | -36.5 % (-42.9 to -32.8) | 17.2 | 98.8 % | 7 |
-
-Stops that did not fit on any truck over all 10 days (Booking order: 1). Those stops are not driven, so their kilometres and lateness are missing from that row.
+| Booking order, trucks filled one after another | 3,978 | - | 12.6 | 70.3 % | 2537 |
+| Nearest neighbour | 2,705 | -31.8 % (-36.6 to -20.8) | 12.3 | 79.2 % | 1326 |
+| OR-Tools routing with time windows | 2,396 | -39.6 % (-44.5 to -35.3) | 12.9 | 97.5 % | 12 |
 <!-- tours:end -->
 
 `uv run twin tower --seed 4` simulates one day of hub and network together (about 100 ms).
@@ -114,6 +112,8 @@ Stops that did not fit on any truck over all 10 days (Booking order: 1). Those s
 
 - A scenario is the day's seed plus a list of changes with the time they take effect. Disruptions: a late truck, a slower road, a forklift breakdown. Dispatcher actions: book a spare truck for a late run, assign dock doors with CP-SAT, change the picking policy, add a forklift, re-plan delivery tours.
 - A fork at time t is the day replayed to t with one more change. A day takes about 0.1 s, so replay is cheaper and safer than copying the state of running SimPy processes. A test checks that stopping at t and continuing gives exactly the same day as running straight, and that a change at t leaves everything before t untouched.
+- Forecasts and what-ifs use only what the dispatcher knows at that moment. A late truck nobody has announced is expected on plan, and a breakdown that has not happened is not in the forecast. The live day itself still holds them, so they arrive as a surprise, as they would. Tests check that the forecast replayed to now matches the live day exactly, and that at 11:30 it does not yet contain the 11:57 breakdown.
+- A linehaul truck takes at most 33 pallet places. An order that would not fit goes to the next truck to the same depot, or ships tomorrow. Loads count the goods' volume and weight on mixed pallets, so small orders share a pallet; the fullest truck over 10 seeds fills about 30 of 33 places.
 - Scenarios run in a process pool and `compare` returns differences already computed, so the agent later only reads them.
 - Example, seed 15: the truck to Banska Bystrica due at the hub at 12:00 (departure 13:00) will be 2.8 hours late. Doing nothing makes its 42 orders late. A spare truck booked at 11:30 that arrives an hour later gets all 42 out on time; dock re-sequencing and a different picking policy do not help this problem. A test checks this.
 
@@ -163,8 +163,8 @@ Not run yet: the paid run needs an API key. `uv run twin eval run` records the t
 
 ## Known limits
 
-- The linehaul capacity in the config (33 pallets) is not enforced by the simulation, and an outbound load counts at least one pallet per order. Pallet counts on a truck are therefore an upper bound; the evening Bratislava run shows 113.
-- Scenarios and the end-of-day view replay the whole generated day, so a forecast made at 11:30 already includes the forklift breakdown at 11:57 that the dispatcher does not know about yet. An honest forecast would replace unannounced disruptions with the plan.
+- Orders not received yet stay in forecasts as the order forecast. A real system would use a demand forecast instead of the generated orders, so the forecast can still look a little too certain about the rest of the day's volume.
+- Truck loads are counted from the goods' volume and weight on mixed pallets (80 % fill, 1,000 kg per pallet). There is no 3D loading plan, so a load near the 33-pallet limit may not fit in practice.
 - Depots are modelled as cross-docks without their own stock. Prices are synthetic.
 
 ## Running it for development
@@ -176,7 +176,7 @@ docker compose up -d db
 cd backend
 uv sync
 uv run alembic upgrade head
-uv run pytest                                   # 93 tests, about 25 s
+uv run pytest                                   # 102 tests, about 25 s
 uv run uvicorn twin.api:app --port 8000         # API
 cd ../frontend && npm ci && npm run dev         # UI on http://localhost:5173
 ```

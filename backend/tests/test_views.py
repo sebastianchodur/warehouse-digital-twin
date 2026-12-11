@@ -5,7 +5,7 @@ from fastapi.testclient import TestClient
 from twin import views
 from twin.api import create_app
 from twin.domain import Direction
-from twin.scenarios import ScenarioSpec, build
+from twin.scenarios import ScenarioSpec, build, static
 
 SPEC = ScenarioSpec(seed=15)
 
@@ -135,3 +135,46 @@ def test_euro_values_match_units_times_price() -> None:
     start.run_until(0.0)
     ke = views.site(start, "KE")["stock"]
     assert ke["eur_from_hub"] == 0 and ke["eur"] == ke["eur_left_today"] > 0
+
+
+def test_generator_capacity_matches_network_config():
+    from twin.datagen import DemandConfig
+
+    assert DemandConfig().linehaul_pallets == static()[1].fleet.linehaul_capacity
+
+
+def test_no_linehaul_is_loaded_over_capacity():
+    from twin.datagen import make_dataset
+    from twin.load import pallets
+
+    layout, network = static()
+    for seed in range(1, 11):
+        d = make_dataset(seed, layout)
+        products = {p.id: p for p in d.products}
+        space: dict[str, float] = {}
+        for o in d.orders:
+            space[o.appointment_id] = space.get(o.appointment_id, 0.0) + pallets(o.lines, products)
+        assert max(space.values()) <= network.fleet.linehaul_capacity
+
+
+def test_truck_room_turns_orders_away_when_full():
+    from twin.datagen import _assign_truck
+    from twin.domain import TruckAppointment
+
+    trucks = [
+        TruckAppointment(
+            id=f"T{i}",
+            carrier="c",
+            direction=Direction.OUTBOUND,
+            site_id="BB",
+            planned_arrival_s=t - 3600,
+            arrival_s=t - 3600,
+            planned_departure_s=t,
+        )
+        for i, t in enumerate((40_000.0, 60_000.0))
+    ]
+    room = {"T0": 0.5, "T1": 33.0}
+    first = _assign_truck(0.0, "BB", trucks, 0.0, room, 1.0)
+    assert first is not None and first.id == "T1"  # the earlier truck is full
+    room["T1"] = 0.2
+    assert _assign_truck(0.0, "BB", trucks, 0.0, room, 1.0) is None  # ships tomorrow

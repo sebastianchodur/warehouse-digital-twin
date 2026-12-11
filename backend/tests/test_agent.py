@@ -118,7 +118,11 @@ def test_approval_then_apply_changes_the_live_day(ctx: ToolContext) -> None:
     applied, err = call_tool(ctx, "apply_action", {"action_id": aid})
     assert not err and applied["status"] == "applied"
     assert [c.kind.value for c in ctx.live.spec.changes] == ["spare_truck"]
-    assert ctx.live.spec.id == sid  # the live day is now exactly the approved scenario
+    # The live day now has exactly the approved scenario's changes. The scenario was a
+    # forecast without the disruptions nobody knew about yet; the live day still has them.
+    approved = ctx.scenarios[sid].spec
+    assert ctx.live.spec == approved.model_copy(update={"known_at": None})
+    assert ctx.live.forecast().id == sid
 
 
 def test_invented_number_triggers_one_repair(ctx: ToolContext) -> None:

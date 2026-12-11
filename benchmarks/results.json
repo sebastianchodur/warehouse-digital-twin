@@ -53,44 +53,44 @@
   {
    "policy": "slot300",
    "label": "Slotting, at most 300 moves",
-   "m_per_line": 65.52142447426584,
-   "reduction_mean": 33.137433403329986,
+   "m_per_line": 65.46975120693911,
+   "reduction_mean": 33.19212459562732,
    "reduction_min": 29.332171094210125,
    "reduction_max": 35.23095802060418,
-   "picker_util": 49.66556801263554,
+   "picker_util": 49.63284553935087,
    "on_time": 100.0,
    "moves": 299.9
   },
   {
    "policy": "slot300_aff",
    "label": "Slotting with affinity, at most 300 moves",
-   "m_per_line": 67.54860207324879,
-   "reduction_mean": 31.056482231865537,
+   "m_per_line": 67.45156246928838,
+   "reduction_mean": 31.15918933585216,
    "reduction_min": 27.626108677239824,
    "reduction_max": 32.899542482376575,
-   "picker_util": 50.53502428146279,
+   "picker_util": 50.491926318609735,
    "on_time": 100.0,
    "moves": 300
   },
   {
    "policy": "slot_all",
    "label": "Slotting without a move limit",
-   "m_per_line": 55.863918405449645,
-   "reduction_mean": 42.99185309283427,
+   "m_per_line": 55.84648276188527,
+   "reduction_mean": 43.010307047545076,
    "reduction_min": 41.28368232633537,
    "reduction_max": 44.81190655894049,
-   "picker_util": 45.9212034557844,
+   "picker_util": 45.92290581893234,
    "on_time": 100.0,
-   "moves": 816.8
+   "moves": 817.1
   },
   {
    "policy": "all300",
    "label": "Slotting (300 moves) + batching + route solver",
-   "m_per_line": 37.938354490813666,
-   "reduction_mean": 61.29128259710491,
+   "m_per_line": 37.95848320368496,
+   "reduction_mean": 61.26997828709523,
    "reduction_min": 60.16973563717496,
    "reduction_max": 62.47538597642749,
-   "picker_util": 39.15795124684672,
+   "picker_util": 39.174508158411435,
    "on_time": 100.0,
    "moves": 0
   }
@@ -105,19 +105,19 @@
      "moves": 300,
      "move_travel_km": 33.998,
      "expected_reduction_pct": 40.25855224203245,
-     "solve_s": 12.28337758302223
+     "solve_s": 12.10273333400255
     },
     "slot300_aff": {
      "moves": 300,
      "move_travel_km": 33.6802,
      "expected_reduction_pct": 37.97878126102603,
-     "solve_s": 12.294510875013657
+     "solve_s": 12.063484333979432
     },
     "slot_all": {
      "moves": 823,
      "move_travel_km": 75.51939999999999,
      "expected_reduction_pct": 47.97064618356535,
-     "solve_s": 0.8909056669799611
+     "solve_s": 0.8991866660071537
     }
    },
    "baseline": {
@@ -125,56 +125,56 @@
     "picker_travel_km": 174.75039999999998,
     "picker_util_pct": 60.370321957966475,
     "on_time_pct": 100.0,
-    "sim_s": 0.04438670905074105
+    "sim_s": 0.04022208304377273
    },
    "route": {
     "avg_pick_travel_m": 94.40745920745928,
     "picker_travel_km": 162.00320000000013,
     "picker_util_pct": 57.86825276133634,
     "on_time_pct": 100.0,
-    "sim_s": 0.2646700420300476
+    "sim_s": 0.22081120900111273
    },
    "batch": {
     "avg_pick_travel_m": 57.51720116618074,
     "picker_travel_km": 98.64199999999997,
     "picker_util_pct": 44.86389423942907,
     "on_time_pct": 100.0,
-    "sim_s": 0.06264662503963336
+    "sim_s": 0.06204179103951901
    },
    "batch_route": {
     "avg_pick_travel_m": 50.5676967930029,
     "picker_travel_km": 86.72359999999998,
     "picker_util_pct": 42.44838425499993,
     "on_time_pct": 100.0,
-    "sim_s": 0.22856087499530986
+    "sim_s": 0.20290229097008705
    },
    "slot300": {
     "avg_pick_travel_m": 68.77109557109557,
     "picker_travel_km": 118.01120000000002,
     "picker_util_pct": 47.89191047064096,
     "on_time_pct": 100.0,
-    "sim_s": 0.039447209041099995
+    "sim_s": 0.03982920903945342
    },
    "slot300_aff": {
     "avg_pick_travel_m": 69.01736596736609,
     "picker_travel_km": 118.43380000000022,
     "picker_util_pct": 48.185211262244685,
     "on_time_pct": 100.0,
-    "sim_s": 0.040360874962061644
+    "sim_s": 0.03779216704424471
    },
    "slot_all": {
     "avg_pick_travel_m": 59.79428904428883,
     "picker_travel_km": 102.60699999999963,
     "picker_util_pct": 44.612193617664204,
     "on_time_pct": 100.0,
-    "sim_s": 0.04034270899137482
+    "sim_s": 0.03868079197127372
    },
    "all300": {
     "avg_pick_travel_m": 40.16034985422738,
     "picker_travel_km": 68.87499999999996,
     "picker_util_pct": 37.667015079478084,
     "on_time_pct": 100.0,
-    "sim_s": 0.23052870901301503
+    "sim_s": 0.18428008304908872
    }
   },
   {
@@ -186,19 +186,19 @@
      "moves": 300,
      "move_travel_km": 33.531,
      "expected_reduction_pct": 39.403802492746124,
-     "solve_s": 11.82938650000142
+     "solve_s": 11.767122375022154
     },
     "slot300_aff": {
      "moves": 300,
      "move_travel_km": 33.8558,
      "expected_reduction_pct": 36.89556453540358,
-     "solve_s": 11.279846416029613
+     "solve_s": 11.213187166024
     },
     "slot_all": {
      "moves": 819,
      "move_travel_km": 75.706,
      "expected_reduction_pct": 47.52752168404597,
-     "solve_s": 0.9180932499584742
+     "solve_s": 0.8355858749710023
     }
    },
    "baseline": {
@@ -206,56 +206,56 @@
     "picker_travel_km": 179.60179999999997,
     "picker_util_pct": 62.86260221604424,
     "on_time_pct": 100.0,
-    "sim_s": 0.04346137499669567
+    "sim_s": 0.041432625032030046
    },
    "route": {
     "avg_pick_travel_m": 87.52158119658091,
     "picker_travel_km": 163.84039999999948,
     "picker_util_pct": 59.817373696941026,
     "on_time_pct": 100.0,
-    "sim_s": 0.27462433301843703
+    "sim_s": 0.2443982909899205
    },
    "batch": {
     "avg_pick_travel_m": 54.16111111111114,
     "picker_travel_km": 101.38960000000004,
     "picker_util_pct": 47.02659915302531,
     "on_time_pct": 100.0,
-    "sim_s": 0.06236329197417945
+    "sim_s": 0.07224691601004452
    },
    "batch_route": {
     "avg_pick_travel_m": 47.2669871794872,
     "picker_travel_km": 88.48380000000004,
     "picker_util_pct": 44.35231923490288,
     "on_time_pct": 100.0,
-    "sim_s": 0.2555030829971656
+    "sim_s": 0.24631399998907
    },
    "slot300": {
     "avg_pick_travel_m": 62.46549145299118,
     "picker_travel_km": 116.93539999999949,
     "picker_util_pct": 50.014944073028474,
     "on_time_pct": 100.0,
-    "sim_s": 0.045303542050533
+    "sim_s": 0.04927341698203236
    },
    "slot300_aff": {
     "avg_pick_travel_m": 65.41175213675214,
     "picker_travel_km": 122.4508,
     "picker_util_pct": 51.18183927707192,
     "on_time_pct": 100.0,
-    "sim_s": 0.04335979203460738
+    "sim_s": 0.04142741597024724
    },
    "slot_all": {
     "avg_pick_travel_m": 54.22649572649562,
     "picker_travel_km": 101.5119999999998,
     "picker_util_pct": 46.810176552929946,
     "on_time_pct": 100.0,
-    "sim_s": 0.04369183303788304
+    "sim_s": 0.05667208303930238
    },
    "all300": {
     "avg_pick_travel_m": 36.23493589743593,
     "picker_travel_km": 67.83180000000006,
     "picker_util_pct": 39.76658570080788,
     "on_time_pct": 100.0,
-    "sim_s": 0.2372766670305282
+    "sim_s": 0.22765183303272352
    }
   },
   {
@@ -267,19 +267,19 @@
      "moves": 300,
      "move_travel_km": 33.415,
      "expected_reduction_pct": 39.57130939447725,
-     "solve_s": 12.46716566599207
+     "solve_s": 12.377083542000037
     },
     "slot300_aff": {
      "moves": 300,
      "move_travel_km": 34.4996,
      "expected_reduction_pct": 37.387367506355275,
-     "solve_s": 11.720693208975717
+     "solve_s": 11.524810333037749
     },
     "slot_all": {
      "moves": 823,
      "move_travel_km": 75.59159999999999,
      "expected_reduction_pct": 47.38684660886081,
-     "solve_s": 0.885929916985333
+     "solve_s": 0.9173374169622548
     }
    },
    "baseline": {
@@ -287,56 +287,56 @@
     "picker_travel_km": 162.96639999999988,
     "picker_util_pct": 56.40902478127313,
     "on_time_pct": 100.0,
-    "sim_s": 0.03859699994791299
+    "sim_s": 0.03521154203917831
    },
    "route": {
     "avg_pick_travel_m": 89.9456985967054,
     "picker_travel_km": 147.42100000000013,
     "picker_util_pct": 53.23882182641261,
     "on_time_pct": 100.0,
-    "sim_s": 0.21284833399113268
+    "sim_s": 0.19186304201139137
    },
    "batch": {
     "avg_pick_travel_m": 55.82025625381338,
     "picker_travel_km": 91.48940000000015,
     "picker_util_pct": 41.96404799591283,
     "on_time_pct": 100.0,
-    "sim_s": 0.054273625020869076
+    "sim_s": 0.05134216701844707
    },
    "batch_route": {
     "avg_pick_travel_m": 48.53239780353883,
     "picker_travel_km": 79.54460000000013,
     "picker_util_pct": 39.577392491000104,
     "on_time_pct": 100.0,
-    "sim_s": 0.221422916976735
+    "sim_s": 0.1924257500213571
    },
    "slot300": {
     "avg_pick_travel_m": 65.61281269066514,
     "picker_travel_km": 107.53940000000016,
     "picker_util_pct": 43.994752244783854,
     "on_time_pct": 100.0,
-    "sim_s": 0.03864016704028472
+    "sim_s": 0.035842833982314914
    },
    "slot300_aff": {
     "avg_pick_travel_m": 66.71824283099461,
     "picker_travel_km": 109.35120000000016,
     "picker_util_pct": 44.67296602434649,
     "on_time_pct": 100.0,
-    "sim_s": 0.03855825000209734
+    "sim_s": 0.042283917020540684
    },
    "slot_all": {
     "avg_pick_travel_m": 56.24490543014028,
     "picker_travel_km": 92.18539999999992,
     "picker_util_pct": 41.10704965480857,
     "on_time_pct": 100.0,
-    "sim_s": 0.03798645903589204
+    "sim_s": 0.03865399997448549
    },
    "all300": {
     "avg_pick_travel_m": 38.94813910921301,
     "picker_travel_km": 63.836000000000126,
     "picker_util_pct": 35.15666338206758,
     "on_time_pct": 100.0,
-    "sim_s": 0.2094573749927804
+    "sim_s": 0.1974599160021171
    }
   },
   {
@@ -348,19 +348,19 @@
      "moves": 300,
      "move_travel_km": 33.416599999999995,
      "expected_reduction_pct": 39.83874554175055,
-     "solve_s": 12.81016345898388
+     "solve_s": 12.77483895898331
     },
     "slot300_aff": {
      "moves": 300,
      "move_travel_km": 33.529799999999994,
      "expected_reduction_pct": 37.55333482642321,
-     "solve_s": 11.651708416000474
+     "solve_s": 11.61771287501324
     },
     "slot_all": {
      "moves": 814,
      "move_travel_km": 75.6672,
      "expected_reduction_pct": 48.330955991349434,
-     "solve_s": 1.0124337919987738
+     "solve_s": 1.0043990419944748
     }
    },
    "baseline": {
@@ -368,56 +368,56 @@
     "picker_travel_km": 175.20499999999961,
     "picker_util_pct": 60.89663527780964,
     "on_time_pct": 100.0,
-    "sim_s": 0.047448833007365465
+    "sim_s": 0.04367795801954344
    },
    "route": {
     "avg_pick_travel_m": 89.12214166201875,
     "picker_travel_km": 159.79599999999962,
     "picker_util_pct": 57.89487170632159,
     "on_time_pct": 100.0,
-    "sim_s": 0.2541632499778643
+    "sim_s": 0.2226024999981746
    },
    "batch": {
     "avg_pick_travel_m": 54.145119910764066,
     "picker_travel_km": 97.08219999999997,
     "picker_util_pct": 44.84195171637735,
     "on_time_pct": 100.0,
-    "sim_s": 0.06506229197839275
+    "sim_s": 0.06030308298068121
    },
    "batch_route": {
     "avg_pick_travel_m": 45.836252091466854,
     "picker_travel_km": 82.18440000000007,
     "picker_util_pct": 41.8882123636184,
     "on_time_pct": 100.0,
-    "sim_s": 0.22157950000837445
+    "sim_s": 0.20744412497151643
    },
    "slot300": {
     "avg_pick_travel_m": 63.289793641941,
     "picker_travel_km": 113.47860000000023,
     "picker_util_pct": 47.687326460549635,
     "on_time_pct": 100.0,
-    "sim_s": 0.044643917004577816
+    "sim_s": 0.04797437496017665
    },
    "slot300_aff": {
     "avg_pick_travel_m": 68.00970440602318,
     "picker_travel_km": 121.94139999999956,
     "picker_util_pct": 49.51047647450955,
     "on_time_pct": 100.0,
-    "sim_s": 0.0439420830225572
+    "sim_s": 0.043858999968506396
    },
    "slot_all": {
     "avg_pick_travel_m": 56.21717791411052,
     "picker_travel_km": 100.79740000000017,
     "picker_util_pct": 44.75596932183413,
     "on_time_pct": 100.0,
-    "sim_s": 0.04358291596872732
+    "sim_s": 0.042828874953556806
    },
    "all300": {
     "avg_pick_travel_m": 36.66759620747355,
     "picker_travel_km": 65.74500000000008,
     "picker_util_pct": 37.51844100764981,
     "on_time_pct": 100.0,
-    "sim_s": 0.2361758750048466
+    "sim_s": 0.20823600003495812
    }
   },
   {
@@ -429,19 +429,19 @@
      "moves": 299,
      "move_travel_km": 33.2586,
      "expected_reduction_pct": 39.9446622598418,
-     "solve_s": 11.957061332999729
+     "solve_s": 11.657673250010703
     },
     "slot300_aff": {
      "moves": 300,
      "move_travel_km": 33.3752,
      "expected_reduction_pct": 37.62087180462047,
-     "solve_s": 11.828747374995146
+     "solve_s": 11.565206750005018
     },
     "slot_all": {
      "moves": 809,
      "move_travel_km": 74.3892,
      "expected_reduction_pct": 48.04908987955563,
-     "solve_s": 0.8450066249934025
+     "solve_s": 0.8080390829709359
     }
    },
    "baseline": {
@@ -449,56 +449,56 @@
     "picker_travel_km": 183.10580000000047,
     "picker_util_pct": 63.331724864204055,
     "on_time_pct": 100.0,
-    "sim_s": 0.04038337495876476
+    "sim_s": 0.03928199998335913
    },
    "route": {
     "avg_pick_travel_m": 92.46035694970267,
     "picker_travel_km": 170.95920000000024,
     "picker_util_pct": 60.97313023324242,
     "on_time_pct": 100.0,
-    "sim_s": 0.23514004203025252
+    "sim_s": 0.23256729100830853
    },
    "batch": {
     "avg_pick_travel_m": 54.28848025959991,
     "picker_travel_km": 100.37940000000023,
     "picker_util_pct": 46.521018369240025,
     "on_time_pct": 100.0,
-    "sim_s": 0.10260395804652944
+    "sim_s": 0.10680162505013868
    },
    "batch_route": {
     "avg_pick_travel_m": 48.93910221741484,
     "picker_travel_km": 90.48840000000004,
     "picker_util_pct": 44.54679000700528,
     "on_time_pct": 100.0,
-    "sim_s": 0.24587033299030736
+    "sim_s": 0.22431045799748972
    },
    "slot300": {
     "avg_pick_travel_m": 65.66111411573809,
     "picker_travel_km": 121.40739999999973,
     "picker_util_pct": 50.096718851421535,
     "on_time_pct": 100.0,
-    "sim_s": 0.041552499984391034
+    "sim_s": 0.03944875003071502
    },
    "slot300_aff": {
     "avg_pick_travel_m": 67.48469442942142,
     "picker_travel_km": 124.77920000000022,
     "picker_util_pct": 50.13545053555801,
     "on_time_pct": 100.0,
-    "sim_s": 0.04153550002956763
+    "sim_s": 0.039856874966062605
    },
    "slot_all": {
     "avg_pick_travel_m": 54.65256895619243,
     "picker_travel_km": 101.0525999999998,
     "picker_util_pct": 45.34326485511529,
     "on_time_pct": 100.0,
-    "sim_s": 0.04276524996384978
+    "sim_s": 0.03876287501771003
    },
    "all300": {
     "avg_pick_travel_m": 38.97490535424558,
     "picker_travel_km": 72.06460000000008,
     "picker_util_pct": 39.85010984020918,
     "on_time_pct": 100.0,
-    "sim_s": 0.23725233401637524
+    "sim_s": 0.22133008297532797
    }
   },
   {
@@ -510,19 +510,19 @@
      "moves": 300,
      "move_travel_km": 34.4276,
      "expected_reduction_pct": 39.68277209811981,
-     "solve_s": 11.434996250027325
+     "solve_s": 11.075532125018071
     },
     "slot300_aff": {
      "moves": 300,
      "move_travel_km": 34.0652,
      "expected_reduction_pct": 37.16957036654629,
-     "solve_s": 11.31095670798095
+     "solve_s": 11.063834833039436
     },
     "slot_all": {
      "moves": 823,
      "move_travel_km": 75.0466,
      "expected_reduction_pct": 47.89040766993006,
-     "solve_s": 0.8787510410184041
+     "solve_s": 0.8686870420351624
     }
    },
    "baseline": {
@@ -530,56 +530,56 @@
     "picker_travel_km": 186.60300000000026,
     "picker_util_pct": 64.632888144545,
     "on_time_pct": 100.0,
-    "sim_s": 0.04320941603509709
+    "sim_s": 0.04157612501876429
    },
    "route": {
     "avg_pick_travel_m": 88.85023646873371,
     "picker_travel_km": 169.08200000000025,
     "picker_util_pct": 61.21118315411752,
     "on_time_pct": 100.0,
-    "sim_s": 0.25263912498485297
+    "sim_s": 0.21211245795711875
    },
    "batch": {
     "avg_pick_travel_m": 54.249290593799294,
     "picker_travel_km": 103.23640000000005,
     "picker_util_pct": 47.67036781157912,
     "on_time_pct": 100.0,
-    "sim_s": 0.06631629198091105
+    "sim_s": 0.06314629199914634
    },
    "batch_route": {
     "avg_pick_travel_m": 47.21429322122963,
     "picker_travel_km": 89.84879999999998,
     "picker_util_pct": 45.11427149715786,
     "on_time_pct": 100.0,
-    "sim_s": 0.2540826250333339
+    "sim_s": 0.2772860000259243
    },
    "slot300": {
     "avg_pick_travel_m": 65.9709931686811,
     "picker_travel_km": 125.54280000000013,
     "picker_util_pct": 51.43240037894137,
     "on_time_pct": 100.0,
-    "sim_s": 0.08589837496401742
+    "sim_s": 0.04551745898788795
    },
    "slot300_aff": {
     "avg_pick_travel_m": 66.88554913294806,
     "picker_travel_km": 127.28320000000016,
     "picker_util_pct": 52.28574148505549,
     "on_time_pct": 100.0,
-    "sim_s": 0.04315466602565721
+    "sim_s": 0.04028933303197846
    },
    "slot_all": {
     "avg_pick_travel_m": 55.899421965318055,
     "picker_travel_km": 106.37660000000025,
     "picker_util_pct": 46.93891190201969,
     "on_time_pct": 100.0,
-    "sim_s": 0.0420722080161795
+    "sim_s": 0.04020658298395574
    },
    "all300": {
     "avg_pick_travel_m": 38.38875459800325,
     "picker_travel_km": 73.0538000000002,
     "picker_util_pct": 40.66853472821904,
     "on_time_pct": 100.0,
-    "sim_s": 0.24677112500648946
+    "sim_s": 0.20601695904042572
    }
   },
   {
@@ -591,19 +591,19 @@
      "moves": 300,
      "move_travel_km": 33.661,
      "expected_reduction_pct": 40.30652675574246,
-     "solve_s": 11.991730375040788
+     "solve_s": 11.570025958993938
     },
     "slot300_aff": {
      "moves": 300,
      "move_travel_km": 34.867,
      "expected_reduction_pct": 38.07775945480067,
-     "solve_s": 11.511419708025642
+     "solve_s": 11.481533207988832
     },
     "slot_all": {
      "moves": 807,
      "move_travel_km": 73.38059999999999,
      "expected_reduction_pct": 48.227419723581434,
-     "solve_s": 0.8355016660061665
+     "solve_s": 0.817529583000578
     }
    },
    "baseline": {
@@ -611,56 +611,56 @@
     "picker_travel_km": 186.07760000000005,
     "picker_util_pct": 64.7239473973804,
     "on_time_pct": 100.0,
-    "sim_s": 0.044369124982040375
+    "sim_s": 0.04633079201448709
    },
    "route": {
     "avg_pick_travel_m": 92.95772972973,
     "picker_travel_km": 171.9718000000005,
     "picker_util_pct": 62.13789960510305,
     "on_time_pct": 100.0,
-    "sim_s": 0.3204805830027908
+    "sim_s": 0.24001066701021045
    },
    "batch": {
     "avg_pick_travel_m": 55.66929729729736,
     "picker_travel_km": 102.98820000000012,
     "picker_util_pct": 47.77156407747953,
     "on_time_pct": 100.0,
-    "sim_s": 0.07107845798600465
+    "sim_s": 0.10866450000321493
    },
    "batch_route": {
     "avg_pick_travel_m": 48.378162162162155,
     "picker_travel_km": 89.49959999999999,
     "picker_util_pct": 45.20423668873723,
     "on_time_pct": 100.0,
-    "sim_s": 0.31290812499355525
+    "sim_s": 0.23719533398980275
    },
    "slot300": {
     "avg_pick_travel_m": 71.0794594594595,
     "picker_travel_km": 131.4970000000001,
     "picker_util_pct": 52.52025355498484,
     "on_time_pct": 100.0,
-    "sim_s": 0.04516804200829938
+    "sim_s": 0.04221912502544001
    },
    "slot300_aff": {
     "avg_pick_travel_m": 72.79545945945968,
     "picker_travel_km": 134.6716000000004,
     "picker_util_pct": 53.60284557114328,
     "on_time_pct": 100.0,
-    "sim_s": 0.044777417031582445
+    "sim_s": 0.04178166599012911
    },
    "slot_all": {
     "avg_pick_travel_m": 58.35437837837829,
     "picker_travel_km": 107.95559999999985,
     "picker_util_pct": 48.00658944481088,
     "on_time_pct": 100.0,
-    "sim_s": 0.042944249988067895
+    "sim_s": 0.04117320798104629
    },
    "all300": {
     "avg_pick_travel_m": 40.062270270270346,
     "picker_travel_km": 74.11520000000014,
     "picker_util_pct": 40.79561640021245,
     "on_time_pct": 100.0,
-    "sim_s": 0.24507708399323747
+    "sim_s": 0.2152573749772273
    }
   },
   {
@@ -670,21 +670,21 @@
    "slotting": {
     "slot300": {
      "moves": 300,
-     "move_travel_km": 33.3596,
-     "expected_reduction_pct": 40.27888444172732,
-     "solve_s": 12.597297833999619
+     "move_travel_km": 33.520199999999996,
+     "expected_reduction_pct": 40.280572763167214,
+     "solve_s": 12.35983504197793
     },
     "slot300_aff": {
      "moves": 300,
-     "move_travel_km": 33.9032,
-     "expected_reduction_pct": 38.04128698763863,
-     "solve_s": 12.707596125022974
+     "move_travel_km": 33.7,
+     "expected_reduction_pct": 38.03871287148999,
+     "solve_s": 12.111689916986506
     },
     "slot_all": {
-     "moves": 820,
-     "move_travel_km": 75.6044,
-     "expected_reduction_pct": 48.40553904013649,
-     "solve_s": 0.8318682920071296
+     "moves": 823,
+     "move_travel_km": 75.396,
+     "expected_reduction_pct": 48.406472832823006,
+     "solve_s": 0.8690620840061456
     }
    },
    "baseline": {
@@ -692,56 +692,56 @@
     "picker_travel_km": 190.8533999999999,
     "picker_util_pct": 67.48758337787463,
     "on_time_pct": 100.0,
-    "sim_s": 0.046190124994609505
+    "sim_s": 0.04606754198903218
    },
    "route": {
     "avg_pick_travel_m": 87.53108910891093,
     "picker_travel_km": 176.81280000000007,
     "picker_util_pct": 64.65275761073292,
     "on_time_pct": 100.0,
-    "sim_s": 0.25432974996510893
+    "sim_s": 0.24583299999358132
    },
    "batch": {
     "avg_pick_travel_m": 49.049306930693035,
     "picker_travel_km": 99.07959999999993,
     "picker_util_pct": 48.34905786198825,
     "on_time_pct": 100.0,
-    "sim_s": 0.07199675001902506
+    "sim_s": 0.06913804198848084
    },
    "batch_route": {
     "avg_pick_travel_m": 43.81138613861384,
     "picker_travel_km": 88.49899999999995,
     "picker_util_pct": 46.211515476921505,
     "on_time_pct": 100.0,
-    "sim_s": 0.2726229590480216
+    "sim_s": 0.2684422910097055
    },
    "slot300": {
-    "avg_pick_travel_m": 65.40059405940593,
-    "picker_travel_km": 132.1092,
-    "picker_util_pct": 55.32111287692794,
+    "avg_pick_travel_m": 64.88386138613858,
+    "picker_travel_km": 131.06539999999993,
+    "picker_util_pct": 54.993888144081254,
     "on_time_pct": 100.0,
-    "sim_s": 0.046396959049161524
+    "sim_s": 0.04433683300158009
    },
    "slot300_aff": {
-    "avg_pick_travel_m": 67.47227722772267,
-    "picker_travel_km": 136.29399999999978,
-    "picker_util_pct": 55.79040094169328,
+    "avg_pick_travel_m": 66.50188118811866,
+    "picker_travel_km": 134.33379999999968,
+    "picker_util_pct": 55.359421313162734,
     "on_time_pct": 100.0,
-    "sim_s": 0.045739458000753075
+    "sim_s": 0.04462016699835658
    },
    "slot_all": {
-    "avg_pick_travel_m": 55.457128712871345,
-    "picker_travel_km": 112.02340000000011,
-    "picker_util_pct": 50.91688474174992,
+    "avg_pick_travel_m": 55.28277227722761,
+    "picker_travel_km": 111.67119999999976,
+    "picker_util_pct": 50.93390837322932,
     "on_time_pct": 100.0,
-    "sim_s": 0.04828858299879357
+    "sim_s": 0.045144874951802194
    },
    "all300": {
-    "avg_pick_travel_m": 36.28574257425745,
-    "picker_travel_km": 73.29720000000005,
-    "picker_util_pct": 42.64531190826535,
+    "avg_pick_travel_m": 36.48702970297043,
+    "picker_travel_km": 73.70380000000029,
+    "picker_util_pct": 42.81088102391247,
     "on_time_pct": 100.0,
-    "sim_s": 0.2534386250190437
+    "sim_s": 0.23375620902515948
    }
   },
   {
@@ -753,19 +753,19 @@
      "moves": 300,
      "move_travel_km": 33.258799999999994,
      "expected_reduction_pct": 40.027718024390815,
-     "solve_s": 11.831244791042991
+     "solve_s": 11.84251241601305
     },
     "slot300_aff": {
      "moves": 300,
      "move_travel_km": 34.1944,
      "expected_reduction_pct": 37.34643707360409,
-     "solve_s": 10.942949833988678
+     "solve_s": 10.842977041029371
     },
     "slot_all": {
      "moves": 811,
      "move_travel_km": 73.7922,
      "expected_reduction_pct": 47.625885812838355,
-     "solve_s": 0.8780967080383562
+     "solve_s": 0.8012817919952795
     }
    },
    "baseline": {
@@ -773,56 +773,56 @@
     "picker_travel_km": 181.39100000000064,
     "picker_util_pct": 63.11063125322229,
     "on_time_pct": 100.0,
-    "sim_s": 0.0424147910089232
+    "sim_s": 0.04030858399346471
    },
    "route": {
     "avg_pick_travel_m": 87.71797283176595,
     "picker_travel_km": 167.8922,
     "picker_util_pct": 60.52495854532062,
     "on_time_pct": 100.0,
-    "sim_s": 0.226428083027713
+    "sim_s": 0.18087825004477054
    },
    "batch": {
     "avg_pick_travel_m": 52.1812957157787,
     "picker_travel_km": 99.87500000000044,
     "picker_util_pct": 46.544278630392164,
     "on_time_pct": 100.0,
-    "sim_s": 0.061905834008939564
+    "sim_s": 0.060403292009141296
    },
    "batch_route": {
     "avg_pick_travel_m": 45.81462904911204,
     "picker_travel_km": 87.68920000000045,
     "picker_util_pct": 44.186949308385856,
     "on_time_pct": 100.0,
-    "sim_s": 0.21484408300602809
+    "sim_s": 0.18984970898600295
    },
    "slot300": {
     "avg_pick_travel_m": 63.26478578892382,
     "picker_travel_km": 121.08880000000019,
     "picker_util_pct": 50.25696620671745,
     "on_time_pct": 100.0,
-    "sim_s": 0.04130395804531872
+    "sim_s": 0.038988082960713655
    },
    "slot300_aff": {
     "avg_pick_travel_m": 64.90825496342752,
     "picker_travel_km": 124.23440000000029,
     "picker_util_pct": 51.34571151151167,
     "on_time_pct": 100.0,
-    "sim_s": 0.0406577920075506
+    "sim_s": 0.03941066702827811
    },
    "slot_all": {
     "avg_pick_travel_m": 52.99237199582027,
     "picker_travel_km": 101.42739999999999,
     "picker_util_pct": 46.68653467535719,
     "on_time_pct": 100.0,
-    "sim_s": 0.04101908300071955
+    "sim_s": 0.0390910420101136
    },
    "all300": {
     "avg_pick_travel_m": 36.78861024033445,
     "picker_travel_km": 70.41340000000014,
     "picker_util_pct": 39.800863175956394,
     "on_time_pct": 100.0,
-    "sim_s": 0.21249712503049523
+    "sim_s": 0.19136091700056568
    }
   },
   {
@@ -834,19 +834,19 @@
      "moves": 300,
      "move_travel_km": 33.6102,
      "expected_reduction_pct": 39.67079820053076,
-     "solve_s": 11.279480875004083
+     "solve_s": 11.052262416982558
     },
     "slot300_aff": {
      "moves": 300,
      "move_travel_km": 33.5038,
      "expected_reduction_pct": 37.37678020618928,
-     "solve_s": 10.672355249989778
+     "solve_s": 10.546931749966461
     },
     "slot_all": {
      "moves": 819,
      "move_travel_km": 73.6052,
      "expected_reduction_pct": 47.285025976891546,
-     "solve_s": 0.9013707090052776
+     "solve_s": 0.8697145409532823
     }
    },
    "baseline": {
@@ -854,56 +854,56 @@
     "picker_travel_km": 175.80079999999978,
     "picker_util_pct": 60.79406992380704,
     "on_time_pct": 100.0,
-    "sim_s": 0.03875529102515429
+    "sim_s": 0.03713945799972862
    },
    "route": {
     "avg_pick_travel_m": 87.35518394648815,
     "picker_travel_km": 156.71519999999975,
     "picker_util_pct": 56.99333539663777,
     "on_time_pct": 100.0,
-    "sim_s": 0.2271700000273995
+    "sim_s": 0.19283275003544986
    },
    "batch": {
     "avg_pick_travel_m": 53.60958751393545,
     "picker_travel_km": 96.1756000000002,
     "picker_util_pct": 44.619853087759225,
     "on_time_pct": 100.0,
-    "sim_s": 0.05722720903577283
+    "sim_s": 0.05683604197110981
    },
    "batch_route": {
     "avg_pick_travel_m": 46.0571906354516,
     "picker_travel_km": 82.62660000000017,
     "picker_util_pct": 41.942293570004296,
     "on_time_pct": 100.0,
-    "sim_s": 0.2851775420131162
+    "sim_s": 0.20760429097572342
    },
    "slot300": {
     "avg_pick_travel_m": 63.69810479375704,
     "picker_travel_km": 114.27440000000013,
     "picker_util_pct": 47.43929500835931,
     "on_time_pct": 100.0,
-    "sim_s": 0.036816083011217415
+    "sim_s": 0.0352603750070557
    },
    "slot300_aff": {
     "avg_pick_travel_m": 66.78272017837246,
     "picker_travel_km": 119.80820000000018,
     "picker_util_pct": 48.639599731493526,
     "on_time_pct": 100.0,
-    "sim_s": 0.03690108295995742
+    "sim_s": 0.035630624974146485
    },
    "slot_all": {
     "avg_pick_travel_m": 54.80044593088078,
     "picker_travel_km": 98.31200000000011,
     "picker_util_pct": 44.03445979155421,
     "on_time_pct": 100.0,
-    "sim_s": 0.03571695898426697
+    "sim_s": 0.03491487499559298
    },
    "all300": {
     "avg_pick_travel_m": 36.872240802675684,
     "picker_travel_km": 66.14880000000018,
     "picker_util_pct": 37.71037124560145,
     "on_time_pct": 100.0,
-    "sim_s": 0.2113869579625316
+    "sim_s": 0.19662299996707588
    }
   }
  ],
@@ -911,154 +911,154 @@
   {
    "seed": 1,
    "stops": 60,
-   "pallets": 243,
+   "pallets": 167,
    "booking": {
-    "delivery_km": 4173.4331,
-    "delivery_trucks": 17.0,
-    "delivery_on_time_pct": 75.0,
-    "delivery_late_min": 1476.2280377501215,
+    "delivery_km": 3918.6911,
+    "delivery_trucks": 11.0,
+    "delivery_on_time_pct": 61.666666666666664,
+    "delivery_late_min": 3197.0248390612537,
     "unassigned": 0
    },
    "nearest": {
-    "delivery_km": 2891.4658,
-    "delivery_trucks": 16.0,
-    "delivery_on_time_pct": 93.33333333333333,
-    "delivery_late_min": 190.65744993216654,
+    "delivery_km": 2762.1278,
+    "delivery_trucks": 11.0,
+    "delivery_on_time_pct": 73.33333333333333,
+    "delivery_late_min": 2061.65515224347,
     "unassigned": 0
    },
    "solver": {
-    "delivery_km": 2533.8811,
-    "delivery_trucks": 16.0,
-    "delivery_on_time_pct": 98.33333333333333,
-    "delivery_late_min": 0.842634608485423,
+    "delivery_km": 2535.7055,
+    "delivery_trucks": 12.0,
+    "delivery_on_time_pct": 95.0,
+    "delivery_late_min": 14.489458995130796,
     "unassigned": 0
    }
   },
   {
    "seed": 2,
    "stops": 60,
-   "pallets": 261,
+   "pallets": 200,
    "booking": {
-    "delivery_km": 4160.2093,
-    "delivery_trucks": 18.0,
-    "delivery_on_time_pct": 91.66666666666667,
-    "delivery_late_min": 318.73926065330363,
+    "delivery_km": 3781.2978000000003,
+    "delivery_trucks": 14.0,
+    "delivery_on_time_pct": 78.33333333333333,
+    "delivery_late_min": 1487.2303859167134,
     "unassigned": 0
    },
    "nearest": {
-    "delivery_km": 3223.4028,
-    "delivery_trucks": 18.0,
-    "delivery_on_time_pct": 91.66666666666667,
-    "delivery_late_min": 255.28241093286007,
+    "delivery_km": 2995.5425,
+    "delivery_trucks": 14.0,
+    "delivery_on_time_pct": 85.0,
+    "delivery_late_min": 519.3405519162477,
     "unassigned": 0
    },
    "solver": {
-    "delivery_km": 2644.0519,
-    "delivery_trucks": 17.0,
-    "delivery_on_time_pct": 100.0,
-    "delivery_late_min": 0.0,
+    "delivery_km": 2444.9233,
+    "delivery_trucks": 14.0,
+    "delivery_on_time_pct": 96.66666666666667,
+    "delivery_late_min": 5.362607447034861,
     "unassigned": 0
    }
   },
   {
    "seed": 3,
    "stops": 60,
-   "pallets": 275,
+   "pallets": 186,
    "booking": {
-    "delivery_km": 4634.5369,
-    "delivery_trucks": 19.0,
-    "delivery_on_time_pct": 78.33333333333333,
-    "delivery_late_min": 1507.7289315830503,
+    "delivery_km": 4326.9019,
+    "delivery_trucks": 12.0,
+    "delivery_on_time_pct": 70.0,
+    "delivery_late_min": 2564.050662782284,
     "unassigned": 0
    },
    "nearest": {
-    "delivery_km": 3126.0188,
-    "delivery_trucks": 18.0,
-    "delivery_on_time_pct": 91.66666666666667,
-    "delivery_late_min": 278.77365956318073,
+    "delivery_km": 2741.8797,
+    "delivery_trucks": 12.0,
+    "delivery_on_time_pct": 76.66666666666667,
+    "delivery_late_min": 1505.4805695724679,
     "unassigned": 0
    },
    "solver": {
-    "delivery_km": 2815.0462,
-    "delivery_trucks": 18.0,
+    "delivery_km": 2413.1309,
+    "delivery_trucks": 14.0,
     "delivery_on_time_pct": 98.33333333333333,
-    "delivery_late_min": 9.787133392439136,
+    "delivery_late_min": 9.058778021684702,
     "unassigned": 0
    }
   },
   {
    "seed": 4,
    "stops": 60,
-   "pallets": 241,
+   "pallets": 186,
    "booking": {
-    "delivery_km": 3880.4739,
-    "delivery_trucks": 16.0,
-    "delivery_on_time_pct": 86.66666666666667,
-    "delivery_late_min": 823.5941557228604,
+    "delivery_km": 3628.8412,
+    "delivery_trucks": 14.0,
+    "delivery_on_time_pct": 76.66666666666667,
+    "delivery_late_min": 1320.0720728304088,
     "unassigned": 0
    },
    "nearest": {
-    "delivery_km": 2863.1027,
-    "delivery_trucks": 16.0,
-    "delivery_on_time_pct": 81.66666666666667,
-    "delivery_late_min": 1110.806107243342,
+    "delivery_km": 2706.4246,
+    "delivery_trucks": 14.0,
+    "delivery_on_time_pct": 83.33333333333333,
+    "delivery_late_min": 1440.0298511819608,
     "unassigned": 0
    },
    "solver": {
-    "delivery_km": 2606.6962000000003,
-    "delivery_trucks": 16.0,
-    "delivery_on_time_pct": 96.66666666666667,
-    "delivery_late_min": 29.942135598780137,
+    "delivery_km": 2226.1611000000003,
+    "delivery_trucks": 14.0,
+    "delivery_on_time_pct": 93.33333333333333,
+    "delivery_late_min": 35.90275643017915,
     "unassigned": 0
    }
   },
   {
    "seed": 5,
    "stops": 60,
-   "pallets": 244,
+   "pallets": 165,
    "booking": {
-    "delivery_km": 4208.7679,
-    "delivery_trucks": 17.0,
-    "delivery_on_time_pct": 76.66666666666667,
-    "delivery_late_min": 1386.3245889081213,
+    "delivery_km": 3899.4346,
+    "delivery_trucks": 10.0,
+    "delivery_on_time_pct": 61.666666666666664,
+    "delivery_late_min": 2975.560892637343,
     "unassigned": 0
    },
    "nearest": {
-    "delivery_km": 2953.1573,
-    "delivery_trucks": 16.0,
-    "delivery_on_time_pct": 86.66666666666667,
-    "delivery_late_min": 434.37386507235647,
+    "delivery_km": 2500.3622,
+    "delivery_trucks": 10.0,
+    "delivery_on_time_pct": 68.33333333333333,
+    "delivery_late_min": 1958.8274609400808,
     "unassigned": 0
    },
    "solver": {
-    "delivery_km": 2707.798,
-    "delivery_trucks": 16.0,
-    "delivery_on_time_pct": 100.0,
-    "delivery_late_min": 0.0,
+    "delivery_km": 2481.7092,
+    "delivery_trucks": 11.0,
+    "delivery_on_time_pct": 96.66666666666667,
+    "delivery_late_min": 9.62344855703092,
     "unassigned": 0
    }
   },
   {
    "seed": 6,
    "stops": 60,
-   "pallets": 248,
+   "pallets": 182,
    "booking": {
-    "delivery_km": 4434.9903,
-    "delivery_trucks": 17.0,
-    "delivery_on_time_pct": 76.66666666666667,
-    "delivery_late_min": 1622.3390640380806,
+    "delivery_km": 4152.8734,
+    "delivery_trucks": 13.0,
+    "delivery_on_time_pct": 65.0,
+    "delivery_late_min": 3202.3109771977915,
     "unassigned": 0
    },
    "nearest": {
-    "delivery_km": 2931.6088,
-    "delivery_trucks": 16.0,
-    "delivery_on_time_pct": 83.33333333333333,
-    "delivery_late_min": 427.7634513924301,
+    "delivery_km": 2656.749,
+    "delivery_trucks": 13.0,
+    "delivery_on_time_pct": 78.33333333333333,
+    "delivery_late_min": 1015.9136618584387,
     "unassigned": 0
    },
    "solver": {
-    "delivery_km": 2530.2653,
-    "delivery_trucks": 16.0,
+    "delivery_km": 2356.9856,
+    "delivery_trucks": 14.0,
     "delivery_on_time_pct": 100.0,
     "delivery_late_min": 0.0,
     "unassigned": 0
@@ -1067,102 +1067,102 @@
   {
    "seed": 7,
    "stops": 60,
-   "pallets": 280,
+   "pallets": 184,
    "booking": {
-    "delivery_km": 4428.5864,
-    "delivery_trucks": 19.0,
-    "delivery_on_time_pct": 78.33333333333333,
-    "delivery_late_min": 1574.2975382007417,
+    "delivery_km": 4260.6259,
+    "delivery_trucks": 13.0,
+    "delivery_on_time_pct": 71.66666666666667,
+    "delivery_late_min": 2861.249541869652,
     "unassigned": 0
    },
    "nearest": {
-    "delivery_km": 3321.4151,
-    "delivery_trucks": 19.0,
-    "delivery_on_time_pct": 88.33333333333333,
-    "delivery_late_min": 604.67463133472,
+    "delivery_km": 2723.6533,
+    "delivery_trucks": 12.0,
+    "delivery_on_time_pct": 75.0,
+    "delivery_late_min": 1773.9721695507062,
     "unassigned": 0
    },
    "solver": {
-    "delivery_km": 2931.2195,
-    "delivery_trucks": 19.0,
+    "delivery_km": 2364.3003,
+    "delivery_trucks": 13.0,
     "delivery_on_time_pct": 98.33333333333333,
-    "delivery_late_min": 9.806849825588689,
+    "delivery_late_min": 1.5514691207802873,
     "unassigned": 0
    }
   },
   {
    "seed": 8,
    "stops": 60,
-   "pallets": 269,
+   "pallets": 200,
    "booking": {
-    "delivery_km": 4226.6397,
-    "delivery_trucks": 19.0,
-    "delivery_on_time_pct": 83.05084745762711,
-    "delivery_late_min": 764.2481028401361,
-    "unassigned": 1
+    "delivery_km": 4214.3274,
+    "delivery_trucks": 14.0,
+    "delivery_on_time_pct": 73.33333333333333,
+    "delivery_late_min": 3287.3236992546463,
+    "unassigned": 0
    },
    "nearest": {
-    "delivery_km": 3102.7959,
-    "delivery_trucks": 18.0,
-    "delivery_on_time_pct": 88.33333333333333,
-    "delivery_late_min": 683.5923546669752,
+    "delivery_km": 2761.4832,
+    "delivery_trucks": 14.0,
+    "delivery_on_time_pct": 93.33333333333333,
+    "delivery_late_min": 310.94767925824345,
     "unassigned": 0
    },
    "solver": {
-    "delivery_km": 2727.1431000000002,
-    "delivery_trucks": 18.0,
-    "delivery_on_time_pct": 98.33333333333333,
-    "delivery_late_min": 6.4477882284177515,
+    "delivery_km": 2433.0372,
+    "delivery_trucks": 14.0,
+    "delivery_on_time_pct": 100.0,
+    "delivery_late_min": 0.0,
     "unassigned": 0
    }
   },
   {
    "seed": 9,
    "stops": 60,
-   "pallets": 259,
+   "pallets": 157,
    "booking": {
-    "delivery_km": 4110.0325,
-    "delivery_trucks": 18.0,
-    "delivery_on_time_pct": 81.66666666666667,
-    "delivery_late_min": 1003.6163640878187,
+    "delivery_km": 3687.6048,
+    "delivery_trucks": 11.0,
+    "delivery_on_time_pct": 71.66666666666667,
+    "delivery_late_min": 2550.826571857416,
     "unassigned": 0
    },
    "nearest": {
-    "delivery_km": 2801.2404,
-    "delivery_trucks": 18.0,
-    "delivery_on_time_pct": 90.0,
-    "delivery_late_min": 297.7610024982901,
+    "delivery_km": 2520.8674,
+    "delivery_trucks": 10.0,
+    "delivery_on_time_pct": 75.0,
+    "delivery_late_min": 1608.7436897405264,
     "unassigned": 0
    },
    "solver": {
-    "delivery_km": 2637.4681,
-    "delivery_trucks": 18.0,
-    "delivery_on_time_pct": 98.33333333333333,
-    "delivery_late_min": 11.879628135015386,
+    "delivery_km": 2343.7964,
+    "delivery_trucks": 10.0,
+    "delivery_on_time_pct": 96.66666666666667,
+    "delivery_late_min": 43.698155611522935,
     "unassigned": 0
    }
   },
   {
    "seed": 10,
    "stops": 60,
-   "pallets": 259,
+   "pallets": 185,
    "booking": {
-    "delivery_km": 4021.9233,
-    "delivery_trucks": 18.0,
-    "delivery_on_time_pct": 83.33333333333333,
-    "delivery_late_min": 843.5383135971034,
+    "delivery_km": 3913.052,
+    "delivery_trucks": 14.0,
+    "delivery_on_time_pct": 73.33333333333333,
+    "delivery_late_min": 1921.1307697775762,
     "unassigned": 0
    },
    "nearest": {
-    "delivery_km": 3051.2912,
-    "delivery_trucks": 18.0,
-    "delivery_on_time_pct": 98.33333333333333,
-    "delivery_late_min": 13.79093644792265,
+    "delivery_km": 2682.8451999999997,
+    "delivery_trucks": 13.0,
+    "delivery_on_time_pct": 83.33333333333333,
+    "delivery_late_min": 1065.0892170531768,
     "unassigned": 0
    },
    "solver": {
-    "delivery_km": 2676.2362,
-    "delivery_trucks": 18.0,
+    "delivery_km": 2365.1023,
+    "delivery_trucks": 13.0,
     "delivery_on_time_pct": 100.0,
     "delivery_late_min": 0.0,
     "unassigned": 0

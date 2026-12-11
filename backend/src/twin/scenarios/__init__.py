@@ -17,11 +17,11 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from twin.datagen import DemandConfig, make_dataset
 from twin.datagen.deliveries import make_deliveries
-from twin.domain import Dataset, DeliveryStop, Direction
+from twin.domain import Dataset, DeliveryStop, Direction, DisruptionKind
 from twin.layout import Layout, load_layout
 from twin.network import Network, load_network
 from twin.sim.changes import Change
@@ -52,10 +52,19 @@ class ScenarioSpec(BaseModel):
     day: int = 1
     changes: tuple[Change, ...] = ()
     disruptions: bool = True
+    known_at: float | None = Field(
+        default=None,
+        description=(
+            "Forecast as seen at this time: late trucks and breakdowns announced later are "
+            "left out. None replays everything the generated day holds."
+        ),
+    )
 
     @property
     def id(self) -> str:
-        raw = self.model_dump_json().encode()
+        # known_at is left out when unset, so ids from before the field existed still hold.
+        skip = {"known_at"} if self.known_at is None else set()
+        raw = self.model_dump_json(exclude=skip).encode()
         return "S-" + hashlib.sha1(raw).hexdigest()[:8]
 
     def with_change(self, *changes: Change) -> ScenarioSpec:
@@ -93,16 +102,50 @@ def static() -> tuple[Layout, Network]:
     )
 
 
+HIDEABLE = (DisruptionKind.LATE_TRUCK, DisruptionKind.FORKLIFT_BREAKDOWN)
+
+
 @lru_cache(maxsize=16)
-def day_inputs(seed: int, day: int, disruptions: bool) -> tuple[Dataset, list[DeliveryStop]]:
+def day_inputs(
+    seed: int, day: int, disruptions: bool, known_at: float | None = None
+) -> tuple[Dataset, list[DeliveryStop]]:
     layout, network = static()
     cfg = DemandConfig(disruptions=disruptions)
-    return make_dataset(seed, layout, day=day, cfg=cfg), make_deliveries(seed, day, network, cfg)
+    data = make_dataset(seed, layout, day=day, cfg=cfg)
+    if disruptions and known_at is not None:
+        data = _as_known_at(data, known_at)
+    return data, make_deliveries(seed, day, network, cfg)
+
+
+def _as_known_at(data: Dataset, known_at: float) -> Dataset:
+    """The day as a dispatcher could plan it at `known_at`.
+
+    A late truck nobody has announced yet is expected on time, and a forklift breakdown
+    that has not happened is not planned for. Orders not received yet stay in: they stand
+    for the order forecast, and a rush order is one of them.
+    """
+    hidden = [d for d in data.disruptions if d.at_s > known_at and d.kind in HIDEABLE]
+    if not hidden:
+        return data
+    planned = {
+        a.id: a
+        for a in make_dataset(
+            data.seed, static()[0], day=data.day, cfg=DemandConfig(disruptions=False)
+        ).appointments
+    }
+    late = {d.target_id for d in hidden if d.kind is DisruptionKind.LATE_TRUCK}
+    appts = [planned[a.id] if a.id in late else a for a in data.appointments]
+    return data.model_copy(
+        update={
+            "appointments": tuple(sorted(appts, key=lambda a: a.arrival_s)),
+            "disruptions": tuple(d for d in data.disruptions if d not in hidden),
+        }
+    )
 
 
 def build(spec: ScenarioSpec) -> TowerSim:
     layout, network = static()
-    data, deliveries = day_inputs(spec.seed, spec.day, spec.disruptions)
+    data, deliveries = day_inputs(spec.seed, spec.day, spec.disruptions, spec.known_at)
     return TowerSim(layout, network, data, deliveries, changes=spec.changes)
 
 
